@@ -4,19 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "instant-sign-language-interpreter"
-version = "0.1.0"
-description = "Deployable static sign-language digit recognition with webcam and API inference"
+version = "0.2.0"
+description = "Video-based ASL gloss recognition with temporal Transformer/LSTM models and continuous decoding"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "fastapi>=0.110",
-  "numpy>=1.26",
-  "opencv-python-headless>=4.9",
-  "pillow>=10.0",
-  "python-multipart>=0.0.9",
-  "torch>=2.2",
-  "torchvision>=0.17",
-  "uvicorn[standard]>=0.29",
+  "fastapi>=0.110", "numpy>=1.26", "opencv-python-headless>=4.9", "pillow>=10.0",
+  "python-multipart>=0.0.9", "torch>=2.2", "torchvision>=0.17", "uvicorn[standard]>=0.29",
 ]
 
 [project.optional-dependencies]
