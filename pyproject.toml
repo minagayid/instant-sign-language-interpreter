@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "instant-sign-language-interpreter"
+version = "0.1.0"
+description = "Deployable static sign-language digit recognition with webcam and API inference"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "numpy>=1.26",
+  "opencv-python-headless>=4.9",
+  "pillow>=10.0",
+  "python-multipart>=0.0.9",
+  "torch>=2.2",
+  "torchvision>=0.17",
+  "uvicorn[standard]>=0.29",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.33", "mediapipe>=0.10.14"]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+include = ["signlang*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

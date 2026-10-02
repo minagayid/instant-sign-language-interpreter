@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/
+artifacts/
+.streamlit/
+.DS_Store
+
+*.egg-info/
