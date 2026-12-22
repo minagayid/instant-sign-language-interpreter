@@ -89,6 +89,9 @@ Certainty is enforced in one place (`signlang/text.py`): a word is only rendered
 as a statement when the model was at least 70% confident of it at the moment it
 was written. Anything below that, committed word or guess, is shown as
 "(maybe: ...)" - so nothing on the panel ever looks more certain than it was.
+The percentage shown next to a word is that same recorded value, not the live
+frame confidence, so the number on screen and the number that decided the
+rendering cannot disagree.
 
 One feature extractor serves training and inference, so the model never sees a
 distribution at inference that it was not trained on. The decoder commits a word

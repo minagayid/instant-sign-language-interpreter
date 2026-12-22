@@ -133,15 +133,21 @@ async function connect() {
       .map(part => part.startsWith('(maybe:') ? `<span class="guess">${part}</span>` : `<span>${part}</span>`)
       .join('');
     els.text.classList.toggle('rtl', m.lang === 'arsl');
-    els.conf.style.width = Math.round(100 * m.confidence) + '%';
-    els.conf.style.background = m.confidence > 0.75 ? 'var(--ok)' : m.confidence > 0.5 ? 'var(--warn)' : 'var(--bad)';
-    els.sub.textContent = m.label ? `${m.label} · ${(m.confidence * 100).toFixed(0)}%` : '';
+    // the bar and the number describe the last word that was written, using the
+    // same confidence that decided whether it renders as a statement or doubt
+    const last = (m.words || [])[(m.words || []).length - 1];
+    const lastConf = last && last.confidence != null ? last.confidence : 0;
+    els.conf.style.width = Math.round(100 * lastConf) + '%';
+    els.conf.style.background = lastConf >= 0.7 ? 'var(--ok)' : lastConf > 0 ? 'var(--warn)' : 'var(--line)';
+    els.sub.textContent = last
+      ? `${last.word} · ${Math.round(100 * lastConf)}%${last.doubt ? ' · shown as doubt' : ''}`
+      : '';
     document.getElementById('s1').textContent = m.latency_ms + ' ms';
     document.getElementById('s2').textContent = m.extract_ms + ' ms';
     document.getElementById('s3').textContent = m.infer_ms + ' ms';
     document.getElementById('s4').textContent = m.latency && m.latency.fps ? m.latency.fps : '–';
-    els.words.innerHTML = (m.words || []).map((w, i) =>
-      `<span class="word ${(m.doubt || [])[i] ? 'guess' : ''}">${w}</span>`).join('');
+    els.words.innerHTML = (m.words || []).map(v =>
+      `<span class="word ${v.doubt ? 'guess' : ''}">${v.word}${v.confidence != null ? ' ' + Math.round(100 * v.confidence) + '%' : ''}</span>`).join('');
   };
   ws.onclose = () => { els.live.textContent = 'disconnected'; };
 }

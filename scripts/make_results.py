@@ -82,7 +82,9 @@ def main() -> int:
           f"{pct(live.get('oov_false_commit_only_rate'))}\n")
         a("\nRendering rule: a word appears as a statement only if the model was at "
           "least 70% confident when it was written; anything below that is shown as "
-          "`(maybe: ...)`, committed word or guess alike.\n")
+          "`(maybe: ...)`, committed word or guess alike. The confidence displayed "
+          "next to a word is that same recorded value, so the number a reader sees "
+          "and the number that decided the rendering are one number.\n")
         a("| sign | correct | clips |")
         a("| --- | --- | --- |")
         for g, v in sorted(live["per_gloss"].items(), key=lambda kv: (kv[1]["correct"] / kv[1]["n"], kv[0])):

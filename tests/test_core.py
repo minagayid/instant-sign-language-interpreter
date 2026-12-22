@@ -6,7 +6,7 @@ import numpy as np
 
 from signlang.features import FEATURE_DIM, build_feature_vector, hands_only, FrameLandmarks
 from signlang.streaming import DecoderConfig, FrameBuffer, SignDecoder
-from signlang.text import arabic_text, asl_text, render_stream, render_words
+from signlang.text import arabic_text, asl_text, render_stream, render_words, word_view
 
 
 def test_feature_vector_layout():
@@ -63,6 +63,15 @@ def test_low_confidence_commit_is_rendered_as_doubt():
     assert render_stream(["water"], ["commit"], [0.94]) == "Water"
     assert render_stream(["water", "walk"], ["commit", "commit"], [0.9, 0.55]) == "Water (maybe: walk)"
     assert render_words(["a", "b"], ["commit", "guess"], [0.9, 0.0]) == [("a", False), ("b", True)]
+
+
+def test_displayed_confidence_is_the_recorded_one():
+    # one value per word: the number shown is the number that decided the render
+    view = word_view(["work", "water"], ["commit", "commit"], [0.62, 0.94])
+    assert view[0] == {"word": "work", "tier": "commit", "doubt": True, "confidence": 0.62}
+    assert view[1]["doubt"] is False and view[1]["confidence"] == 0.94
+    # a later, higher frame confidence cannot change how a written word is shown
+    assert render_stream(["work"], ["commit"], [0.62]) == "(maybe: work)"
 
 
 def test_text_assembly():

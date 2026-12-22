@@ -71,7 +71,7 @@ A clip counts as correct only if the first word the decoder commits is the clip'
 - Out-of-vocabulary clips (69) that produced anything: 38%; that produced a wrong *committed* word: 20%
 
 
-Rendering rule: a word appears as a statement only if the model was at least 70% confident when it was written; anything below that is shown as `(maybe: ...)`, committed word or guess alike.
+Rendering rule: a word appears as a statement only if the model was at least 70% confident when it was written; anything below that is shown as `(maybe: ...)`, committed word or guess alike. The confidence displayed next to a word is that same recorded value, so the number a reader sees and the number that decided the rendering are one number.
 
 | sign | correct | clips |
 | --- | --- | --- |

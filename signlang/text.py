@@ -123,14 +123,29 @@ def is_doubt(tier: str, confidence: float | None) -> bool:
     return float(confidence) < PLAIN_MIN_CONFIDENCE
 
 
-def render_words(words: list[str], tiers: list[str], confidences: list[float] | None = None):
-    """[(word, is_doubt)] - the single source of truth for how each word is shown."""
+def word_view(words: list[str], tiers: list[str], confidences: list[float] | None = None):
+    """The one record per word: what it is, how sure it was, how it may be shown.
+
+    The confidence here is the confidence recorded when the word was written -
+    the same number that decides whether it renders as a statement or as doubt.
+    Nothing downstream may substitute a different confidence for display.
+    """
     confidences = list(confidences or [])
-    out = []
+    view = []
     for i, (w, t) in enumerate(zip(words, tiers)):
         c = confidences[i] if i < len(confidences) else None
-        out.append((w, is_doubt(t, c)))
-    return out
+        view.append({
+            "word": w,
+            "tier": t,
+            "doubt": is_doubt(t, c),
+            "confidence": None if c is None else round(float(c), 3),
+        })
+    return view
+
+
+def render_words(words: list[str], tiers: list[str], confidences: list[float] | None = None):
+    """[(word, is_doubt)] - convenience view over word_view()."""
+    return [(v["word"], v["doubt"]) for v in word_view(words, tiers, confidences)]
 
 
 def render_stream(words: list[str], tiers: list[str], confidences: list[float] | None = None,

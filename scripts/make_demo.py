@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from signlang.engine import Recognizer  # noqa: E402
 from signlang.features import LandmarkExtractor  # noqa: E402
-from signlang.text import render_words  # noqa: E402
+from signlang.text import word_view  # noqa: E402
 
 W, H = 1080, 540
 PANEL_X = 600
@@ -59,7 +59,7 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
-def panel(text, status, gloss, conf, tier_words):
+def panel(text, status, gloss, words_view):
     img = Image.new("RGB", (W - PANEL_X, H), (13, 17, 23))
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W - PANEL_X - 1, H - 1], outline=(48, 54, 61))
@@ -97,19 +97,23 @@ def panel(text, status, gloss, conf, tier_words):
     d.text((40, H - 144), badge, font=font(F_REG, 16), fill=colours.get(status, (230, 237, 243)))
 
     chips_x = 28
-    for word, doubt in tier_words[-4:]:
-        fnt = font(F_ITAL if doubt else F_REG, 15)
-        w = d.textlength(word, font=fnt) + 20
+    for v in words_view[-3:]:
+        label = v["word"] + (f" {round(100 * v['confidence'])}%" if v["confidence"] is not None else "")
+        fnt = font(F_ITAL if v["doubt"] else F_REG, 15)
+        w = d.textlength(label, font=fnt) + 20
         d.rounded_rectangle([chips_x, H - 96, chips_x + w, H - 66], radius=14, outline=(48, 54, 61))
-        d.text((chips_x + 10, H - 92), word, font=fnt, fill=(210, 153, 34) if doubt else (230, 237, 243))
+        d.text((chips_x + 10, H - 92), label, font=fnt,
+               fill=(210, 153, 34) if v["doubt"] else (230, 237, 243))
         chips_x += w + 8
 
     label = f"signer signed: {gloss}"
     if len(label) > 46:
         label = label[:43] + "..."
     d.text((28, H - 40), label, font=font(F_REG, 15), fill=(88, 96, 105))
-    d.text((W - PANEL_X - 28, H - 40), f"conf {conf * 100:.0f}%", font=font(F_REG, 15),
-           fill=(88, 96, 105), anchor="ra")
+    last = words_view[-1] if words_view else None
+    if last and last["confidence"] is not None:
+        d.text((W - PANEL_X - 28, H - 40), f"last word {round(100 * last['confidence'])}%",
+               font=font(F_REG, 15), fill=(88, 96, 105), anchor="ra")
     return img
 
 
@@ -193,8 +197,8 @@ def main() -> int:
             feat = extractor.extract(rgb)
             out = rec.push(feat)
             left = letterbox(rgb, PANEL_X, H)
-            right = panel(out["text"], out["status"], clip["gloss"], out["confidence"],
-                          render_words(rec.decoder.words, rec.decoder.tiers, rec.decoder.confidences))
+            right = panel(out["text"], out["status"], clip["gloss"],
+                          word_view(rec.decoder.words, rec.decoder.tiers, rec.decoder.confidences))
             canvas = Image.new("RGB", (W, H))
             canvas.paste(left, (0, 0))
             canvas.paste(right, (PANEL_X, 0))
