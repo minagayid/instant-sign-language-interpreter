@@ -28,6 +28,11 @@ Two recognisers ship in this repository:
 
 Full per-sign tables, confusions and latency: [`docs/RESULTS.md`](docs/RESULTS.md).
 
+Watch it work on real clips: [`docs/demo.mp4`](docs/demo.mp4) (1 MB). Every frame of
+that video is the live decoder's own output on clips from held-out signers,
+including one out-of-vocabulary sign that produces a wrong committed word and
+one that produces nothing.
+
 This is a captioning aid for a conversation between two people who are willing
 to work with it. It is not a sign-language translator: it has no grammar, no
 non-manual markers, no continuous signing, and no idea what a sentence is. It
