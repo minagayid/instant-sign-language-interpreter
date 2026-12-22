@@ -1,0 +1,1678 @@
+{
+ "held_out_signers": [
+  4,
+  11,
+  13,
+  36
+ ],
+ "vocab_clips": 86,
+ "coverage": 0.465,
+ "accuracy_when_committed": 0.75,
+ "accuracy_overall": 0.349,
+ "median_commit_delay_s": 0.0,
+ "p95_commit_delay_s": 0.54,
+ "oov_clips": 59,
+ "oov_false_commit_rate": 0.136,
+ "per_gloss": {
+  "bad": {
+   "correct": 0,
+   "n": 3
+  },
+  "before": {
+   "correct": 1,
+   "n": 5
+  },
+  "candy": {
+   "correct": 2,
+   "n": 4
+  },
+  "cold": {
+   "correct": 0,
+   "n": 2
+  },
+  "computer": {
+   "correct": 3,
+   "n": 8
+  },
+  "deaf": {
+   "correct": 1,
+   "n": 1
+  },
+  "drink": {
+   "correct": 0,
+   "n": 2
+  },
+  "family": {
+   "correct": 1,
+   "n": 3
+  },
+  "fine": {
+   "correct": 1,
+   "n": 1
+  },
+  "go": {
+   "correct": 0,
+   "n": 1
+  },
+  "good": {
+   "correct": 0,
+   "n": 2
+  },
+  "help": {
+   "correct": 3,
+   "n": 5
+  },
+  "hot": {
+   "correct": 1,
+   "n": 2
+  },
+  "man": {
+   "correct": 0,
+   "n": 2
+  },
+  "mother": {
+   "correct": 0,
+   "n": 4
+  },
+  "no": {
+   "correct": 1,
+   "n": 3
+  },
+  "now": {
+   "correct": 0,
+   "n": 2
+  },
+  "school": {
+   "correct": 1,
+   "n": 2
+  },
+  "walk": {
+   "correct": 1,
+   "n": 3
+  },
+  "want": {
+   "correct": 0,
+   "n": 2
+  },
+  "water": {
+   "correct": 2,
+   "n": 2
+  },
+  "what": {
+   "correct": 1,
+   "n": 2
+  },
+  "who": {
+   "correct": 1,
+   "n": 5
+  },
+  "why": {
+   "correct": 3,
+   "n": 4
+  },
+  "woman": {
+   "correct": 0,
+   "n": 4
+  },
+  "work": {
+   "correct": 3,
+   "n": 5
+  },
+  "year": {
+   "correct": 3,
+   "n": 5
+  },
+  "yes": {
+   "correct": 1,
+   "n": 2
+  }
+ },
+ "clips": [
+  {
+   "vid": "24941",
+   "gloss": "go",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.2
+  },
+  {
+   "vid": "05731",
+   "gloss": "before",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.92
+  },
+  {
+   "vid": "05732",
+   "gloss": "before",
+   "kind": "vocab",
+   "words": [
+    "why"
+   ],
+   "first": "why",
+   "commit_at": 40,
+   "commit_delay_s": 0.53,
+   "duration_s": 2.87
+  },
+  {
+   "vid": "05733",
+   "gloss": "before",
+   "kind": "vocab",
+   "words": [
+    "before"
+   ],
+   "first": "before",
+   "commit_at": 35,
+   "commit_delay_s": 0.2,
+   "duration_s": 3.6
+  },
+  {
+   "vid": "05734",
+   "gloss": "before",
+   "kind": "vocab",
+   "words": [
+    "why"
+   ],
+   "first": "why",
+   "commit_at": 39,
+   "commit_delay_s": 0.47,
+   "duration_s": 2.73
+  },
+  {
+   "vid": "05743",
+   "gloss": "before",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.6
+  },
+  {
+   "vid": "27206",
+   "gloss": "help",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.4
+  },
+  {
+   "vid": "27207",
+   "gloss": "help",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.94
+  },
+  {
+   "vid": "27214",
+   "gloss": "help",
+   "kind": "vocab",
+   "words": [
+    "help"
+   ],
+   "first": "help",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.8
+  },
+  {
+   "vid": "27216",
+   "gloss": "help",
+   "kind": "vocab",
+   "words": [
+    "help"
+   ],
+   "first": "help",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.8
+  },
+  {
+   "vid": "27217",
+   "gloss": "help",
+   "kind": "vocab",
+   "words": [
+    "help"
+   ],
+   "first": "help",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.14
+  },
+  {
+   "vid": "17710",
+   "gloss": "drink",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.34
+  },
+  {
+   "vid": "17720",
+   "gloss": "drink",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "12328",
+   "gloss": "computer",
+   "kind": "vocab",
+   "words": [
+    "computer"
+   ],
+   "first": "computer",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.94
+  },
+  {
+   "vid": "12314",
+   "gloss": "computer",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.47
+  },
+  {
+   "vid": "12315",
+   "gloss": "computer",
+   "kind": "vocab",
+   "words": [
+    "computer"
+   ],
+   "first": "computer",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.94
+  },
+  {
+   "vid": "12316",
+   "gloss": "computer",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.47
+  },
+  {
+   "vid": "12317",
+   "gloss": "computer",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.8
+  },
+  {
+   "vid": "12318",
+   "gloss": "computer",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "12326",
+   "gloss": "computer",
+   "kind": "vocab",
+   "words": [
+    "computer"
+   ],
+   "first": "computer",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.47
+  },
+  {
+   "vid": "12327",
+   "gloss": "computer",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "63226",
+   "gloss": "who",
+   "kind": "vocab",
+   "words": [
+    "who"
+   ],
+   "first": "who",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.27
+  },
+  {
+   "vid": "63229",
+   "gloss": "who",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.0
+  },
+  {
+   "vid": "63231",
+   "gloss": "who",
+   "kind": "vocab",
+   "words": [
+    "deaf"
+   ],
+   "first": "deaf",
+   "commit_at": 39,
+   "commit_delay_s": 0.47,
+   "duration_s": 3.13
+  },
+  {
+   "vid": "63236",
+   "gloss": "who",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "63237",
+   "gloss": "who",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "34733",
+   "gloss": "man",
+   "kind": "vocab",
+   "words": [
+    "fine"
+   ],
+   "first": "fine",
+   "commit_at": 39,
+   "commit_delay_s": 0.47,
+   "duration_s": 2.94
+  },
+  {
+   "vid": "34734",
+   "gloss": "man",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.27
+  },
+  {
+   "vid": "11622",
+   "gloss": "cold",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.54
+  },
+  {
+   "vid": "11627",
+   "gloss": "cold",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.84
+  },
+  {
+   "vid": "08916",
+   "gloss": "candy",
+   "kind": "vocab",
+   "words": [
+    "drink"
+   ],
+   "first": "drink",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.94
+  },
+  {
+   "vid": "08919",
+   "gloss": "candy",
+   "kind": "vocab",
+   "words": [
+    "candy"
+   ],
+   "first": "candy",
+   "commit_at": 26,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.87
+  },
+  {
+   "vid": "08920",
+   "gloss": "candy",
+   "kind": "vocab",
+   "words": [
+    "candy"
+   ],
+   "first": "candy",
+   "commit_at": 37,
+   "commit_delay_s": 0.33,
+   "duration_s": 2.54
+  },
+  {
+   "vid": "08925",
+   "gloss": "candy",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "64287",
+   "gloss": "yes",
+   "kind": "vocab",
+   "words": [
+    "yes"
+   ],
+   "first": "yes",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.27
+  },
+  {
+   "vid": "64281",
+   "gloss": "yes",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.4
+  },
+  {
+   "vid": "62970",
+   "gloss": "what",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.93
+  },
+  {
+   "vid": "62965",
+   "gloss": "what",
+   "kind": "vocab",
+   "words": [
+    "what"
+   ],
+   "first": "what",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.47
+  },
+  {
+   "vid": "63665",
+   "gloss": "woman",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.4
+  },
+  {
+   "vid": "63666",
+   "gloss": "woman",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.34
+  },
+  {
+   "vid": "63669",
+   "gloss": "woman",
+   "kind": "vocab",
+   "words": [
+    "fine"
+   ],
+   "first": "fine",
+   "commit_at": 40,
+   "commit_delay_s": 0.53,
+   "duration_s": 3.13
+  },
+  {
+   "vid": "63673",
+   "gloss": "woman",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "14882",
+   "gloss": "deaf",
+   "kind": "vocab",
+   "words": [
+    "deaf"
+   ],
+   "first": "deaf",
+   "commit_at": 36,
+   "commit_delay_s": 0.27,
+   "duration_s": 3.6
+  },
+  {
+   "vid": "20980",
+   "gloss": "family",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.8
+  },
+  {
+   "vid": "20986",
+   "gloss": "family",
+   "kind": "vocab",
+   "words": [
+    "family"
+   ],
+   "first": "family",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.0
+  },
+  {
+   "vid": "20987",
+   "gloss": "family",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "38525",
+   "gloss": "no",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.2
+  },
+  {
+   "vid": "38529",
+   "gloss": "no",
+   "kind": "vocab",
+   "words": [
+    "deaf"
+   ],
+   "first": "deaf",
+   "commit_at": 43,
+   "commit_delay_s": 0.73,
+   "duration_s": 3.6
+  },
+  {
+   "vid": "38534",
+   "gloss": "no",
+   "kind": "vocab",
+   "words": [
+    "no"
+   ],
+   "first": "no",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.8
+  },
+  {
+   "vid": "63284",
+   "gloss": "why",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.25
+  },
+  {
+   "vid": "63285",
+   "gloss": "why",
+   "kind": "vocab",
+   "words": [
+    "why"
+   ],
+   "first": "why",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 3.2
+  },
+  {
+   "vid": "63289",
+   "gloss": "why",
+   "kind": "vocab",
+   "words": [
+    "why"
+   ],
+   "first": "why",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.87
+  },
+  {
+   "vid": "63281",
+   "gloss": "why",
+   "kind": "vocab",
+   "words": [
+    "why"
+   ],
+   "first": "why",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.47
+  },
+  {
+   "vid": "36930",
+   "gloss": "mother",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.27
+  },
+  {
+   "vid": "36931",
+   "gloss": "mother",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.74
+  },
+  {
+   "vid": "36933",
+   "gloss": "mother",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.47
+  },
+  {
+   "vid": "36937",
+   "gloss": "mother",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "28108",
+   "gloss": "hot",
+   "kind": "vocab",
+   "words": [
+    "hot"
+   ],
+   "first": "hot",
+   "commit_at": 34,
+   "commit_delay_s": 0.13,
+   "duration_s": 2.34
+  },
+  {
+   "vid": "28116",
+   "gloss": "hot",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.47
+  },
+  {
+   "vid": "64211",
+   "gloss": "year",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.74
+  },
+  {
+   "vid": "64210",
+   "gloss": "year",
+   "kind": "vocab",
+   "words": [
+    "year"
+   ],
+   "first": "year",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "64212",
+   "gloss": "year",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.74
+  },
+  {
+   "vid": "64213",
+   "gloss": "year",
+   "kind": "vocab",
+   "words": [
+    "year"
+   ],
+   "first": "year",
+   "commit_at": 44,
+   "commit_delay_s": 0.8,
+   "duration_s": 3.27
+  },
+  {
+   "vid": "64218",
+   "gloss": "year",
+   "kind": "vocab",
+   "words": [
+    "year"
+   ],
+   "first": "year",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.94
+  },
+  {
+   "vid": "25072",
+   "gloss": "good",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "25067",
+   "gloss": "good",
+   "kind": "vocab",
+   "words": [
+    "what"
+   ],
+   "first": "what",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.47
+  },
+  {
+   "vid": "04709",
+   "gloss": "bad",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.2
+  },
+  {
+   "vid": "04715",
+   "gloss": "bad",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.13
+  },
+  {
+   "vid": "04718",
+   "gloss": "bad",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "63790",
+   "gloss": "work",
+   "kind": "vocab",
+   "words": [
+    "work"
+   ],
+   "first": "work",
+   "commit_at": 29,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "63791",
+   "gloss": "work",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "63793",
+   "gloss": "work",
+   "kind": "vocab",
+   "words": [
+    "work"
+   ],
+   "first": "work",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.6
+  },
+  {
+   "vid": "63795",
+   "gloss": "work",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "63799",
+   "gloss": "work",
+   "kind": "vocab",
+   "words": [
+    "work"
+   ],
+   "first": "work",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "62501",
+   "gloss": "water",
+   "kind": "vocab",
+   "words": [
+    "water"
+   ],
+   "first": "water",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.2
+  },
+  {
+   "vid": "62503",
+   "gloss": "water",
+   "kind": "vocab",
+   "words": [
+    "water"
+   ],
+   "first": "water",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.8
+  },
+  {
+   "vid": "62159",
+   "gloss": "walk",
+   "kind": "vocab",
+   "words": [
+    "walk"
+   ],
+   "first": "walk",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.94
+  },
+  {
+   "vid": "62164",
+   "gloss": "walk",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.73
+  },
+  {
+   "vid": "62170",
+   "gloss": "walk",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "21871",
+   "gloss": "fine",
+   "kind": "vocab",
+   "words": [
+    "fine"
+   ],
+   "first": "fine",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "38995",
+   "gloss": "now",
+   "kind": "vocab",
+   "words": [
+    "want"
+   ],
+   "first": "want",
+   "commit_at": 36,
+   "commit_delay_s": 0.27,
+   "duration_s": 2.8
+  },
+  {
+   "vid": "38997",
+   "gloss": "now",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "62246",
+   "gloss": "want",
+   "kind": "vocab",
+   "words": [
+    "now"
+   ],
+   "first": "now",
+   "commit_at": 29,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.54
+  },
+  {
+   "vid": "62248",
+   "gloss": "want",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.73
+  },
+  {
+   "vid": "49596",
+   "gloss": "school",
+   "kind": "vocab",
+   "words": [
+    "school"
+   ],
+   "first": "school",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.27
+  },
+  {
+   "vid": "49599",
+   "gloss": "school",
+   "kind": "vocab",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.87
+  },
+  {
+   "vid": "03516",
+   "gloss": "artist",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.94
+  },
+  {
+   "vid": "10093",
+   "gloss": "chase",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.47
+  },
+  {
+   "vid": "44045",
+   "gloss": "power",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.6
+  },
+  {
+   "vid": "02865",
+   "gloss": "apart",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.8
+  },
+  {
+   "vid": "25486",
+   "gloss": "grapes",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.47
+  },
+  {
+   "vid": "38130",
+   "gloss": "new",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.6
+  },
+  {
+   "vid": "43598",
+   "gloss": "politics",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "44274",
+   "gloss": "prepare",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "39957",
+   "gloss": "open",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.8
+  },
+  {
+   "vid": "42505",
+   "gloss": "phrase",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.0
+  },
+  {
+   "vid": "05216",
+   "gloss": "basic",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.92
+  },
+  {
+   "vid": "35455",
+   "gloss": "medicine",
+   "kind": "other",
+   "words": [
+    "school"
+   ],
+   "first": "school",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 4.07
+  },
+  {
+   "vid": "06931",
+   "gloss": "boat",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "54807",
+   "gloss": "sting",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "56357",
+   "gloss": "swimming",
+   "kind": "other",
+   "words": [
+    "walk"
+   ],
+   "first": "walk",
+   "commit_at": 35,
+   "commit_delay_s": 0.2,
+   "duration_s": 3.73
+  },
+  {
+   "vid": "64383",
+   "gloss": "you",
+   "kind": "other",
+   "words": [
+    "yes"
+   ],
+   "first": "yes",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "64003",
+   "gloss": "wrench",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "57487",
+   "gloss": "terrible",
+   "kind": "other",
+   "words": [
+    "computer"
+   ],
+   "first": "computer",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 3.07
+  },
+  {
+   "vid": "04132",
+   "gloss": "audiologist",
+   "kind": "other",
+   "words": [
+    "deaf"
+   ],
+   "first": "deaf",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.74
+  },
+  {
+   "vid": "44487",
+   "gloss": "pride",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.27
+  },
+  {
+   "vid": "10711",
+   "gloss": "christmas",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "35119",
+   "gloss": "match",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.74
+  },
+  {
+   "vid": "36828",
+   "gloss": "more",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.94
+  },
+  {
+   "vid": "38858",
+   "gloss": "not",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.14
+  },
+  {
+   "vid": "36901",
+   "gloss": "mosquito",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.5
+  },
+  {
+   "vid": "59354",
+   "gloss": "tranquil",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.27
+  },
+  {
+   "vid": "59727",
+   "gloss": "trophy",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "06317",
+   "gloss": "biology",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.14
+  },
+  {
+   "vid": "55913",
+   "gloss": "superman",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "58682",
+   "gloss": "today",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "51751",
+   "gloss": "simple",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.4
+  },
+  {
+   "vid": "07445",
+   "gloss": "boyfriend",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.94
+  },
+  {
+   "vid": "05300",
+   "gloss": "bathroom",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.6
+  },
+  {
+   "vid": "56390",
+   "gloss": "swing",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.8
+  },
+  {
+   "vid": "37089",
+   "gloss": "move",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.13
+  },
+  {
+   "vid": "34390",
+   "gloss": "magazine",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "53486",
+   "gloss": "south",
+   "kind": "other",
+   "words": [
+    "yes"
+   ],
+   "first": "yes",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.13
+  },
+  {
+   "vid": "39877",
+   "gloss": "only",
+   "kind": "other",
+   "words": [
+    "candy"
+   ],
+   "first": "candy",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "56769",
+   "gloss": "take turns",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "05794",
+   "gloss": "behavior",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.07
+  },
+  {
+   "vid": "39287",
+   "gloss": "obtain",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "05020",
+   "gloss": "baptize",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.07
+  },
+  {
+   "vid": "46495",
+   "gloss": "receive",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "52290",
+   "gloss": "slave",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "18374",
+   "gloss": "economy",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.87
+  },
+  {
+   "vid": "62757",
+   "gloss": "weekly",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.94
+  },
+  {
+   "vid": "41559",
+   "gloss": "pause",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "39350",
+   "gloss": "ocean",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 4.0
+  },
+  {
+   "vid": "30264",
+   "gloss": "interpret",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "26806",
+   "gloss": "hawaii",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.27
+  },
+  {
+   "vid": "50122",
+   "gloss": "see",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.4
+  },
+  {
+   "vid": "52215",
+   "gloss": "skunk",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.59
+  },
+  {
+   "vid": "03102",
+   "gloss": "appropriate",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.84
+  },
+  {
+   "vid": "07933",
+   "gloss": "brother",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "19746",
+   "gloss": "evening",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "13250",
+   "gloss": "cop",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.6
+  },
+  {
+   "vid": "06375",
+   "gloss": "birth",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "44777",
+   "gloss": "professional",
+   "kind": "other",
+   "words": [],
+   "first": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.84
+  },
+  {
+   "vid": "00690",
+   "gloss": "accountant",
+   "kind": "other",
+   "words": [
+    "school"
+   ],
+   "first": "school",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 4.47
+  }
+ ]
+}

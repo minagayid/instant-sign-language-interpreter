@@ -1,80 +1,147 @@
-# Instant Sign-Language Interpreter
+# Instant Sign Language Interpreter
 
-A research-to-deployment starter for **video-based ASL gloss recognition**. It now includes a temporal Transformer/LSTM pipeline for WLASL isolated-word clips, a continuous sliding-window decoder, an explicit A–Z alphabet scaffold, and the original static image demo.
+Reads sign language from a webcam and puts text on screen for the other person
+on the call. Runs entirely on your own machine, with free and open components.
 
-> **Scope matters:** WLASL is an isolated word-level recognition dataset, not a complete continuous ASL-to-English translation corpus. This repository provides the architecture and runnable training/inference path; it does not honestly claim a complete IRL translator until trained and evaluated on signer-disjoint, consented, continuous data with non-manual markers and language modeling.
+Two recognisers ship in this repository:
 
-## Capabilities
+| Language | What it recognises | Vocabulary |
+| --- | --- | --- |
+| ASL | isolated signs, one at a time | 28 words |
+| Arabic sign language | fingerspelling, one letter at a time | 32 letters |
 
-- **Temporal Transformer or LSTM:** MobileNetV3 frame encoder followed by a temporal model over 16–32 frames.
-- **WLASL metadata pipeline:** fetches official metadata and creates a local manifest without redistributing videos.
-- **Continuous baseline decoding:** overlapping video windows, confidence filtering, and repeated-gloss collapse.
-- **Full alphabet registry:** A–Z scaffold for licensed alphabet data. `J` and `Z` require motion-aware clips.
-- **Deployment:** FastAPI `/predict-video` and `/translate-video`; Streamlit video UI; Docker image.
-- **Original static mode:** Sign Language Digits Dataset and ImageFolder training remain supported.
+**Read the numbers before the demo.** On signers the model never saw:
 
-## Install and prepare
+- ASL words: 48% top-1, 79% top-3 over 28 signs, measured on 4 held-out signers.
+- End to end (what a reader actually gets): it captions 46% of signs, and 75% of
+  the signs it does caption are correct. One out-of-vocabulary sign in seven
+  still produces a wrong word.
+- Arabic letters: 68% over 32 letters when trained on two recording corpora and
+  tested on two it never saw. Same-corpus accuracy is 93%, which is the
+  optimistic number and not the one to trust.
+- Delay from the start of a sign to a word on screen: ~1.3 s of context plus
+  ~40 ms per frame of processing on one CPU core.
+
+Full per-sign tables, confusions and latency: [`docs/RESULTS.md`](docs/RESULTS.md).
+
+This is a captioning aid for a conversation between two people who are willing
+to work with it. It is not a sign-language translator: it has no grammar, no
+non-manual markers, no continuous signing, and no idea what a sentence is. It
+must not be used for medical, legal, employment or emergency communication.
+
+## What it does and does not do
+
+It does: take webcam frames, extract hand and body landmarks with MediaPipe,
+classify the landmark sequence with a small recurrent model, gate the output
+through a stability decoder, and print the words it is confident about.
+
+It does not: translate ASL grammar into English, handle two-handed continuous
+signing, keep up with a fluent signer, or recognise anything outside its
+vocabulary. Signs outside the vocabulary are supposed to come back as
+"out of vocabulary" rather than as a guess, and that works about 86% of the time.
+
+## Run it
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e '.[dev,ui]'
+pip install -r requirements.txt
 
-# WLASL metadata only; read C-UDA first and obtain clips through the official process.
-python scripts/download_wlasl.py --subset 2000
-# Put licensed/local clips in data/wlasl/videos/<video_id>.mp4
+# models and MediaPipe task files are committed, so this works offline
+python -m uvicorn server.app:app --host 127.0.0.1 --port 8000
+# open http://127.0.0.1:8000 and press "Start camera"
 ```
 
-## Train temporal WLASL model
+The page shows the signer on the left and the caption on the right. Switch
+between ASL words and Arabic letters with the dropdown. The camera feed is
+mirrored for your comfort; the frames sent to the model are not mirrored,
+because that is how the training videos were recorded.
+
+No webcam? Run a clip through the same path:
 
 ```bash
-python scripts/train_video.py \
-  --manifest data/wlasl/manifest_wlasl2000.jsonl \
-  --videos data/wlasl/videos \
-  --architecture transformer \
-  --frames 16 \
-  --output artifacts/wlasl_transformer.pt
+curl -X POST "http://127.0.0.1:8000/translate-video?lang=asl" -F "file=@clip.mp4"
 ```
 
-Use `--architecture lstm` for the LSTM alternative. For a quick pipeline smoke test, use a small local subset with `--limit-classes 100`; do not interpret that as production quality.
+## How it works
 
-## Train A–Z alphabet model
+```
+webcam ──► JPEG frame ──► MediaPipe hands + pose ──► 156-dim feature vector
+                                                        │
+                          32-frame window (~2.1 s) ◄────┘
+                                    │
+                     GRU (ASL words) / MLP (Arabic letters)
+                                    │
+                    stability decoder: confidence + hold + re-arm
+                                    │
+                            text for the reader
+```
+
+One feature extractor serves training and inference, so the model never sees a
+distribution at inference that it was not trained on. The decoder commits a word
+only when the same class wins for several frames in a row at high confidence,
+and it re-arms only after the signer comes back to rest, which stops one sign
+from producing three words as the window slides.
+
+The webcam loop, the offline video endpoint and the evaluation script all call
+the same `signlang.engine.Recognizer`, so the numbers in `docs/` describe the
+code that runs.
+
+## Data
+
+- **ASL words**: WLASL (2,000 glosses, per-clip signer ids) under the
+  Computational Use of Data Agreement: free for computational research, not for
+  commercial use, and the videos are not redistributed here. 28 glosses with
+  enough clips and signers were used; 569 clips were processed, 0 failed.
+- **Arabic letters**: a CC BY-SA 4.0 landmark corpus that merges four Arabic
+  alphabet datasets, 32 classes, 257k samples, four different recording setups.
+
+Licences, what each permits, and what was rejected and why: [`DATASETS.md`](DATASETS.md).
+
+## Reproduce
 
 ```bash
-python scripts/prepare_alphabet.py
-# Populate data/asl-alphabet/A ... data/asl-alphabet/Z with licensed images.
-python scripts/train.py --data-dir data/asl-alphabet --epochs 8 --output artifacts/asl_alphabet.pt
+python scripts/download_models.py                 # MediaPipe task files
+python scripts/extract_features.py --manifest data/manifest.json \
+    --video-dir data/videos --out data/features/asl
+python scripts/train_words.py --features data/features/asl
+python scripts/eval_live.py --features data/features/asl
+python scripts/build_arabic.py --parquet data/ar_landmarks.parquet
+python scripts/benchmark.py --clips data/clips
+python scripts/smoke_live.py --clips data/clips
+python scripts/make_results.py                    # rebuild docs/RESULTS.md
 ```
 
-For true fingerspelling, collect/obtain short videos and train the temporal model; static A–Z images are insufficient for `J` and `Z`.
+`data/` is not committed: the corpora are large and their licences do not allow
+redistribution. The trained checkpoints (`models/*.pt`, ~600 KB) are committed so
+the app runs without any download.
 
-## Run
+## Repository layout
 
-```bash
-# Video API (set VIDEO_MODEL to your trained checkpoint)
-VIDEO_MODEL=artifacts/wlasl_transformer.pt uvicorn signlang.api:app --host 0.0.0.0 --port 8000
-curl http://localhost:8000/health
-curl -X POST http://localhost:8000/predict-video -F video=@clip.mp4
-curl -X POST http://localhost:8000/translate-video -F video=@clip.mp4
-
-# UI
-VIDEO_MODEL=artifacts/wlasl_transformer.pt streamlit run app.py
+```
+signlang/features.py    MediaPipe landmarks -> feature vector (one code path)
+signlang/model.py       GRU sign classifier
+signlang/letters.py     MLP letter classifier
+signlang/engine.py      the recogniser: buffer + model + decoder + text
+signlang/streaming.py   stability decoder, re-arming, latency meter
+signlang/text.py        glosses and letters -> readable text
+server/app.py           local FastAPI server, WebSocket + offline endpoint
+server/static/          the webcam page
+scripts/                extraction, training, evaluation, benchmarks
+docs/RESULTS.md         measured numbers, generated from docs/*.json
 ```
 
-`/predict-video` returns one WLASL gloss for an isolated clip. `/translate-video` applies overlapping windows and returns a decoded gloss stream. This is a baseline segmentation/decoding strategy—not a sentence-level ASL grammar translator.
+## Known limits
 
-## Production completion checklist
+- 28 signs and 32 letters is a small vocabulary; ASL has thousands of signs.
+- Signer-disjoint accuracy is 48% top-1; two signs (`bad`, `man`) score 0%.
+  Half the signs produce no output at all, because the decoder would rather stay
+  quiet than guess.
+- Signs that look alike at the hand level (`what`, `before`, `why`) are confused.
+- One signer, front-facing, hands visible, decent light. Two people signing at
+  once will not work.
+- Arabic support is fingerspelling only. No Arabic word-level or continuous
+  corpus was usable without a signed request, so no such claim is made here.
+- Trained on dictionary-style clips: single sign, short, centred. A real
+  conversation drifts away from that quickly.
 
-1. Obtain permissions and comply with WLASL C-UDA; add consented continuous ASL data for deployment.
-2. Add hand, face, and body-pose streams; WLASL RGB alone misses important non-manual markers.
-3. Replace isolated-gloss windows with continuous boundary detection and a sequence-to-sequence/CTC model trained on continuous sign-language translation data.
-4. Add signer-disjoint, geography/dialect-aware evaluation: gloss accuracy/top-k, segmentation F1, WER/CER, latency, calibration, and subgroup performance.
-5. Add human-in-the-loop correction, abstention, and monitoring for domain shift.
-6. Do not use as the sole channel for emergency, medical, legal, employment, or other high-stakes communication.
-
-## Sources
-
-- [Official WLASL repository and C-UDA notice](https://github.com/dxli94/WLASL)
-- [WLASL project page](https://dxli94.github.io/WLASL/)
-- [WLASL paper](https://arxiv.org/abs/1910.11006)
-
-Code is MIT licensed. Dataset and model terms remain those of their upstream sources.
+Code is MIT licensed. Dataset terms remain those of their upstream sources.

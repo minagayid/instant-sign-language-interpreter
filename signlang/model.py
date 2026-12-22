@@ -1,30 +1,71 @@
+"""Sequence classifier over MediaPipe landmark features.
+
+A small unidirectional GRU: it runs in a few milliseconds per window on a CPU,
+which is what a live webcam loop needs, and it can consume a streaming window
+without waiting for future frames.
+"""
+
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Sequence
 
 import torch
 from torch import nn
-from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
+
+FEATURE_DIM = 156
 
 
-def build_model(num_classes: int) -> nn.Module:
-    model = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.DEFAULT)
-    in_features = model.classifier[-1].in_features
-    model.classifier[-1] = nn.Linear(in_features, num_classes)
-    return model
+class SignGRU(nn.Module):
+    def __init__(self, num_classes: int, hidden: int = 128, layers: int = 2, dropout: float = 0.2):
+        super().__init__()
+        self.input_norm = nn.LayerNorm(FEATURE_DIM)
+        self.gru = nn.GRU(
+            FEATURE_DIM,
+            hidden,
+            num_layers=layers,
+            batch_first=True,
+            dropout=dropout if layers > 1 else 0.0,
+        )
+        self.head = nn.Sequential(nn.Dropout(dropout), nn.Linear(hidden, num_classes))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.input_norm(x)
+        out, _ = self.gru(x)
+        # Mean of the last third of the window: the settled part of the sign,
+        # and still causal so it works on a live stream.
+        k = max(1, out.shape[1] // 3)
+        return self.head(out[:, -k:, :].mean(dim=1))
 
 
-def save_checkpoint(model: nn.Module, classes: Sequence[str], path: str | Path) -> None:
+def save_checkpoint(model: nn.Module, classes: list[str], path: str | Path, meta: dict | None = None) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"state_dict": model.state_dict(), "classes": list(classes), "architecture": "mobilenet_v3_small"}, path)
+    torch.save(
+        {
+            "state_dict": model.state_dict(),
+            "classes": list(classes),
+            "architecture": "sign_gru_v1",
+            "feature_dim": FEATURE_DIM,
+            "hidden": model.gru.hidden_size,
+            "layers": model.gru.num_layers,
+            "meta": meta or {},
+        },
+        path,
+    )
 
 
-def load_checkpoint(path: str | Path, device: str = "cpu") -> tuple[nn.Module, list[str]]:
+def load_checkpoint(path: str | Path, device: str = "cpu"):
     payload = torch.load(path, map_location=device, weights_only=False)
     classes = payload["classes"]
-    model = build_model(len(classes))
+    sd = payload["state_dict"]
+    hidden = payload.get("hidden") or int(sd["gru.weight_hh_l0"].shape[1])
+    layers = payload.get("layers") or sum(
+        1 for k in sd if k.startswith("gru.weight_ih_l") and k.endswith("_l0") or k.startswith("gru.weight_ih_l")
+    ) // 2
+    layers = payload.get("layers") or max(
+        int(k.split("_l")[-1]) for k in sd if k.startswith("gru.weight_ih_l")
+    ) + 1
+    model = SignGRU(len(classes), hidden=hidden, layers=layers)
     model.load_state_dict(payload["state_dict"])
     model.to(device).eval()
-    return model, classes
+    return model, classes, payload.get("meta", {})

@@ -1,0 +1,123 @@
+"""Render docs/RESULTS.md from the measured JSON files.
+
+Everything in the results page is read from a measurement file that a script in
+this repo produced; nothing is typed by hand.
+
+    python scripts/make_results.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+
+
+def load(name, default=None):
+    p = DOCS / name
+    if not p.exists():
+        return default
+    return json.loads(p.read_text())
+
+
+def pct(x):
+    return "–" if x is None else f"{100 * x:.0f}%"
+
+
+def main() -> int:
+    words = load("asl_words_metrics.json")
+    live = load("live_eval.json")
+    ar = load("arsl_letters_metrics.json")
+    lat = load("latency.json")
+    smoke = load("smoke_live.json")
+
+    lines = []
+    a = lines.append
+    a("# Measured results\n")
+    a("Every number on this page comes from a script in this repository reading a "
+      "file in `docs/`. Nothing here is a claim that was not run.\n")
+
+    if words:
+        a("## ASL words: per-window classifier\n")
+        a(f"- Signs: {len(words['vocab'])}")
+        a(f"- Held-out signers: {words['held_out_signers']} (no clip from these signers was trained on)")
+        a(f"- Test windows: {words['test_vocab_clips']}")
+        a(f"- **Top-1 accuracy on held-out signers: {pct(words['top1'])}**")
+        a(f"- Top-3 accuracy: {pct(words['top3'])}")
+        a(f"- Out-of-vocabulary clips correctly rejected: {pct(words['oov_recall'])}")
+        a(f"- Clips with no hands / not signing correctly called idle: {pct(words['idle_recall'])}\n")
+        a("| sign | test clips | top-1 |")
+        a("| --- | --- | --- |")
+        for g, v in sorted(words["per_class"].items(), key=lambda kv: kv[1]["top1"]):
+            a(f"| {g} | {v['n']} | {v['top1_pct']}% |")
+        a("")
+        if words.get("top_confusions"):
+            a("Most frequent confusions on held-out signers:\n")
+            a("| true | predicted | count |")
+            a("| --- | --- | --- |")
+            for c in words["top_confusions"][:8]:
+                a(f"| {c['true']} | {c['predicted']} | {c['n']} |")
+            a("")
+
+    if live:
+        a("## ASL words: end to end through the live decoder\n")
+        a("A clip counts as correct only if the first word the decoder commits is the clip's "
+          "real sign. This is what a second person reading the captions would actually get.\n")
+        a(f"- Held-out clips: {live['vocab_clips']}")
+        a(f"- Clips that produced a word at all (coverage): {pct(live['coverage'])}")
+        a(f"- **Accuracy among the clips it did caption: {pct(live['accuracy_when_committed'])}**")
+        a(f"- Signs correctly captioned out of every sign attempted: {pct(live['accuracy_overall'])}")
+        a(f"- Time from the start of a sign to the first word on screen: median "
+          f"{live['median_commit_delay_s']} s, 95th percentile {live['p95_commit_delay_s']} s "
+          f"(plus ~1.3 s of context before the first decision is allowed)")
+        a(f"- Out-of-vocabulary clips that wrongly produced a word: {pct(live['oov_false_commit_rate'])} "
+          f"of {live['oov_clips']}\n")
+        a("| sign | correct | clips |")
+        a("| --- | --- | --- |")
+        for g, v in sorted(live["per_gloss"].items(), key=lambda kv: (kv[1]["correct"] / kv[1]["n"], kv[0])):
+            a(f"| {g} | {v['correct']} | {v['n']} |")
+        a("")
+
+    if ar:
+        cc = ar["results"]["cross_corpus"]
+        ic = ar["results"]["in_corpus"]
+        a("## Arabic fingerspelling: 32 letters\n")
+        a(f"- Letters: {len(ar['classes'])}")
+        a(f"- Same-corpus random split (optimistic reference): {pct(ic['acc'])} on {ic['n']} samples")
+        a(f"- **Trained on `{'+'.join(cc['train_sources'])}`, tested on `{'+'.join(cc['test_sources'])}`: "
+          f"{pct(cc['acc'])} on {cc['n']} samples** — different people, different recording setups")
+        a("\n| letter | accuracy | samples |")
+        a("| --- | --- | --- |")
+        for k, v in sorted(cc["per_class"].items(), key=lambda kv: kv[1]["acc"]):
+            a(f"| {k} ({ar['letters'].get(k, '')}) | {100 * v['acc']:.0f}% | {v['n']} |")
+        a("")
+
+    if lat:
+        pf = lat["per_frame_ms"]
+        st = lat["stages"]
+        a("## Latency, measured on real video\n")
+        a(f"- {lat['clips']} real clips, {lat['frames']} frames, single CPU core")
+        a(f"- **Per frame end to end (decode + landmarks + model + decoder): "
+          f"{pf['p50']} ms median, {pf['p95']} ms 95th percentile**")
+        a(f"- Landmark extraction alone: {st['extract']['p50_ms']} ms median")
+        a(f"- Model inference alone: {st['model']['p50_ms']} ms median")
+        a(f"- JPEG decode: {st['decode']['p50_ms']} ms median\n")
+
+    if smoke:
+        a("## Live socket smoke test\n")
+        a("Real server, real WebSocket, JPEG frames streamed the way the browser page streams them:\n")
+        a("| clip | frames | text committed | median round trip |")
+        a("| --- | --- | --- | --- |")
+        for c in smoke:
+            a(f"| {c['clip']} | {c['frames']} | {c['text'] or '(nothing committed)'} | {c['latency_ms']['p50']} ms |")
+        a("")
+
+    (DOCS / "RESULTS.md").write_text("\n".join(lines) + "\n")
+    print("wrote docs/RESULTS.md", len(lines), "lines")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

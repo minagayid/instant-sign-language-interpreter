@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Instant Sign Language Interpreter</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --ink:#e6edf3; --dim:#8b949e;
+          --ok:#3fb950; --warn:#d29922; --bad:#f85149; --accent:#58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; font-weight:600; margin:0; letter-spacing:.2px; }
+  header .spacer { flex:1; }
+  .pill { border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:12px; color:var(--dim); }
+  main { display:grid; grid-template-columns: 1.1fr 1fr; gap:16px; padding:16px 20px 24px; max-width:1280px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .panel h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim);
+              margin:0; padding:10px 14px; border-bottom:1px solid var(--line); font-weight:600; }
+  .stage { position:relative; background:#000; aspect-ratio:4/3; }
+  video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
+  .overlay { position:absolute; left:12px; bottom:12px; right:12px; display:flex; gap:8px; align-items:center; }
+  .badge { font-size:12px; padding:3px 8px; border-radius:6px; background:#000a; border:1px solid var(--line); }
+  .caption { padding:22px; min-height:190px; display:flex; flex-direction:column; justify-content:center; }
+  #text { font-size:30px; line-height:1.35; min-height:42px; word-break:break-word; }
+  #text.rtl { direction:rtl; text-align:right; font-size:38px; }
+  .sub { color:var(--dim); font-size:13px; margin-top:10px; min-height:18px; }
+  .bar { height:6px; background:#21262d; border-radius:4px; overflow:hidden; margin-top:16px; }
+  .bar > i { display:block; height:100%; width:0; background:var(--ok); transition:width .08s linear; }
+  .row { display:flex; gap:10px; align-items:center; padding:12px 14px; border-top:1px solid var(--line); flex-wrap:wrap; }
+  button, select { background:#21262d; color:var(--ink); border:1px solid var(--line); border-radius:8px;
+                   padding:8px 12px; font-size:13px; cursor:pointer; }
+  button.primary { background:#238636; border-color:#2ea043; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; padding:12px 14px; }
+  .stat { background:#0d1117; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .stat b { display:block; font-size:16px; font-weight:600; }
+  .stat span { font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; }
+  .words { padding:10px 14px 16px; display:flex; gap:6px; flex-wrap:wrap; min-height:40px; }
+  .word { font-size:13px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; background:#0d1117; }
+  .foot { color:var(--dim); font-size:12px; padding:0 20px 28px; max-width:1280px; line-height:1.6; }
+  .warn { color:var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Instant Sign Language Interpreter</h1>
+  <span class="pill" id="modelInfo">loading…</span>
+  <span class="spacer"></span>
+  <select id="lang" aria-label="Language">
+    <option value="asl">ASL words (28 signs)</option>
+    <option value="arsl">Arabic fingerspelling (32 letters)</option>
+  </select>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Signer</h2>
+    <div class="stage">
+      <video id="cam" autoplay playsinline muted></video>
+      <div class="overlay">
+        <span class="badge" id="status">starting</span>
+        <span class="badge" id="live">—</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="primary" id="start">Start camera</button>
+      <button id="stop" disabled>Stop</button>
+      <button id="reset">Clear text</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Reader</h2>
+    <div class="caption">
+      <div id="text"></div>
+      <div class="sub" id="sub">Point the camera at the signer. Nothing leaves this machine.</div>
+      <div class="bar"><i id="conf"></i></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s1">–</b><span>frame</span></div>
+      <div class="stat"><b id="s2">–</b><span>extract</span></div>
+      <div class="stat"><b id="s3">–</b><span>model</span></div>
+      <div class="stat"><b id="s4">–</b><span>fps</span></div>
+    </div>
+    <div class="words" id="words"></div>
+  </section>
+</main>
+
+<p class="foot">
+  Recognises only the signs listed in the model card; anything else should come back as
+  <span class="warn">out of vocabulary</span> rather than as a guess. This is a captioning aid, not a
+  substitute for a qualified interpreter, and it is not for medical, legal or emergency use.
+</p>
+
+<script>
+const cam = document.getElementById('cam');
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+const els = {
+  status: document.getElementById('status'), text: document.getElementById('text'),
+  sub: document.getElementById('sub'), conf: document.getElementById('conf'),
+  words: document.getElementById('words'), modelInfo: document.getElementById('modelInfo'),
+  live: document.getElementById('live'),
+};
+let ws = null, stream = null, timer = null, sending = false, lang = 'asl';
+
+function setStatus(s) {
+  els.status.textContent = s;
+  const colors = { committed: 'var(--ok)', listening: 'var(--accent)', uncertain: 'var(--warn)',
+                   out_of_vocabulary: 'var(--bad)', idle: 'var(--dim)', warming_up: 'var(--dim)' };
+  els.status.style.color = colors[s] || 'var(--ink)';
+}
+
+async function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/ws`);
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = () => { ws.send(JSON.stringify({ type: 'set_language', lang })); };
+  ws.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.type === 'language') { if (!m.ok) els.sub.textContent = 'model missing for ' + m.lang; return; }
+    if (m.error) { els.sub.textContent = m.error; return; }
+    if (m.type !== 'prediction') return;
+    setStatus(m.status);
+    els.text.textContent = m.text || '';
+    els.text.classList.toggle('rtl', m.lang === 'arsl');
+    els.conf.style.width = Math.round(100 * m.confidence) + '%';
+    els.conf.style.background = m.confidence > 0.75 ? 'var(--ok)' : m.confidence > 0.5 ? 'var(--warn)' : 'var(--bad)';
+    els.sub.textContent = m.label ? `${m.label} · ${(m.confidence * 100).toFixed(0)}%` : '';
+    document.getElementById('s1').textContent = m.latency_ms + ' ms';
+    document.getElementById('s2').textContent = m.extract_ms + ' ms';
+    document.getElementById('s3').textContent = m.infer_ms + ' ms';
+    document.getElementById('s4').textContent = m.latency && m.latency.fps ? m.latency.fps : '–';
+    els.words.innerHTML = (m.words || []).map(w => `<span class="word">${w}</span>`).join('');
+  };
+  ws.onclose = () => { els.live.textContent = 'disconnected'; };
+}
+
+function grab() {
+  if (!ws || ws.readyState !== 1 || sending || !cam.videoWidth) return;
+  const w = 480, h = Math.round(cam.videoHeight * (480 / cam.videoWidth));
+  canvas.width = w; canvas.height = h;
+  // draw the raw (unmirrored) frame: the model was trained on unmirrored video
+  ctx.drawImage(cam, 0, 0, w, h);
+  canvas.toBlob((blob) => {
+    if (!blob || !ws || ws.readyState !== 1) return;
+    sending = true;
+    blob.arrayBuffer().then((buf) => { ws.send(buf); sending = false; });
+  }, 'image/jpeg', 0.7);
+}
+
+document.getElementById('start').onclick = async () => {
+  stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+  cam.srcObject = stream;
+  if (!ws || ws.readyState > 1) await connect();
+  clearInterval(timer);
+  timer = setInterval(grab, 66);  // ~15 fps, the rate the model was trained at
+  els.live.textContent = 'live';
+  document.getElementById('start').disabled = true;
+  document.getElementById('stop').disabled = false;
+};
+document.getElementById('stop').onclick = () => {
+  clearInterval(timer); timer = null;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  els.live.textContent = 'stopped';
+  document.getElementById('start').disabled = false;
+  document.getElementById('stop').disabled = true;
+};
+document.getElementById('reset').onclick = () => {
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'reset' }));
+  els.text.textContent = ''; els.words.innerHTML = ''; els.conf.style.width = '0';
+};
+document.getElementById('lang').onchange = (e) => {
+  lang = e.target.value;
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'set_language', lang }));
+  els.text.textContent = ''; els.words.innerHTML = '';
+};
+fetch('/health').then(r => r.json()).then(h => {
+  const parts = Object.entries(h.models || {}).map(([k, v]) => `${k}:${v.classes}`);
+  els.modelInfo.textContent = parts.length ? parts.join(' · ') : 'no models';
+});
+connect();
+</script>
+</body>
+</html>

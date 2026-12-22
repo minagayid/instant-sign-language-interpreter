@@ -1,0 +1,345 @@
+{
+ "feature_version": 1,
+ "windows": 3414,
+ "vocab": [
+  "bad",
+  "before",
+  "candy",
+  "cold",
+  "computer",
+  "deaf",
+  "drink",
+  "family",
+  "fine",
+  "go",
+  "good",
+  "help",
+  "hot",
+  "man",
+  "mother",
+  "no",
+  "now",
+  "school",
+  "walk",
+  "want",
+  "water",
+  "what",
+  "who",
+  "why",
+  "woman",
+  "work",
+  "year",
+  "yes"
+ ],
+ "classes": [
+  "bad",
+  "before",
+  "candy",
+  "cold",
+  "computer",
+  "deaf",
+  "drink",
+  "family",
+  "fine",
+  "go",
+  "good",
+  "help",
+  "hot",
+  "man",
+  "mother",
+  "no",
+  "now",
+  "school",
+  "walk",
+  "want",
+  "water",
+  "what",
+  "who",
+  "why",
+  "woman",
+  "work",
+  "year",
+  "yes",
+  "other",
+  "idle"
+ ],
+ "held_out_signers": [
+  4,
+  11,
+  13,
+  36
+ ],
+ "split": {
+  "train": 1903,
+  "val": 335,
+  "test": 1176
+ },
+ "test_vocab_clips": 590,
+ "top1": 0.4847457706928253,
+ "top3": 0.7949152542372881,
+ "per_class": {
+  "bad": {
+   "n": 25,
+   "top1": 0.0,
+   "top3": 0.6,
+   "top1_pct": 0.0
+  },
+  "before": {
+   "n": 35,
+   "top1": 0.1428571492433548,
+   "top3": 0.2,
+   "top1_pct": 14.3
+  },
+  "candy": {
+   "n": 25,
+   "top1": 0.47999998927116394,
+   "top3": 0.84,
+   "top1_pct": 48.0
+  },
+  "cold": {
+   "n": 15,
+   "top1": 0.6666666865348816,
+   "top3": 1.0,
+   "top1_pct": 66.7
+  },
+  "computer": {
+   "n": 40,
+   "top1": 0.4000000059604645,
+   "top3": 0.7,
+   "top1_pct": 40.0
+  },
+  "deaf": {
+   "n": 15,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
+  },
+  "drink": {
+   "n": 15,
+   "top1": 0.46666666865348816,
+   "top3": 1.0,
+   "top1_pct": 46.7
+  },
+  "family": {
+   "n": 15,
+   "top1": 0.6666666865348816,
+   "top3": 0.8,
+   "top1_pct": 66.7
+  },
+  "fine": {
+   "n": 15,
+   "top1": 0.6666666865348816,
+   "top3": 1.0,
+   "top1_pct": 66.7
+  },
+  "go": {
+   "n": 5,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
+  },
+  "good": {
+   "n": 20,
+   "top1": 0.5,
+   "top3": 0.75,
+   "top1_pct": 50.0
+  },
+  "help": {
+   "n": 30,
+   "top1": 0.6666666865348816,
+   "top3": 0.7333333333333333,
+   "top1_pct": 66.7
+  },
+  "hot": {
+   "n": 15,
+   "top1": 0.3333333432674408,
+   "top3": 0.5333333333333333,
+   "top1_pct": 33.3
+  },
+  "man": {
+   "n": 20,
+   "top1": 0.0,
+   "top3": 0.9,
+   "top1_pct": 0.0
+  },
+  "mother": {
+   "n": 25,
+   "top1": 0.7200000286102295,
+   "top3": 0.8,
+   "top1_pct": 72.0
+  },
+  "no": {
+   "n": 15,
+   "top1": 0.2666666805744171,
+   "top3": 0.9333333333333333,
+   "top1_pct": 26.7
+  },
+  "now": {
+   "n": 20,
+   "top1": 0.6499999761581421,
+   "top3": 1.0,
+   "top1_pct": 65.0
+  },
+  "school": {
+   "n": 15,
+   "top1": 0.3333333432674408,
+   "top3": 0.8666666666666667,
+   "top1_pct": 33.3
+  },
+  "walk": {
+   "n": 15,
+   "top1": 0.6666666865348816,
+   "top3": 1.0,
+   "top1_pct": 66.7
+  },
+  "want": {
+   "n": 25,
+   "top1": 0.4399999976158142,
+   "top3": 1.0,
+   "top1_pct": 44.0
+  },
+  "water": {
+   "n": 10,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
+  },
+  "what": {
+   "n": 20,
+   "top1": 0.25,
+   "top3": 0.7,
+   "top1_pct": 25.0
+  },
+  "who": {
+   "n": 25,
+   "top1": 0.5600000023841858,
+   "top3": 0.76,
+   "top1_pct": 56.0
+  },
+  "why": {
+   "n": 30,
+   "top1": 0.4333333373069763,
+   "top3": 0.9333333333333333,
+   "top1_pct": 43.3
+  },
+  "woman": {
+   "n": 30,
+   "top1": 0.10000000149011612,
+   "top3": 0.3333333333333333,
+   "top1_pct": 10.0
+  },
+  "work": {
+   "n": 25,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
+  },
+  "year": {
+   "n": 30,
+   "top1": 0.6666666865348816,
+   "top3": 1.0,
+   "top1_pct": 66.7
+  },
+  "yes": {
+   "n": 15,
+   "top1": 0.6666666865348816,
+   "top3": 1.0,
+   "top1_pct": 66.7
+  }
+ },
+ "oov_recall": 0.6666666865348816,
+ "oov_false_accept": 0.3333333432674408,
+ "idle_recall": 1.0,
+ "top_confusions": [
+  {
+   "true": "what",
+   "predicted": "other",
+   "n": 15
+  },
+  {
+   "true": "before",
+   "predicted": "why",
+   "n": 13
+  },
+  {
+   "true": "computer",
+   "predicted": "drink",
+   "n": 10
+  },
+  {
+   "true": "woman",
+   "predicted": "other",
+   "n": 10
+  },
+  {
+   "true": "woman",
+   "predicted": "fine",
+   "n": 10
+  },
+  {
+   "true": "year",
+   "predicted": "other",
+   "n": 10
+  },
+  {
+   "true": "bad",
+   "predicted": "other",
+   "n": 10
+  },
+  {
+   "true": "man",
+   "predicted": "other",
+   "n": 9
+  },
+  {
+   "true": "want",
+   "predicted": "now",
+   "n": 9
+  },
+  {
+   "true": "school",
+   "predicted": "other",
+   "n": 9
+  },
+  {
+   "true": "drink",
+   "predicted": "other",
+   "n": 8
+  },
+  {
+   "true": "before",
+   "predicted": "go",
+   "n": 7
+  }
+ ],
+ "per_class_test_counts": {
+  "bad": 5,
+  "before": 7,
+  "candy": 5,
+  "cold": 3,
+  "computer": 8,
+  "deaf": 3,
+  "drink": 3,
+  "family": 3,
+  "fine": 3,
+  "go": 1,
+  "good": 4,
+  "help": 6,
+  "hot": 3,
+  "man": 4,
+  "mother": 5,
+  "no": 3,
+  "now": 4,
+  "school": 3,
+  "walk": 3,
+  "want": 5,
+  "water": 2,
+  "what": 4,
+  "who": 5,
+  "why": 6,
+  "woman": 6,
+  "work": 5,
+  "year": 6,
+  "yes": 3
+ }
+}
