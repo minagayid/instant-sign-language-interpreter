@@ -1,16 +1,23 @@
 """Turn a stream of per-frame class probabilities into a readable text stream.
 
-The decoder is deliberately conservative: a sign is only committed to the
-transcript when the model has been stable on it for several consecutive frames
-and its confidence clears a threshold. Everything else is either held back or
-reported as "uncertain", which is what a second person reading the caption
-needs in order to trust it.
+Two things matter for a reader on the other end of a video call: the text has to
+appear, and the reader has to know which words are solid and which are guesses.
+
+So the decoder has two tiers:
+
+* **committed** - the model has been stable on the sign for several frames in a
+  row at high confidence, and the signer has come back to rest since the last
+  word. These are printed as normal words.
+* **guessed** - the signer signed something and then stopped, the model never
+  cleared the commit bar, but it did agree on one sign across the whole segment.
+  These are printed as "(maybe: word)" so the reader can see it is a guess.
+
+Silence is reserved for the case where there is really nothing to say.
 """
 
 from __future__ import annotations
 
 import collections
-import time
 from dataclasses import dataclass, field
 
 
@@ -40,19 +47,27 @@ class FrameBuffer:
 
 @dataclass
 class DecoderConfig:
-    threshold: float = 0.55
+    threshold: float = 0.50
     # Early decisions are allowed on a partly filled window, but only at higher
     # confidence: a short window is easier to fool.
-    partial_threshold: float = 0.70
-    min_window: int = 20
-    stable_frames: int = 6
-    cooldown_frames: int = 10
+    partial_threshold: float = 0.65
+    min_window: int = 16
+    stable_frames: int = 5
+    cooldown_frames: int = 8
+    # Exponential smoothing of the probability stream; cuts single-frame flicker
+    # without adding latency the reader would notice.
+    ema: float = 0.55
+    # End-of-segment best effort: emit a marked guess rather than nothing.
+    guess_threshold: float = 0.25
+    min_segment_frames: int = 6
+    weak_frames: int = 8
+    rest_frames: int = 3
     idle_labels: tuple[str, ...] = ("idle",)
     other_labels: tuple[str, ...] = ("other",)
 
 
 class SignDecoder:
-    """Stability-gated decoder with explicit uncertain / out-of-vocabulary states."""
+    """Stability-gated decoder with committed words, marked guesses and abstention."""
 
     def __init__(self, classes: list[str], config: DecoderConfig | None = None):
         self.classes = list(classes)
@@ -65,17 +80,61 @@ class SignDecoder:
         self._cooldown = 0
         self._armed = True
         self._release = 0
+        self._ema = None
+        self._seg: list = []
+        self._idle_run = 0
+        self._weak_run = 0
+        self._segment_has_word = False
         self.words: list[str] = []
+        self.tiers: list[str] = []  # "commit" or "guess", parallel to words
         self.last_emitted: str | None = None
+
+    # -- internals ---------------------------------------------------------
+    def _append(self, label: str, tier: str) -> None:
+        self.words.append(label)
+        self.tiers.append(tier)
+        self.last_emitted = label
+        self._segment_has_word = True
+
+    def _vocab_mean(self):
+        """Mean smoothed probability over the current segment, with its argmax."""
+        import numpy as np
+
+        if not self._seg:
+            return None, 0.0
+        mean = np.mean(np.stack(self._seg), axis=0)
+        idx = int(mean.argmax())
+        label = self.classes[idx]
+        if label in self.cfg.idle_labels or label in self.cfg.other_labels:
+            return None, 0.0
+        return label, float(mean[idx])
+
+    # -- main step ---------------------------------------------------------
+    def flush(self) -> str | None:
+        """End of stream: emit a marked guess for a segment that never resolved."""
+        if self._segment_has_word:
+            return None
+        guess, gconf = self._vocab_mean()
+        if guess and gconf >= self.cfg.guess_threshold:
+            self._append(guess, "guess")
+            return guess
+        return None
 
     def step(self, probs) -> dict:
         """Feed one frame's probability vector; returns the decoder state."""
         import numpy as np
 
         probs = np.asarray(probs, dtype=np.float32).reshape(-1)
-        idx = int(probs.argmax())
+        if self._ema is None:
+            self._ema = probs.copy()
+        else:
+            a = self.cfg.ema
+            self._ema = a * self._ema + (1.0 - a) * probs
+        smooth = self._ema
+
+        idx = int(smooth.argmax())
         label = self.classes[idx]
-        conf = float(probs[idx])
+        conf = float(smooth[idx])
 
         if self._cooldown > 0:
             self._cooldown -= 1
@@ -85,23 +144,69 @@ class SignDecoder:
         else:
             self._last, self._streak = label, 1
 
-        emitted = None
         status = "listening"
         if label in self.cfg.other_labels:
             status = "out_of_vocabulary"
-        elif label in self.cfg.idle_labels or conf < self.cfg.threshold:
-            status = "uncertain" if conf < self.cfg.threshold else "idle"
+        elif label in self.cfg.idle_labels:
+            status = "idle"
+        elif conf < self.cfg.threshold:
+            status = "uncertain"
 
-        # Re-arming rule: after a word is committed, the signer has to come back
-        # to rest (idle / uncertain / out of vocabulary) before another word can
-        # be committed. Without this, one sign fires two or three times as the
-        # window slides through it.
-        if status in ("idle", "uncertain", "out_of_vocabulary"):
+        # Two different ideas of "rest":
+        #  * re-arming only needs the model to stop asserting a sign, so any
+        #    non-signing state counts;
+        #  * a segment ends when the signer actually drops out of the sign
+        #    (hands down / out of frame), which is where a guess is judged.
+        rest_for_rearm = status in ("idle", "uncertain", "out_of_vocabulary")
+        segment_end = status == "idle"
+
+        if rest_for_rearm:
             self._release += 1
-            if self._release >= max(3, self.cfg.stable_frames // 2):
+            if self._release >= self.cfg.rest_frames:
                 self._armed = True
         else:
             self._release = 0
+
+        if segment_end:
+            self._idle_run += 1
+            if (
+                self._idle_run == self.cfg.rest_frames
+                and not self._segment_has_word
+                and len(self._seg) >= self.cfg.min_segment_frames
+            ):
+                guess, gconf = self._vocab_mean()
+                if guess and gconf >= self.cfg.guess_threshold:
+                    self._append(guess, "guess")
+                    status = "guessed"
+                    self._cooldown = self.cfg.cooldown_frames
+            if self._idle_run >= self.cfg.rest_frames:
+                self._seg = []
+                self._segment_has_word = False
+        else:
+            self._idle_run = 0
+            self._seg.append(smooth)
+
+        # Weak-but-sustained: the model keeps choosing the same sign at a
+        # confidence too low to commit, for long enough that it is worth showing
+        # as a marked guess rather than dropping it.
+        if status == "uncertain" and conf >= self.cfg.guess_threshold:
+            self._weak_run += 1
+        else:
+            self._weak_run = 0
+
+        if (
+            self._weak_run >= self.cfg.weak_frames
+            and self._armed
+            and self._cooldown == 0
+            and not self._segment_has_word
+        ):
+            guess, gconf = self._vocab_mean()
+            if guess and gconf >= self.cfg.guess_threshold:
+                self._append(guess, "guess")
+                status = "guessed"
+                self._cooldown = self.cfg.cooldown_frames
+                self._armed = False
+                self._weak_run = 0
 
         if (
             status == "listening"
@@ -110,9 +215,7 @@ class SignDecoder:
             and self._armed
         ):
             if not self.words or self.words[-1] != label:
-                self.words.append(label)
-                emitted = label
-                self.last_emitted = label
+                self._append(label, "commit")
             self._cooldown = self.cfg.cooldown_frames
             self._armed = False
             self._release = 0
@@ -122,8 +225,11 @@ class SignDecoder:
             label=label,
             confidence=conf,
             status=status,
-            emitted=emitted,
+            emitted=self.last_emitted if status in ("committed", "guessed") else None,
+            tier=self.tiers[-1] if self.tiers else None,
             text=" ".join(self.words),
+            words=list(self.words),
+            tiers=list(self.tiers),
         )
 
 

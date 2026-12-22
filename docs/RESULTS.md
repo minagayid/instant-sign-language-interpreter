@@ -60,42 +60,45 @@ Most frequent confusions on held-out signers:
 
 A clip counts as correct only if the first word the decoder commits is the clip's real sign. This is what a second person reading the captions would actually get.
 
-- Held-out clips: 86
-- Clips that produced a word at all (coverage): 46%
-- **Accuracy among the clips it did caption: 75%**
-- Signs correctly captioned out of every sign attempted: 35%
-- Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.54 s (plus ~1.3 s of context before the first decision is allowed)
-- Out-of-vocabulary clips that wrongly produced a word: 14% of 59
+- Held-out clips: 103
+- Clips that produced anything on screen (coverage): 70%
+  - of which committed words: 50% (52 clips)
+  - of which marked guesses: 20 clips
+- **Accuracy of committed words: 71%**
+- Accuracy of marked guesses: 60%
+- Signs that come out right, out of every sign attempted: 48% (committed words alone: 36%)
+- Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.6 s (plus ~1.3 s of context before the first decision is allowed)
+- Out-of-vocabulary clips (69) that produced anything: 38%; that produced a wrong *committed* word: 20%
 
 | sign | correct | clips |
 | --- | --- | --- |
-| bad | 0 | 3 |
-| cold | 0 | 2 |
+| bad | 0 | 4 |
 | drink | 0 | 2 |
 | go | 0 | 1 |
-| good | 0 | 2 |
-| man | 0 | 2 |
-| mother | 0 | 4 |
-| now | 0 | 2 |
-| want | 0 | 2 |
+| man | 0 | 3 |
 | woman | 0 | 4 |
-| before | 1 | 5 |
-| who | 1 | 5 |
+| before | 1 | 6 |
+| want | 1 | 4 |
 | family | 1 | 3 |
+| good | 1 | 3 |
+| hot | 1 | 3 |
 | no | 1 | 3 |
-| walk | 1 | 3 |
+| what | 1 | 3 |
 | computer | 3 | 8 |
+| mother | 2 | 5 |
 | candy | 2 | 4 |
-| hot | 1 | 2 |
-| school | 1 | 2 |
-| what | 1 | 2 |
 | yes | 1 | 2 |
 | help | 3 | 5 |
-| work | 3 | 5 |
+| who | 3 | 5 |
+| why | 3 | 5 |
 | year | 3 | 5 |
-| why | 3 | 4 |
-| deaf | 1 | 1 |
-| fine | 1 | 1 |
+| now | 2 | 3 |
+| school | 2 | 3 |
+| work | 4 | 5 |
+| cold | 3 | 3 |
+| deaf | 3 | 3 |
+| fine | 3 | 3 |
+| walk | 3 | 3 |
 | water | 2 | 2 |
 
 ## Arabic fingerspelling: 32 letters

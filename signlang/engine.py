@@ -15,7 +15,7 @@ from .features import FEATURE_DIM, hands_only
 from .letters import HAND_DIM, load_letters
 from .model import load_checkpoint
 from .streaming import DecoderConfig, FrameBuffer, SignDecoder
-from .text import arabic_text, asl_text
+from .text import render_stream
 
 WINDOW = 32  # frames of context for the word model (~2.1 s at 15 fps)
 
@@ -32,11 +32,14 @@ class Recognizer:
         self.decoder = SignDecoder(
             self.classes,
             DecoderConfig(
-                threshold=0.60 if self.static else 0.55,
-                partial_threshold=0.75 if self.static else 0.70,
-                min_window=1 if self.static else 20,
-                stable_frames=8 if self.static else 6,
-                cooldown_frames=10 if self.static else 12,
+                threshold=0.55 if self.static else 0.50,
+                partial_threshold=0.70 if self.static else 0.65,
+                min_window=1 if self.static else 16,
+                stable_frames=6 if self.static else 5,
+                cooldown_frames=8 if self.static else 8,
+                guess_threshold=0.30,
+                weak_frames=10,
+                min_segment_frames=6,
             ),
         )
 
@@ -70,4 +73,4 @@ class Recognizer:
         return out
 
     def render(self) -> str:
-        return arabic_text(self.decoder.words) if self.static else asl_text(self.decoder.words)
+        return render_stream(self.decoder.words, self.decoder.tiers, self.lang)

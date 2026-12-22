@@ -150,8 +150,10 @@ async def ws(sock: WebSocket):
                     "confidence": round(out["confidence"], 3),
                     "status": out["status"],
                     "emitted": out["emitted"],
+                    "tier": out.get("tier"),
                     "text": out["text"],
                     "words": engine.decoder.words,
+                    "tiers": engine.decoder.tiers,
                     "latency_ms": round(1000 * (t2 - t0), 1),
                     "extract_ms": round(1000 * (t1 - t0), 1),
                     "infer_ms": round(1000 * (t2 - t1), 1),
@@ -202,6 +204,7 @@ async def translate_video(file: UploadFile = File(...), lang: str = "asl"):
         "frames": int(feats.shape[0]),
         "video_fps": round(fps, 2),
         "glosses": engine.decoder.words,
+        "tiers": engine.decoder.tiers,
         "text": engine.render(),
         "inference_ms": {
             "mean": round(float(lat.mean()), 2),

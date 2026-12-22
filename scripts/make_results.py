@@ -66,14 +66,20 @@ def main() -> int:
         a("A clip counts as correct only if the first word the decoder commits is the clip's "
           "real sign. This is what a second person reading the captions would actually get.\n")
         a(f"- Held-out clips: {live['vocab_clips']}")
-        a(f"- Clips that produced a word at all (coverage): {pct(live['coverage'])}")
-        a(f"- **Accuracy among the clips it did caption: {pct(live['accuracy_when_committed'])}**")
-        a(f"- Signs correctly captioned out of every sign attempted: {pct(live['accuracy_overall'])}")
+        a(f"- Clips that produced anything on screen (coverage): {pct(live['coverage'])}")
+        a(f"  - of which committed words: {pct(live.get('coverage_committed'))} "
+          f"({live.get('committed_clips', '–')} clips)")
+        a(f"  - of which marked guesses: {live.get('guessed_clips', '–')} clips")
+        a(f"- **Accuracy of committed words: {pct(live['accuracy_when_committed'])}**")
+        a(f"- Accuracy of marked guesses: {pct(live.get('accuracy_when_guessed'))}")
+        a(f"- Signs that come out right, out of every sign attempted: {pct(live['accuracy_overall'])} "
+          f"(committed words alone: {pct(live.get('accuracy_overall_committed_only'))})")
         a(f"- Time from the start of a sign to the first word on screen: median "
           f"{live['median_commit_delay_s']} s, 95th percentile {live['p95_commit_delay_s']} s "
           f"(plus ~1.3 s of context before the first decision is allowed)")
-        a(f"- Out-of-vocabulary clips that wrongly produced a word: {pct(live['oov_false_commit_rate'])} "
-          f"of {live['oov_clips']}\n")
+        a(f"- Out-of-vocabulary clips ({live['oov_clips']}) that produced anything: "
+          f"{pct(live['oov_false_commit_rate'])}; that produced a wrong *committed* word: "
+          f"{pct(live.get('oov_false_commit_only_rate'))}\n")
         a("| sign | correct | clips |")
         a("| --- | --- | --- |")
         for g, v in sorted(live["per_gloss"].items(), key=lambda kv: (kv[1]["correct"] / kv[1]["n"], kv[0])):

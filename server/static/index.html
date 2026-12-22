@@ -40,6 +40,8 @@
   .stat span { font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; }
   .words { padding:10px 14px 16px; display:flex; gap:6px; flex-wrap:wrap; min-height:40px; }
   .word { font-size:13px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; background:#0d1117; }
+  .word.guess { border-style:dashed; color:var(--warn); }
+  .guess { color:var(--warn); font-style:italic; }
   .foot { color:var(--dim); font-size:12px; padding:0 20px 28px; max-width:1280px; line-height:1.6; }
   .warn { color:var(--warn); }
 </style>
@@ -125,7 +127,11 @@ async function connect() {
     if (m.error) { els.sub.textContent = m.error; return; }
     if (m.type !== 'prediction') return;
     setStatus(m.status);
-    els.text.textContent = m.text || '';
+    // committed words plain, marked guesses dimmed and italic
+    const parts = (m.text || '').split(/(?=\(maybe:)/);
+    els.text.innerHTML = parts
+      .map(part => part.startsWith('(maybe:') ? `<span class="guess">${part}</span>` : `<span>${part}</span>`)
+      .join('');
     els.text.classList.toggle('rtl', m.lang === 'arsl');
     els.conf.style.width = Math.round(100 * m.confidence) + '%';
     els.conf.style.background = m.confidence > 0.75 ? 'var(--ok)' : m.confidence > 0.5 ? 'var(--warn)' : 'var(--bad)';
@@ -134,7 +140,8 @@ async function connect() {
     document.getElementById('s2').textContent = m.extract_ms + ' ms';
     document.getElementById('s3').textContent = m.infer_ms + ' ms';
     document.getElementById('s4').textContent = m.latency && m.latency.fps ? m.latency.fps : '–';
-    els.words.innerHTML = (m.words || []).map(w => `<span class="word">${w}</span>`).join('');
+    els.words.innerHTML = (m.words || []).map((w, i) =>
+      `<span class="word ${(m.tiers || [])[i] === 'guess' ? 'guess' : ''}">${w}</span>`).join('');
   };
   ws.onclose = () => { els.live.textContent = 'disconnected'; };
 }

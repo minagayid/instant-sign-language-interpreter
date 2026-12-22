@@ -32,7 +32,8 @@ def run(feats, rec: Recognizer):
         out = rec.push(f)
         if out.get("emitted") and first_commit_frame is None:
             first_commit_frame = i
-    return rec.decoder.words, first_commit_frame
+    rec.decoder.flush()
+    return list(rec.decoder.words), list(rec.decoder.tiers), first_commit_frame
 
 
 def main() -> int:
@@ -57,17 +58,22 @@ def main() -> int:
         if feats.shape[0] < rec.decoder.cfg.min_window:
             continue
         rec.reset()
-        words, commit_at = run(feats, rec)
+        words, tiers, commit_at = run(feats, rec)
         fps = meta.get("feat_fps") or 15.0
-        rows.append(dict(vid=vid, gloss=meta["gloss"], kind=meta["kind"], words=words,
-                         first=words[0] if words else None, commit_at=commit_at,
+        rows.append(dict(vid=vid, gloss=meta["gloss"], kind=meta["kind"], words=words, tiers=tiers,
+                         first=words[0] if words else None,
+                         first_tier=tiers[0] if tiers else None, commit_at=commit_at,
                          commit_delay_s=None if commit_at is None else round(max(0, commit_at - 32) / fps, 2),
                          duration_s=round(feats.shape[0] / fps, 2)))
 
     vocab = [r for r in rows if r["kind"] == "vocab"]
     other = [r for r in rows if r["kind"] != "vocab"]
-    committed = [r for r in vocab if r["first"]]
-    correct = [r for r in committed if r["first"] == r["gloss"]]
+    spoken = [r for r in vocab if r["first"]]
+    committed = [r for r in spoken if r["first_tier"] == "commit"]
+    guessed = [r for r in spoken if r["first_tier"] == "guess"]
+    correct = [r for r in spoken if r["first"] == r["gloss"]]
+    correct_committed = [r for r in committed if r["first"] == r["gloss"]]
+    correct_guessed = [r for r in guessed if r["first"] == r["gloss"]]
     delays = [r["commit_delay_s"] for r in committed if r["commit_delay_s"] is not None]
     per_gloss = collections.defaultdict(lambda: [0, 0])
     for r in vocab:
@@ -77,13 +83,21 @@ def main() -> int:
     summary = dict(
         held_out_signers=sorted(held),
         vocab_clips=len(vocab),
-        coverage=round(len(committed) / max(1, len(vocab)), 3),
-        accuracy_when_committed=round(len(correct) / max(1, len(committed)), 3),
+        coverage=round(len(spoken) / max(1, len(vocab)), 3),
+        coverage_committed=round(len(committed) / max(1, len(vocab)), 3),
+        committed_clips=len(committed),
+        guessed_clips=len(guessed),
+        accuracy_when_committed=round(len(correct_committed) / max(1, len(committed)), 3),
+        accuracy_when_guessed=round(len(correct_guessed) / max(1, len(guessed)), 3),
         accuracy_overall=round(len(correct) / max(1, len(vocab)), 3),
+        accuracy_overall_committed_only=round(len(correct_committed) / max(1, len(vocab)), 3),
         median_commit_delay_s=round(float(np.median(delays)), 2) if delays else None,
         p95_commit_delay_s=round(float(np.percentile(delays, 95)), 2) if delays else None,
         oov_clips=len(other),
         oov_false_commit_rate=round(sum(1 for r in other if r["first"]) / max(1, len(other)), 3),
+        oov_false_commit_only_rate=round(
+            sum(1 for r in other if r["first_tier"] == "commit") / max(1, len(other)), 3
+        ),
         per_gloss={g: dict(correct=v[0], n=v[1]) for g, v in sorted(per_gloss.items())},
         clips=rows,
     )

@@ -13,9 +13,12 @@ Two recognisers ship in this repository:
 **Read the numbers before the demo.** On signers the model never saw:
 
 - ASL words: 48% top-1, 79% top-3 over 28 signs, measured on 4 held-out signers.
-- End to end (what a reader actually gets): it captions 46% of signs, and 75% of
-  the signs it does caption are correct. One out-of-vocabulary sign in seven
-  still produces a wrong word.
+- End to end (what a reader actually gets): something appears on screen for 70%
+  of signs. Half of those are committed words, 71% of which are right; the rest
+  are shown as "(maybe: ...)", 60% of which are right. Overall 48% of signs come
+  out correct.
+- Out-of-vocabulary signs: one in five still produces a wrong *committed* word,
+  and another one in six produces a marked guess.
 - Arabic letters: 66-89% over 32 letters across leave-one-corpus-out folds (four
   recording setups, each taking a turn as the unseen test set), and 68% when
   trained on two corpora and tested on the other two. Same-corpus accuracy is
@@ -38,8 +41,8 @@ through a stability decoder, and print the words it is confident about.
 
 It does not: translate ASL grammar into English, handle two-handed continuous
 signing, keep up with a fluent signer, or recognise anything outside its
-vocabulary. Signs outside the vocabulary are supposed to come back as
-"out of vocabulary" rather than as a guess, and that works about 86% of the time.
+vocabulary. Out-of-vocabulary signs come back either as silence, as a marked
+guess, or (one time in five) as a wrong committed word.
 
 ## Run it
 

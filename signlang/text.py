@@ -108,6 +108,24 @@ ARABIC_ALIASES = {
 }
 
 
+def render_stream(words: list[str], tiers: list[str], lang: str = "asl") -> str:
+    """Render committed words normally and guesses as a marked aside."""
+    if not words:
+        return ""
+    if lang == "arsl":
+        solid = "".join(arabic_text([w]) for w, t in zip(words, tiers) if t != "guess")
+        guesses = "، ".join(arabic_text([w]) for w, t in zip(words, tiers) if t == "guess")
+        return solid + (f" (؟ {guesses})" if guesses else "")
+    solid = [w for w, t in zip(words, tiers) if t != "guess"]
+    guesses = [w for w, t in zip(words, tiers) if t == "guess"]
+    parts = []
+    if solid:
+        parts.append(asl_text(solid))
+    if guesses:
+        parts.append("(maybe: " + ", ".join(ASL_SURFACE.get(g, g.replace("-", " ")) for g in guesses) + ")")
+    return " ".join(parts)
+
+
 def asl_text(words: list[str]) -> str:
     if not words:
         return ""
