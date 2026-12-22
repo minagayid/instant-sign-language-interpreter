@@ -172,6 +172,24 @@ def main() -> int:
     )
     print(f"cross-corpus accuracy (trained on {train_src}, tested on {test_src}): {acc2:.3f}")
 
+    # 3) leave-one-corpus-out: every recording setup takes a turn as the unseen
+    # test set. This is the closest thing to signer-disjoint that this corpus
+    # allows, since it ships no signer ids.
+    loco = {}
+    for held in sorted(set(src)):
+        tr = np.where(src != held)[0]
+        te = np.where(src == held)[0]
+        if len(tr) < 1000 or len(te) < 200:
+            continue
+        va = rng.choice(tr, size=max(1, len(tr) // 10), replace=False)
+        tr = np.setdiff1d(tr, va)
+        m3 = train_mlp(X[tr], yi[tr], X[va], yi[va], len(canon), epochs=args.epochs)
+        acc3, per3, _, conf3 = evaluate(m3, X[te], yi[te], canon)
+        loco[str(held)] = dict(acc=acc3, n=int(len(te)), per_class=per3,
+                               top_confusions=[dict(true=a, predicted=b, n=n) for (a, b), n in conf3.most_common(8)])
+        print(f"leave-out {held}: {acc3:.3f} on {len(te)} samples")
+    results["leave_one_corpus_out"] = loco
+
     # final shipped model: trained on everything, with the cross-corpus number
     # recorded as the honest estimate of unseen-person performance
     va = rng.choice(len(X), size=max(1, len(X) // 10), replace=False)

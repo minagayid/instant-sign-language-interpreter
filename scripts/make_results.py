@@ -88,6 +88,14 @@ def main() -> int:
         a(f"- Same-corpus random split (optimistic reference): {pct(ic['acc'])} on {ic['n']} samples")
         a(f"- **Trained on `{'+'.join(cc['train_sources'])}`, tested on `{'+'.join(cc['test_sources'])}`: "
           f"{pct(cc['acc'])} on {cc['n']} samples** — different people, different recording setups")
+        loco = ar["results"].get("leave_one_corpus_out") or {}
+        if loco:
+            a("\nLeave-one-corpus-out: each recording setup takes a turn as the unseen test set.\n")
+            a("| held-out corpus | accuracy | samples |")
+            a("| --- | --- | --- |")
+            for name, v in loco.items():
+                a(f"| {name} | {100 * v['acc']:.0f}% | {v['n']} |")
+            a("")
         a("\n| letter | accuracy | samples |")
         a("| --- | --- | --- |")
         for k, v in sorted(cc["per_class"].items(), key=lambda kv: kv[1]["acc"]):

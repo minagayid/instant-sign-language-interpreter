@@ -104,6 +104,16 @@ A clip counts as correct only if the first word the decoder commits is the clip'
 - Same-corpus random split (optimistic reference): 93% on 12000 samples
 - **Trained on `aslad+arsl21l`, tested on `arasl+aasl`: 68% on 14086 samples** — different people, different recording setups
 
+Leave-one-corpus-out: each recording setup takes a turn as the unseen test set.
+
+| held-out corpus | accuracy | samples |
+| --- | --- | --- |
+| aasl | 84% | 1803 |
+| arasl | 66% | 12283 |
+| arsl21l | 66% | 3173 |
+| aslad | 89% | 42741 |
+
+
 | letter | accuracy | samples |
 | --- | --- | --- |
 | ta (ط) | 30% | 459 |

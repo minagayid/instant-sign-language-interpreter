@@ -16,9 +16,10 @@ Two recognisers ship in this repository:
 - End to end (what a reader actually gets): it captions 46% of signs, and 75% of
   the signs it does caption are correct. One out-of-vocabulary sign in seven
   still produces a wrong word.
-- Arabic letters: 68% over 32 letters when trained on two recording corpora and
-  tested on two it never saw. Same-corpus accuracy is 93%, which is the
-  optimistic number and not the one to trust.
+- Arabic letters: 66-89% over 32 letters across leave-one-corpus-out folds (four
+  recording setups, each taking a turn as the unseen test set), and 68% when
+  trained on two corpora and tested on the other two. Same-corpus accuracy is
+  93%, which is the optimistic number and not the one to trust.
 - Delay from the start of a sign to a word on screen: ~1.3 s of context plus
   ~40 ms per frame of processing on one CPU core.
 
