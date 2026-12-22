@@ -80,6 +80,9 @@ def main() -> int:
         a(f"- Out-of-vocabulary clips ({live['oov_clips']}) that produced anything: "
           f"{pct(live['oov_false_commit_rate'])}; that produced a wrong *committed* word: "
           f"{pct(live.get('oov_false_commit_only_rate'))}\n")
+        a("\nRendering rule: a word appears as a statement only if the model was at "
+          "least 70% confident when it was written; anything below that is shown as "
+          "`(maybe: ...)`, committed word or guess alike.\n")
         a("| sign | correct | clips |")
         a("| --- | --- | --- |")
         for g, v in sorted(live["per_gloss"].items(), key=lambda kv: (kv[1]["correct"] / kv[1]["n"], kv[0])):

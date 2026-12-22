@@ -70,6 +70,9 @@ A clip counts as correct only if the first word the decoder commits is the clip'
 - Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.6 s (plus ~1.3 s of context before the first decision is allowed)
 - Out-of-vocabulary clips (69) that produced anything: 38%; that produced a wrong *committed* word: 20%
 
+
+Rendering rule: a word appears as a statement only if the model was at least 70% confident when it was written; anything below that is shown as `(maybe: ...)`, committed word or guess alike.
+
 | sign | correct | clips |
 | --- | --- | --- |
 | bad | 0 | 4 |

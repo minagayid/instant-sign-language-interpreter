@@ -73,4 +73,4 @@ class Recognizer:
         return out
 
     def render(self) -> str:
-        return render_stream(self.decoder.words, self.decoder.tiers, self.lang)
+        return render_stream(self.decoder.words, self.decoder.tiers, self.decoder.confidences, self.lang)

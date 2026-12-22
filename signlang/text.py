@@ -108,21 +108,48 @@ ARABIC_ALIASES = {
 }
 
 
-def render_stream(words: list[str], tiers: list[str], lang: str = "asl") -> str:
-    """Render committed words normally and guesses as a marked aside."""
+# A word may only look like a statement when the model was this sure of it at
+# the moment it was written. Below this, even a word that cleared the commit bar
+# is shown as doubt: nothing on the panel may look more certain than it was.
+PLAIN_MIN_CONFIDENCE = 0.70
+
+
+def is_doubt(tier: str, confidence: float | None) -> bool:
+    """True when a word must be rendered as doubt rather than as a statement."""
+    if tier == "guess":
+        return True
+    if confidence is None:
+        return False
+    return float(confidence) < PLAIN_MIN_CONFIDENCE
+
+
+def render_words(words: list[str], tiers: list[str], confidences: list[float] | None = None):
+    """[(word, is_doubt)] - the single source of truth for how each word is shown."""
+    confidences = list(confidences or [])
+    out = []
+    for i, (w, t) in enumerate(zip(words, tiers)):
+        c = confidences[i] if i < len(confidences) else None
+        out.append((w, is_doubt(t, c)))
+    return out
+
+
+def render_stream(words: list[str], tiers: list[str], confidences: list[float] | None = None,
+                  lang: str = "asl") -> str:
+    """Render solid words normally and everything doubtful as a marked aside."""
     if not words:
         return ""
+    pairs = render_words(words, tiers, confidences)
     if lang == "arsl":
-        solid = "".join(arabic_text([w]) for w, t in zip(words, tiers) if t != "guess")
-        guesses = "، ".join(arabic_text([w]) for w, t in zip(words, tiers) if t == "guess")
-        return solid + (f" (؟ {guesses})" if guesses else "")
-    solid = [w for w, t in zip(words, tiers) if t != "guess"]
-    guesses = [w for w, t in zip(words, tiers) if t == "guess"]
+        solid = "".join(arabic_text([w]) for w, doubt in pairs if not doubt)
+        doubts = "، ".join(arabic_text([w]) for w, doubt in pairs if doubt)
+        return solid + (f" (؟ {doubts})" if doubts else "")
+    solid = [w for w, doubt in pairs if not doubt]
+    doubts = [w for w, doubt in pairs if doubt]
     parts = []
     if solid:
         parts.append(asl_text(solid))
-    if guesses:
-        parts.append("(maybe: " + ", ".join(ASL_SURFACE.get(g, g.replace("-", " ")) for g in guesses) + ")")
+    if doubts:
+        parts.append("(maybe: " + ", ".join(ASL_SURFACE.get(g, g.replace("-", " ")) for g in doubts) + ")")
     return " ".join(parts)
 
 

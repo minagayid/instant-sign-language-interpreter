@@ -29,7 +29,7 @@ from fastapi.responses import FileResponse, JSONResponse  # noqa: E402
 from signlang.features import LandmarkExtractor  # noqa: E402
 from signlang.engine import Recognizer  # noqa: E402
 from signlang.streaming import FrameBuffer, LatencyMeter  # noqa: E402
-from signlang.text import arabic_text, asl_text  # noqa: E402
+from signlang.text import render_words  # noqa: E402
 
 MODELS = {
     "asl": ROOT / "models" / "asl_words.pt",
@@ -154,6 +154,8 @@ async def ws(sock: WebSocket):
                     "text": out["text"],
                     "words": engine.decoder.words,
                     "tiers": engine.decoder.tiers,
+                    "doubt": [d for _, d in render_words(
+                        engine.decoder.words, engine.decoder.tiers, engine.decoder.confidences)],
                     "latency_ms": round(1000 * (t2 - t0), 1),
                     "extract_ms": round(1000 * (t1 - t0), 1),
                     "infer_ms": round(1000 * (t2 - t1), 1),

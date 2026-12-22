@@ -6,7 +6,7 @@ import numpy as np
 
 from signlang.features import FEATURE_DIM, build_feature_vector, hands_only, FrameLandmarks
 from signlang.streaming import DecoderConfig, FrameBuffer, SignDecoder
-from signlang.text import arabic_text, asl_text, render_stream
+from signlang.text import arabic_text, asl_text, render_stream, render_words
 
 
 def test_feature_vector_layout():
@@ -55,6 +55,14 @@ def test_weak_sign_becomes_a_marked_guess_not_silence():
         dec.step(weak)
     assert dec.words == ["yes"], dec.words
     assert dec.tiers == ["guess"], dec.tiers
+
+
+def test_low_confidence_commit_is_rendered_as_doubt():
+    # a word that cleared the commit bar at 55% must not look like a statement
+    assert render_stream(["walk"], ["commit"], [0.55]) == "(maybe: walk)"
+    assert render_stream(["water"], ["commit"], [0.94]) == "Water"
+    assert render_stream(["water", "walk"], ["commit", "commit"], [0.9, 0.55]) == "Water (maybe: walk)"
+    assert render_words(["a", "b"], ["commit", "guess"], [0.9, 0.0]) == [("a", False), ("b", True)]
 
 
 def test_text_assembly():

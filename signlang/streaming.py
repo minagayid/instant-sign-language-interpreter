@@ -87,12 +87,14 @@ class SignDecoder:
         self._segment_has_word = False
         self.words: list[str] = []
         self.tiers: list[str] = []  # "commit" or "guess", parallel to words
+        self.confidences: list[float] = []  # confidence at the moment the word was written
         self.last_emitted: str | None = None
 
     # -- internals ---------------------------------------------------------
-    def _append(self, label: str, tier: str) -> None:
+    def _append(self, label: str, tier: str, confidence: float = 0.0) -> None:
         self.words.append(label)
         self.tiers.append(tier)
+        self.confidences.append(float(confidence))
         self.last_emitted = label
         self._segment_has_word = True
 
@@ -116,7 +118,7 @@ class SignDecoder:
             return None
         guess, gconf = self._vocab_mean()
         if guess and gconf >= self.cfg.guess_threshold:
-            self._append(guess, "guess")
+            self._append(guess, "guess", gconf)
             return guess
         return None
 
@@ -176,7 +178,7 @@ class SignDecoder:
             ):
                 guess, gconf = self._vocab_mean()
                 if guess and gconf >= self.cfg.guess_threshold:
-                    self._append(guess, "guess")
+                    self._append(guess, "guess", gconf)
                     status = "guessed"
                     self._cooldown = self.cfg.cooldown_frames
             if self._idle_run >= self.cfg.rest_frames:
@@ -215,7 +217,7 @@ class SignDecoder:
             and self._armed
         ):
             if not self.words or self.words[-1] != label:
-                self._append(label, "commit")
+                self._append(label, "commit", conf)
             self._cooldown = self.cfg.cooldown_frames
             self._armed = False
             self._release = 0
@@ -230,6 +232,7 @@ class SignDecoder:
             text=" ".join(self.words),
             words=list(self.words),
             tiers=list(self.tiers),
+            confidences=list(self.confidences),
         )
 
 

@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from signlang.engine import Recognizer  # noqa: E402
 from signlang.features import LandmarkExtractor  # noqa: E402
+from signlang.text import render_words  # noqa: E402
 
 W, H = 1080, 540
 PANEL_X = 600
@@ -76,7 +77,7 @@ def panel(text, status, gloss, conf, tier_words):
             if i == 0:
                 segments.append((part.strip(), body, (230, 237, 243)))
             else:
-                segments.append(("(maybe:" + part.strip(), ital, (210, 153, 34)))
+                segments.append(("(maybe: " + part.strip(), ital, (210, 153, 34)))
     if not segments:
         d.text((28, y), "…", font=body, fill=(88, 96, 105))
 
@@ -96,11 +97,11 @@ def panel(text, status, gloss, conf, tier_words):
     d.text((40, H - 144), badge, font=font(F_REG, 16), fill=colours.get(status, (230, 237, 243)))
 
     chips_x = 28
-    for word, tier in tier_words[-4:]:
-        fnt = font(F_ITAL if tier == "guess" else F_REG, 15)
+    for word, doubt in tier_words[-4:]:
+        fnt = font(F_ITAL if doubt else F_REG, 15)
         w = d.textlength(word, font=fnt) + 20
         d.rounded_rectangle([chips_x, H - 96, chips_x + w, H - 66], radius=14, outline=(48, 54, 61))
-        d.text((chips_x + 10, H - 92), word, font=fnt, fill=(210, 153, 34) if tier == "guess" else (230, 237, 243))
+        d.text((chips_x + 10, H - 92), word, font=fnt, fill=(210, 153, 34) if doubt else (230, 237, 243))
         chips_x += w + 8
 
     label = f"signer signed: {gloss}"
@@ -193,7 +194,7 @@ def main() -> int:
             out = rec.push(feat)
             left = letterbox(rgb, PANEL_X, H)
             right = panel(out["text"], out["status"], clip["gloss"], out["confidence"],
-                          list(zip(rec.decoder.words, rec.decoder.tiers)))
+                          render_words(rec.decoder.words, rec.decoder.tiers, rec.decoder.confidences))
             canvas = Image.new("RGB", (W, H))
             canvas.paste(left, (0, 0))
             canvas.paste(right, (PANEL_X, 0))

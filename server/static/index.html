@@ -141,7 +141,7 @@ async function connect() {
     document.getElementById('s3').textContent = m.infer_ms + ' ms';
     document.getElementById('s4').textContent = m.latency && m.latency.fps ? m.latency.fps : '–';
     els.words.innerHTML = (m.words || []).map((w, i) =>
-      `<span class="word ${(m.tiers || [])[i] === 'guess' ? 'guess' : ''}">${w}</span>`).join('');
+      `<span class="word ${(m.doubt || [])[i] ? 'guess' : ''}">${w}</span>`).join('');
   };
   ws.onclose = () => { els.live.textContent = 'disconnected'; };
 }
