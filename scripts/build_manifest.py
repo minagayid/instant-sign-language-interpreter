@@ -39,7 +39,7 @@ VOCAB = VOCAB_BASE + VOCAB_ADDED
 
 # Out-of-vocabulary clips: one clip per gloss, from as many different glosses as
 # possible, so the `other` class is not dominated by a handful of signs.
-OTHER_GLOSSES = 120
+OTHER_GLOSSES = 320
 
 
 def main() -> int:
@@ -48,6 +48,7 @@ def main() -> int:
     ap.add_argument("--videos", default="data/wlasl/videos")
     ap.add_argument("--out", default="data/manifest_asl.json")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--other-glosses", type=int, default=OTHER_GLOSSES)
     args = ap.parse_args()
 
     entries = json.load(open(args.wlasl))
@@ -99,7 +100,7 @@ def main() -> int:
             )
         )
     rng.shuffle(others)
-    others = others[:OTHER_GLOSSES]
+    others = others[: args.other_glosses]
 
     per_sign = defaultdict(int)
     per_sign_signers = defaultdict(set)

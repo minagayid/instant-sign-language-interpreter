@@ -133,6 +133,21 @@ def main() -> int:
             a(f"| {k} ({ar['letters'].get(k, '')}) | {100 * v['acc']:.0f}% | {v['n']} |")
         a("")
 
+    widen = load("widening_cost.json")
+    if widen:
+        a("## What widening the vocabulary cost the signs it already knew\n")
+        a(f"Two models, same recipe, same held-out signers {widen['held_out_signers']}, "
+          f"same {widen['shared_test_windows']} held-out windows; the only difference is how "
+          f"many classes share the model.\n")
+        a("| model | top-1 on the 28 original signs | top-1 over everything it knows | top-3 |")
+        a("| --- | --- | --- | --- |")
+        a(f"| 28 signs | {pct(widen['top1_28sign_model_on_shared'])} | "
+          f"{pct(widen['top1_28sign_model_all'])} | {pct(widen['top3_28sign_model_all'])} |")
+        a(f"| 48 signs | {pct(widen['top1_48sign_model_on_shared'])} | "
+          f"{pct(widen['top1_48sign_model_all'])} | {pct(widen['top3_48sign_model_all'])} |")
+        a(f"\nThe 20 added signs are recognised about as well as the original 28, so the "
+          f"cost lands on the old signs: {100 * widen['delta']:+.1f} points on them.\n")
+
     trade = load("commit_tradeoff.json")
     if trade:
         a("## Choosing the commit threshold: false claims against silence\n")

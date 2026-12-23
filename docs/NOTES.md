@@ -85,17 +85,48 @@ live decoder at the unchanged 0.75 threshold that showed up as 15% of unknown
 signs producing a wrong committed word, against 9% before. That is the failure
 this project cares most about, so it was not shipped as-is.
 
-Averaging three seeds at the same threshold brought it back: 7.5% of unknown
-signs produce a wrong committed word, committed words are 91% right, and overall
-correctness is 49%. The cost of the ensemble is coverage: 74% of signs produce
-something, against 81% for the single model, because the averaged probabilities
-sit lower and fewer windows clear the bar. The single model was the better
-captioner if you count only correct words; the ensemble is the better one if a
-false word is worse than a missed one, which is the rule this project chose.
-Both numbers are in `docs/RESULTS.md`; `docs/video_proof.json` is the ensemble on
-10 recorded clips: 4 correct, 0 wrong committed, 4 marked wrong guesses, 2 silent.
+Averaging three seeds at the same threshold brought it back. With the validation
+split fixed as well (see below), the shipped model commits a wrong word on 3 of
+129 unknown clips (2.3%), 92% of its committed words are right, 81% of held-out
+signs produce something, and 47% come out correct. On the same 129 unknown clips
+the model published before this change produced 6 wrong committed words (4.7%)
+at 74% coverage, so the change is better on coverage, better on precision and
+better on false claims, and slightly worse on the single "how many signs come out
+right" number - which is the trade this project keeps choosing on purpose.
 
-## The validation split that cannot fail
+The proof clip is thinner than the numbers: `docs/video_proof.json` has 10
+recorded clips from held-out signers, and the shipped model shows 2 correct, 0
+wrong committed, 3 marked wrong guesses and 5 silent. Ten clips is a small
+sample, but it is the same ten the previous commit used (4 correct, 0 wrong
+committed, 4 guesses, 2 silent), and it is the honest picture: on that sample
+this model is quieter, not louder.
+
+## More out-of-vocabulary data, and why it was rejected
+
+The obvious fix for the unknown-sign rate was more negative examples, so the
+`other` set went from 120 clips to 320. It made everything worse except the
+number it targeted: coverage fell 81% to 69%, committed accuracy 92% to 87%,
+overall 47% to 46%, and wrong commits stayed at 3 of 129. Nearly doubling the
+windows labelled `other` and `idle` pulled the model towards abstaining
+everywhere. Recorded in `docs/oov_extra_data_experiment.json` and not shipped.
+
+## The validation split that could not fail (fixed)
+
+`--seeds` trained happily and every seed reported validation accuracy between
+0.997 and 1.000 by epoch 10. The reason was a leak: the validation slice was
+drawn from training *windows*, and each clip contributes five windows (one
+clean, four augmented), so a clip in validation usually still had siblings in
+training. The number was never measuring generalisation, only memorisation, which
+meant the early-stopping choice was arbitrary in every run that used it.
+
+Fixed by splitting validation on `video_id`: every window of a clip lands on one
+side. Validation accuracy immediately became a real number - 0.58 to 0.67 across
+seeds, moving epoch to epoch - and the checkpoint is now the best epoch on clips
+it never saw, not the best epoch at recalling clips it did. The reported numbers
+never depended on this (they come from held-out *signers*, disjoint at clip
+level), but the shipped model did: with the leak, training stopped around epoch
+10 of 40.
+
 
 `--seeds` trained happily and every seed reported validation accuracy between
 0.997 and 1.000 by epoch 10. The reason is a leak: the validation slice is drawn

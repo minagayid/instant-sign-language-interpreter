@@ -6,19 +6,19 @@
   36
  ],
  "vocab_clips": 154,
- "coverage": 0.74,
- "coverage_committed": 0.227,
- "committed_clips": 35,
- "guessed_clips": 79,
- "accuracy_when_committed": 0.914,
- "accuracy_when_guessed": 0.544,
- "accuracy_overall": 0.487,
- "accuracy_overall_committed_only": 0.208,
+ "coverage": 0.805,
+ "coverage_committed": 0.162,
+ "committed_clips": 25,
+ "guessed_clips": 99,
+ "accuracy_when_committed": 0.92,
+ "accuracy_when_guessed": 0.505,
+ "accuracy_overall": 0.474,
+ "accuracy_overall_committed_only": 0.149,
  "median_commit_delay_s": 0.0,
- "p95_commit_delay_s": 0.46,
- "oov_clips": 53,
- "oov_false_commit_rate": 0.585,
- "oov_false_commit_only_rate": 0.075,
+ "p95_commit_delay_s": 0.16,
+ "oov_clips": 129,
+ "oov_false_commit_rate": 0.519,
+ "oov_false_commit_only_rate": 0.023,
  "per_gloss": {
   "baby": {
    "correct": 2,
@@ -33,7 +33,7 @@
    "n": 7
   },
   "boy": {
-   "correct": 2,
+   "correct": 1,
    "n": 2
   },
   "brother": {
@@ -41,7 +41,7 @@
    "n": 2
   },
   "buy": {
-   "correct": 0,
+   "correct": 1,
    "n": 1
   },
   "candy": {
@@ -49,11 +49,11 @@
    "n": 3
   },
   "car": {
-   "correct": 0,
+   "correct": 1,
    "n": 3
   },
   "coffee": {
-   "correct": 2,
+   "correct": 1,
    "n": 2
   },
   "cold": {
@@ -61,7 +61,7 @@
    "n": 3
   },
   "computer": {
-   "correct": 1,
+   "correct": 2,
    "n": 3
   },
   "day": {
@@ -97,7 +97,7 @@
    "n": 3
   },
   "go": {
-   "correct": 0,
+   "correct": 1,
    "n": 1
   },
   "good": {
@@ -105,11 +105,11 @@
    "n": 3
   },
   "happy": {
-   "correct": 0,
+   "correct": 1,
    "n": 2
   },
   "help": {
-   "correct": 3,
+   "correct": 4,
    "n": 5
   },
   "home": {
@@ -121,7 +121,7 @@
    "n": 4
   },
   "know": {
-   "correct": 3,
+   "correct": 2,
    "n": 3
   },
   "man": {
@@ -133,15 +133,15 @@
    "n": 4
   },
   "mother": {
-   "correct": 1,
+   "correct": 2,
    "n": 4
   },
   "no": {
-   "correct": 2,
+   "correct": 1,
    "n": 3
   },
   "now": {
-   "correct": 2,
+   "correct": 3,
    "n": 4
   },
   "please": {
@@ -157,7 +157,7 @@
    "n": 3
   },
   "sick": {
-   "correct": 3,
+   "correct": 2,
    "n": 3
   },
   "think": {
@@ -169,7 +169,7 @@
    "n": 3
   },
   "wait": {
-   "correct": 1,
+   "correct": 0,
    "n": 4
   },
   "walk": {
@@ -177,11 +177,11 @@
    "n": 3
   },
   "want": {
-   "correct": 1,
+   "correct": 2,
    "n": 3
   },
   "water": {
-   "correct": 2,
+   "correct": 3,
    "n": 3
   },
   "what": {
@@ -189,11 +189,11 @@
    "n": 5
   },
   "who": {
-   "correct": 4,
+   "correct": 3,
    "n": 5
   },
   "why": {
-   "correct": 4,
+   "correct": 3,
    "n": 5
   },
   "woman": {
@@ -201,15 +201,15 @@
    "n": 4
   },
   "work": {
-   "correct": 3,
-   "n": 4
-  },
-  "year": {
    "correct": 2,
    "n": 4
   },
+  "year": {
+   "correct": 0,
+   "n": 4
+  },
   "yes": {
-   "correct": 1,
+   "correct": 0,
    "n": 2
   }
  },
@@ -226,7 +226,7 @@
    ],
    "first": "drink",
    "first_tier": "guess",
-   "commit_at": 24,
+   "commit_at": 28,
    "commit_delay_s": 0.0,
    "duration_s": 2.34
   },
@@ -234,12 +234,16 @@
    "vid": "17733",
    "gloss": "drink",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "girl"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "girl",
+   "first_tier": "guess",
+   "commit_at": 39,
+   "commit_delay_s": 0.46,
    "duration_s": 3.1
   },
   {
@@ -250,11 +254,11 @@
     "drink"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "drink",
-   "first_tier": "commit",
-   "commit_at": 30,
+   "first_tier": "guess",
+   "commit_at": 32,
    "commit_delay_s": 0.0,
    "duration_s": 2.97
   },
@@ -290,12 +294,16 @@
    "vid": "12326",
    "gloss": "computer",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "computer"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "computer",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
    "duration_s": 2.47
   },
   {
@@ -339,14 +347,14 @@
    "gloss": "before",
    "kind": "vocab",
    "words": [
-    "want"
+    "candy"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "want",
+   "first": "candy",
    "first_tier": "guess",
-   "commit_at": 28,
+   "commit_at": 32,
    "commit_delay_s": 0.0,
    "duration_s": 2.87
   },
@@ -383,12 +391,12 @@
    "gloss": "before",
    "kind": "vocab",
    "words": [
-    "why"
+    "know"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "why",
+   "first": "know",
    "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
@@ -414,12 +422,16 @@
    "vid": "24941",
    "gloss": "go",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "go"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "go",
+   "first_tier": "guess",
+   "commit_at": 29,
+   "commit_delay_s": 0.0,
    "duration_s": 2.2
   },
   {
@@ -434,7 +446,7 @@
    ],
    "first": "who",
    "first_tier": "commit",
-   "commit_at": 20,
+   "commit_at": 21,
    "commit_delay_s": 0.0,
    "duration_s": 2.84
   },
@@ -443,12 +455,12 @@
    "gloss": "who",
    "kind": "vocab",
    "words": [
-    "who"
+    "girl"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "who",
+   "first": "girl",
    "first_tier": "guess",
    "commit_at": 24,
    "commit_delay_s": 0.0,
@@ -506,28 +518,28 @@
    "vid": "08929",
    "gloss": "candy",
    "kind": "vocab",
-   "words": [
-    "who"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "who",
-   "first_tier": "guess",
-   "commit_at": 24,
-   "commit_delay_s": 0.0,
-   "duration_s": 2.7
-  },
-  {
-   "vid": "08916",
-   "gloss": "candy",
-   "kind": "vocab",
    "words": [],
    "tiers": [],
    "first": null,
    "first_tier": null,
    "commit_at": null,
    "commit_delay_s": null,
+   "duration_s": 2.7
+  },
+  {
+   "vid": "08916",
+   "gloss": "candy",
+   "kind": "vocab",
+   "words": [
+    "boy"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "boy",
+   "first_tier": "guess",
+   "commit_at": 36,
+   "commit_delay_s": 0.27,
    "duration_s": 2.94
   },
   {
@@ -535,15 +547,15 @@
    "gloss": "candy",
    "kind": "vocab",
    "words": [
-    "who"
+    "think"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
-   "first": "who",
-   "first_tier": "commit",
-   "commit_at": 19,
-   "commit_delay_s": 0.0,
+   "first": "think",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.4
   },
   {
@@ -554,12 +566,12 @@
     "deaf"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "deaf",
-   "first_tier": "commit",
-   "commit_at": 41,
-   "commit_delay_s": 0.6,
+   "first_tier": "guess",
+   "commit_at": 46,
+   "commit_delay_s": 0.93,
    "duration_s": 3.6
   },
   {
@@ -602,7 +614,7 @@
    ],
    "first": "fine",
    "first_tier": "guess",
-   "commit_at": 27,
+   "commit_at": 25,
    "commit_delay_s": 0.0,
    "duration_s": 2.67
   },
@@ -654,12 +666,16 @@
    "vid": "27206",
    "gloss": "help",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "help"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "help",
+   "first_tier": "guess",
+   "commit_at": 26,
+   "commit_delay_s": 0.0,
    "duration_s": 2.4
   },
   {
@@ -670,11 +686,11 @@
     "buy"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "buy",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 1.8
   },
@@ -690,7 +706,7 @@
    ],
    "first": "help",
    "first_tier": "commit",
-   "commit_at": 20,
+   "commit_at": 21,
    "commit_delay_s": 0.0,
    "duration_s": 1.8
   },
@@ -702,11 +718,11 @@
     "help"
    ],
    "tiers": [
-    "guess"
+    "commit"
    ],
    "first": "help",
-   "first_tier": "guess",
-   "commit_at": 24,
+   "first_tier": "commit",
+   "commit_at": 21,
    "commit_delay_s": 0.0,
    "duration_s": 2.14
   },
@@ -727,16 +743,14 @@
    "gloss": "no",
    "kind": "vocab",
    "words": [
-    "no",
     "deaf"
    ],
    "tiers": [
-    "guess",
-    "commit"
+    "guess"
    ],
-   "first": "no",
+   "first": "deaf",
    "first_tier": "guess",
-   "commit_at": 26,
+   "commit_at": 31,
    "commit_delay_s": 0.0,
    "duration_s": 3.6
   },
@@ -768,8 +782,8 @@
    ],
    "first": "walk",
    "first_tier": "guess",
-   "commit_at": 34,
-   "commit_delay_s": 0.13,
+   "commit_at": 31,
+   "commit_delay_s": 0.0,
    "duration_s": 2.94
   },
   {
@@ -825,13 +839,13 @@
    "gloss": "year",
    "kind": "vocab",
    "words": [
-    "year"
+    "coffee"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
-   "first": "year",
-   "first_tier": "commit",
+   "first": "coffee",
+   "first_tier": "guess",
    "commit_at": 25,
    "commit_delay_s": 0.0,
    "duration_s": 2.67
@@ -840,16 +854,12 @@
    "vid": "64213",
    "gloss": "year",
    "kind": "vocab",
-   "words": [
-    "year"
-   ],
-   "tiers": [
-    "commit"
-   ],
-   "first": "year",
-   "first_tier": "commit",
-   "commit_at": 38,
-   "commit_delay_s": 0.4,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 3.27
   },
   {
@@ -864,7 +874,7 @@
    ],
    "first": "coffee",
    "first_tier": "guess",
-   "commit_at": 28,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 1.94
   },
@@ -873,12 +883,12 @@
    "gloss": "yes",
    "kind": "vocab",
    "words": [
-    "yes"
+    "girl"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "yes",
+   "first": "girl",
    "first_tier": "guess",
    "commit_at": 24,
    "commit_delay_s": 0.0,
@@ -888,10 +898,14 @@
    "vid": "64281",
    "gloss": "yes",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
+   "words": [
+    "girl"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "girl",
+   "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 2.4
@@ -908,7 +922,7 @@
    ],
    "first": "computer",
    "first_tier": "guess",
-   "commit_at": 28,
+   "commit_at": 27,
    "commit_delay_s": 0.0,
    "duration_s": 2.27
   },
@@ -916,16 +930,12 @@
    "vid": "28125",
    "gloss": "hot",
    "kind": "vocab",
-   "words": [
-    "man"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "man",
-   "first_tier": "guess",
-   "commit_at": 28,
-   "commit_delay_s": 0.0,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.37
   },
   {
@@ -940,7 +950,7 @@
    ],
    "first": "bad",
    "first_tier": "guess",
-   "commit_at": 29,
+   "commit_at": 30,
    "commit_delay_s": 0.0,
    "duration_s": 2.34
   },
@@ -948,10 +958,14 @@
    "vid": "28115",
    "gloss": "hot",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
+   "words": [
+    "water"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "water",
+   "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 1.13
@@ -973,14 +987,14 @@
    "gloss": "mother",
    "kind": "vocab",
    "words": [
-    "no"
+    "mother"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "no",
+   "first": "mother",
    "first_tier": "guess",
-   "commit_at": 24,
+   "commit_at": 26,
    "commit_delay_s": 0.0,
    "duration_s": 2.27
   },
@@ -992,11 +1006,11 @@
     "mother"
    ],
    "tiers": [
-    "guess"
+    "commit"
    ],
    "first": "mother",
-   "first_tier": "guess",
-   "commit_at": 24,
+   "first_tier": "commit",
+   "commit_at": 20,
    "commit_delay_s": 0.0,
    "duration_s": 2.47
   },
@@ -1024,22 +1038,26 @@
     "water"
    ],
    "tiers": [
-    "guess"
+    "commit"
    ],
    "first": "water",
-   "first_tier": "guess",
-   "commit_at": null,
-   "commit_delay_s": null,
+   "first_tier": "commit",
+   "commit_at": 19,
+   "commit_delay_s": 0.0,
    "duration_s": 1.53
   },
   {
    "vid": "39000",
    "gloss": "now",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
+   "words": [
+    "now"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "now",
+   "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 1.13
@@ -1056,7 +1074,7 @@
    ],
    "first": "now",
    "first_tier": "guess",
-   "commit_at": 27,
+   "commit_at": 31,
    "commit_delay_s": 0.0,
    "duration_s": 2.7
   },
@@ -1068,11 +1086,11 @@
     "now"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "now",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.8
   },
@@ -1104,7 +1122,7 @@
    ],
    "first": "now",
    "first_tier": "commit",
-   "commit_at": 19,
+   "commit_at": 20,
    "commit_delay_s": 0.0,
    "duration_s": 2.93
   },
@@ -1120,7 +1138,7 @@
    ],
    "first": "now",
    "first_tier": "guess",
-   "commit_at": 28,
+   "commit_at": 30,
    "commit_delay_s": 0.0,
    "duration_s": 3.24
   },
@@ -1172,7 +1190,7 @@
    ],
    "first": "man",
    "first_tier": "guess",
-   "commit_at": 29,
+   "commit_at": 28,
    "commit_delay_s": 0.0,
    "duration_s": 2.4
   },
@@ -1197,16 +1215,16 @@
    "gloss": "woman",
    "kind": "vocab",
    "words": [
-    "who",
+    "girl",
     "fine"
    ],
    "tiers": [
     "guess",
     "commit"
    ],
-   "first": "who",
+   "first": "girl",
    "first_tier": "guess",
-   "commit_at": 30,
+   "commit_at": 27,
    "commit_delay_s": 0.0,
    "duration_s": 3.13
   },
@@ -1250,7 +1268,7 @@
    ],
    "first": "family",
    "first_tier": "commit",
-   "commit_at": 26,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.0
   },
@@ -1294,8 +1312,8 @@
    ],
    "first": "father",
    "first_tier": "guess",
-   "commit_at": 33,
-   "commit_delay_s": 0.07,
+   "commit_at": 31,
+   "commit_delay_s": 0.0,
    "duration_s": 3.27
   },
   {
@@ -1318,12 +1336,16 @@
    "vid": "49596",
    "gloss": "school",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "help"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "help",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
    "duration_s": 2.27
   },
   {
@@ -1338,8 +1360,8 @@
    ],
    "first": "school",
    "first_tier": "guess",
-   "commit_at": 40,
-   "commit_delay_s": 0.53,
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
    "duration_s": 2.87
   },
   {
@@ -1354,8 +1376,8 @@
    ],
    "first": "time",
    "first_tier": "commit",
-   "commit_at": 45,
-   "commit_delay_s": 0.87,
+   "commit_at": 46,
+   "commit_delay_s": 0.93,
    "duration_s": 3.8
   },
   {
@@ -1366,11 +1388,11 @@
     "time"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "time",
-   "first_tier": "commit",
-   "commit_at": 24,
+   "first_tier": "guess",
+   "commit_at": 29,
    "commit_delay_s": 0.0,
    "duration_s": 2.5
   },
@@ -1378,12 +1400,16 @@
    "vid": "58499",
    "gloss": "time",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "school"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "school",
+   "first_tier": "guess",
+   "commit_at": 30,
+   "commit_delay_s": 0.0,
    "duration_s": 2.6
   },
   {
@@ -1407,15 +1433,15 @@
    "gloss": "want",
    "kind": "vocab",
    "words": [
-    "now"
+    "want"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "now",
+   "first": "want",
    "first_tier": "guess",
-   "commit_at": 24,
-   "commit_delay_s": 0.0,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.73
   },
   {
@@ -1442,11 +1468,11 @@
     "work"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "work",
-   "first_tier": "commit",
-   "commit_at": 28,
+   "first_tier": "guess",
+   "commit_at": 32,
    "commit_delay_s": 0.0,
    "duration_s": 2.67
   },
@@ -1470,10 +1496,14 @@
    "vid": "63795",
    "gloss": "work",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
+   "words": [
+    "computer"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "computer",
+   "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 1.33
@@ -1483,12 +1513,12 @@
    "gloss": "work",
    "kind": "vocab",
    "words": [
-    "work"
+    "computer"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "work",
+   "first": "computer",
    "first_tier": "guess",
    "commit_at": 24,
    "commit_delay_s": 0.0,
@@ -1515,12 +1545,12 @@
    "gloss": "wait",
    "kind": "vocab",
    "words": [
-    "wait"
+    "want"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "wait",
+   "first": "want",
    "first_tier": "guess",
    "commit_at": 24,
    "commit_delay_s": 0.0,
@@ -1530,10 +1560,14 @@
    "vid": "62106",
    "gloss": "wait",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
+   "words": [
+    "what"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "what",
+   "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 1.53
@@ -1555,15 +1589,15 @@
    "gloss": "water",
    "kind": "vocab",
    "words": [
-    "mother"
+    "water"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "mother",
+   "first": "water",
    "first_tier": "guess",
-   "commit_at": 39,
-   "commit_delay_s": 0.46,
+   "commit_at": 35,
+   "commit_delay_s": 0.2,
    "duration_s": 2.84
   },
   {
@@ -1574,11 +1608,11 @@
     "water"
    ],
    "tiers": [
-    "guess"
+    "commit"
    ],
    "first": "water",
-   "first_tier": "guess",
-   "commit_at": 24,
+   "first_tier": "commit",
+   "commit_at": 22,
    "commit_delay_s": 0.0,
    "duration_s": 2.2
   },
@@ -1634,7 +1668,7 @@
    ],
    "first": "sick",
    "first_tier": "guess",
-   "commit_at": 28,
+   "commit_at": 25,
    "commit_delay_s": 0.0,
    "duration_s": 2.84
   },
@@ -1650,7 +1684,7 @@
    ],
    "first": "sick",
    "first_tier": "guess",
-   "commit_at": 30,
+   "commit_at": 29,
    "commit_delay_s": 0.0,
    "duration_s": 3.67
   },
@@ -1658,14 +1692,10 @@
    "vid": "51507",
    "gloss": "sick",
    "kind": "vocab",
-   "words": [
-    "sick"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "sick",
-   "first_tier": "guess",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 1.6
@@ -1678,11 +1708,11 @@
     "why"
    ],
    "tiers": [
-    "guess"
+    "commit"
    ],
    "first": "why",
-   "first_tier": "guess",
-   "commit_at": 30,
+   "first_tier": "commit",
+   "commit_at": 28,
    "commit_delay_s": 0.0,
    "duration_s": 3.2
   },
@@ -1707,14 +1737,14 @@
    "gloss": "why",
    "kind": "vocab",
    "words": [
-    "why"
+    "candy"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
-   "first": "why",
-   "first_tier": "commit",
-   "commit_at": 23,
+   "first": "candy",
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 1.87
   },
@@ -1730,7 +1760,7 @@
    ],
    "first": "why",
    "first_tier": "commit",
-   "commit_at": 24,
+   "commit_at": 25,
    "commit_delay_s": 0.0,
    "duration_s": 2.37
   },
@@ -1746,7 +1776,7 @@
    ],
    "first": "why",
    "first_tier": "commit",
-   "commit_at": 23,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.47
   },
@@ -1786,10 +1816,14 @@
    "vid": "04717",
    "gloss": "bad",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
+   "words": [
+    "help"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "help",
+   "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 1.07
@@ -1814,28 +1848,28 @@
    "vid": "04723",
    "gloss": "bad",
    "kind": "vocab",
-   "words": [
-    "good"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "good",
-   "first_tier": "guess",
-   "commit_at": 29,
-   "commit_delay_s": 0.0,
-   "duration_s": 2.84
-  },
-  {
-   "vid": "08483",
-   "gloss": "buy",
-   "kind": "vocab",
    "words": [],
    "tiers": [],
    "first": null,
    "first_tier": null,
    "commit_at": null,
    "commit_delay_s": null,
+   "duration_s": 2.84
+  },
+  {
+   "vid": "08483",
+   "gloss": "buy",
+   "kind": "vocab",
+   "words": [
+    "buy"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "buy",
+   "first_tier": "guess",
+   "commit_at": 37,
+   "commit_delay_s": 0.33,
    "duration_s": 3.07
   },
   {
@@ -1850,24 +1884,20 @@
    ],
    "first": "coffee",
    "first_tier": "guess",
-   "commit_at": 26,
-   "commit_delay_s": 0.0,
+   "commit_at": 33,
+   "commit_delay_s": 0.07,
    "duration_s": 3.1
   },
   {
    "vid": "11563",
    "gloss": "coffee",
    "kind": "vocab",
-   "words": [
-    "coffee"
-   ],
-   "tiers": [
-    "commit"
-   ],
-   "first": "coffee",
-   "first_tier": "commit",
-   "commit_at": 23,
-   "commit_delay_s": 0.0,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.67
   },
   {
@@ -1878,11 +1908,11 @@
     "cold"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "cold",
-   "first_tier": "commit",
-   "commit_at": 27,
+   "first_tier": "guess",
+   "commit_at": 30,
    "commit_delay_s": 0.0,
    "duration_s": 3.17
   },
@@ -1894,11 +1924,11 @@
     "cold"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "cold",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 25,
    "commit_delay_s": 0.0,
    "duration_s": 2.54
   },
@@ -1962,7 +1992,7 @@
    ],
    "first": "good",
    "first_tier": "guess",
-   "commit_at": 29,
+   "commit_at": 28,
    "commit_delay_s": 0.0,
    "duration_s": 2.47
   },
@@ -1978,7 +2008,7 @@
    ],
    "first": "please",
    "first_tier": "guess",
-   "commit_at": 26,
+   "commit_at": 27,
    "commit_delay_s": 0.0,
    "duration_s": 3.1
   },
@@ -1986,12 +2016,16 @@
    "vid": "26525",
    "gloss": "happy",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "happy"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "happy",
+   "first_tier": "guess",
+   "commit_at": 25,
+   "commit_delay_s": 0.0,
    "duration_s": 1.87
   },
   {
@@ -2006,8 +2040,8 @@
    ],
    "first": "why",
    "first_tier": "guess",
-   "commit_at": 35,
-   "commit_delay_s": 0.2,
+   "commit_at": 32,
+   "commit_delay_s": 0.0,
    "duration_s": 2.94
   },
   {
@@ -2034,11 +2068,11 @@
     "know"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "know",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 1.74
   },
@@ -2054,7 +2088,7 @@
    ],
    "first": "know",
    "first_tier": "commit",
-   "commit_at": 25,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.64
   },
@@ -2063,14 +2097,14 @@
    "gloss": "know",
    "kind": "vocab",
    "words": [
-    "know"
+    "why"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "know",
+   "first": "why",
    "first_tier": "guess",
-   "commit_at": 27,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.07
   },
@@ -2086,8 +2120,8 @@
    ],
    "first": "boy",
    "first_tier": "commit",
-   "commit_at": 34,
-   "commit_delay_s": 0.13,
+   "commit_at": 35,
+   "commit_delay_s": 0.2,
    "duration_s": 3.77
   },
   {
@@ -2095,14 +2129,14 @@
    "gloss": "boy",
    "kind": "vocab",
    "words": [
-    "boy"
+    "computer"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "boy",
+   "first": "computer",
    "first_tier": "guess",
-   "commit_at": 29,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.47
   },
@@ -2150,7 +2184,7 @@
    ],
    "first": "girl",
    "first_tier": "commit",
-   "commit_at": 20,
+   "commit_at": 19,
    "commit_delay_s": 0.0,
    "duration_s": 2.64
   },
@@ -2198,18 +2232,6 @@
    "vid": "36836",
    "gloss": "more",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
-   "duration_s": 1.27
-  },
-  {
-   "vid": "36840",
-   "gloss": "more",
-   "kind": "vocab",
    "words": [
     "cold"
    ],
@@ -2218,8 +2240,20 @@
    ],
    "first": "cold",
    "first_tier": "guess",
-   "commit_at": 26,
-   "commit_delay_s": 0.0,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.27
+  },
+  {
+   "vid": "36840",
+   "gloss": "more",
+   "kind": "vocab",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.7
   },
   {
@@ -2242,11 +2276,11 @@
     "please"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "please",
-   "first_tier": "commit",
-   "commit_at": 27,
+   "first_tier": "guess",
+   "commit_at": 29,
    "commit_delay_s": 0.0,
    "duration_s": 2.97
   },
@@ -2262,7 +2296,7 @@
    ],
    "first": "please",
    "first_tier": "guess",
-   "commit_at": 28,
+   "commit_at": 25,
    "commit_delay_s": 0.0,
    "duration_s": 2.6
   },
@@ -2318,12 +2352,16 @@
    "vid": "04506",
    "gloss": "baby",
    "kind": "vocab",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "baby"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "baby",
+   "first_tier": "guess",
+   "commit_at": 34,
+   "commit_delay_s": 0.13,
    "duration_s": 2.67
   },
   {
@@ -2343,12 +2381,12 @@
    "gloss": "baby",
    "kind": "vocab",
    "words": [
-    "baby"
+    "happy"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "baby",
+   "first": "happy",
    "first_tier": "guess",
    "commit_at": 24,
    "commit_delay_s": 0.0,
@@ -2366,7 +2404,7 @@
    ],
    "first": "father",
    "first_tier": "guess",
-   "commit_at": 25,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.9
   },
@@ -2382,7 +2420,7 @@
    ],
    "first": "father",
    "first_tier": "commit",
-   "commit_at": 31,
+   "commit_at": 28,
    "commit_delay_s": 0.0,
    "duration_s": 3.27
   },
@@ -2398,7 +2436,7 @@
    ],
    "first": "sad",
    "first_tier": "commit",
-   "commit_at": 22,
+   "commit_at": 19,
    "commit_delay_s": 0.0,
    "duration_s": 2.73
   },
@@ -2414,7 +2452,7 @@
    ],
    "first": "sad",
    "first_tier": "commit",
-   "commit_at": 29,
+   "commit_at": 31,
    "commit_delay_s": 0.0,
    "duration_s": 3.1
   },
@@ -2430,7 +2468,7 @@
    ],
    "first": "sad",
    "first_tier": "guess",
-   "commit_at": 26,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.54
   },
@@ -2439,16 +2477,14 @@
    "gloss": "think",
    "kind": "vocab",
    "words": [
-    "who",
-    "think"
+    "who"
    ],
    "tiers": [
-    "guess",
-    "commit"
+    "guess"
    ],
    "first": "who",
    "first_tier": "guess",
-   "commit_at": 26,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.3
   },
@@ -2501,15 +2537,15 @@
    "gloss": "car",
    "kind": "vocab",
    "words": [
-    "cold"
+    "car"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "cold",
+   "first": "car",
    "first_tier": "guess",
-   "commit_at": 29,
-   "commit_delay_s": 0.0,
+   "commit_at": 34,
+   "commit_delay_s": 0.13,
    "duration_s": 2.84
   },
   {
@@ -2528,16 +2564,12 @@
    "vid": "28214",
    "gloss": "how",
    "kind": "other",
-   "words": [
-    "baby"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "baby",
-   "first_tier": "guess",
-   "commit_at": 40,
-   "commit_delay_s": 0.53,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.7
   },
   {
@@ -2545,12 +2577,12 @@
    "gloss": "shoes",
    "kind": "other",
    "words": [
-    "time"
+    "walk"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "time",
+   "first": "walk",
    "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
@@ -2573,31 +2605,27 @@
    "gloss": "green",
    "kind": "other",
    "words": [
-    "who"
+    "girl"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "who",
+   "first": "girl",
    "first_tier": "guess",
-   "commit_at": 29,
-   "commit_delay_s": 0.0,
+   "commit_at": 33,
+   "commit_delay_s": 0.07,
    "duration_s": 2.67
   },
   {
    "vid": "56694",
    "gloss": "take",
    "kind": "other",
-   "words": [
-    "go"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "go",
-   "first_tier": "guess",
-   "commit_at": 33,
-   "commit_delay_s": 0.07,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.47
   },
   {
@@ -2636,12 +2664,12 @@
     "no"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "no",
-   "first_tier": "commit",
-   "commit_at": 38,
-   "commit_delay_s": 0.4,
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.7
   },
   {
@@ -2649,14 +2677,14 @@
    "gloss": "bracelet",
    "kind": "other",
    "words": [
-    "time"
+    "walk"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
-   "first": "time",
-   "first_tier": "commit",
-   "commit_at": 20,
+   "first": "walk",
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 1.74
   },
@@ -2680,16 +2708,12 @@
    "vid": "45265",
    "gloss": "pull",
    "kind": "other",
-   "words": [
-    "coffee"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "coffee",
-   "first_tier": "guess",
-   "commit_at": 41,
-   "commit_delay_s": 0.6,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.87
   },
   {
@@ -2704,8 +2728,8 @@
    ],
    "first": "who",
    "first_tier": "guess",
-   "commit_at": 24,
-   "commit_delay_s": 0.0,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.07
   },
   {
@@ -2748,7 +2772,7 @@
    ],
    "first": "yes",
    "first_tier": "commit",
-   "commit_at": 21,
+   "commit_at": 23,
    "commit_delay_s": 0.0,
    "duration_s": 3.3
   },
@@ -2776,7 +2800,7 @@
    ],
    "first": "no",
    "first_tier": "guess",
-   "commit_at": 31,
+   "commit_at": 30,
    "commit_delay_s": 0.0,
    "duration_s": 2.57
   },
@@ -2796,16 +2820,12 @@
    "vid": "11767",
    "gloss": "color",
    "kind": "other",
-   "words": [
-    "candy"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "candy",
-   "first_tier": "guess",
-   "commit_at": 30,
-   "commit_delay_s": 0.0,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.47
   },
   {
@@ -2820,7 +2840,7 @@
    ],
    "first": "happy",
    "first_tier": "guess",
-   "commit_at": 24,
+   "commit_at": 25,
    "commit_delay_s": 0.0,
    "duration_s": 2.87
   },
@@ -2828,16 +2848,12 @@
    "vid": "45434",
    "gloss": "purple",
    "kind": "other",
-   "words": [
-    "man"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "man",
-   "first_tier": "guess",
-   "commit_at": 35,
-   "commit_delay_s": 0.2,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.6
   },
   {
@@ -2856,12 +2872,16 @@
    "vid": "51706",
    "gloss": "silly",
    "kind": "other",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "girl"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "girl",
+   "first_tier": "guess",
+   "commit_at": 31,
+   "commit_delay_s": 0.0,
    "duration_s": 2.87
   },
   {
@@ -2900,7 +2920,7 @@
    ],
    "first": "who",
    "first_tier": "guess",
-   "commit_at": 32,
+   "commit_at": 31,
    "commit_delay_s": 0.0,
    "duration_s": 2.7
   },
@@ -2908,12 +2928,16 @@
    "vid": "18161",
    "gloss": "ear",
    "kind": "other",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
-   "commit_at": null,
-   "commit_delay_s": null,
+   "words": [
+    "who"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "who",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
    "duration_s": 2.77
   },
   {
@@ -2932,10 +2956,14 @@
    "vid": "38626",
    "gloss": "noon",
    "kind": "other",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
+   "words": [
+    "computer"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "computer",
+   "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 1.53
@@ -2952,7 +2980,7 @@
    ],
    "first": "walk",
    "first_tier": "guess",
-   "commit_at": 30,
+   "commit_at": 29,
    "commit_delay_s": 0.0,
    "duration_s": 3.24
   },
@@ -2976,12 +3004,12 @@
     "time"
    ],
    "tiers": [
-    "guess"
+    "commit"
    ],
    "first": "time",
-   "first_tier": "guess",
-   "commit_at": 35,
-   "commit_delay_s": 0.2,
+   "first_tier": "commit",
+   "commit_at": 36,
+   "commit_delay_s": 0.26,
    "duration_s": 3.57
   },
   {
@@ -3013,12 +3041,12 @@
    "gloss": "most",
    "kind": "other",
    "words": [
-    "help"
+    "what"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "help",
+   "first": "what",
    "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
@@ -3064,7 +3092,7 @@
    ],
    "first": "yes",
    "first_tier": "guess",
-   "commit_at": 28,
+   "commit_at": 30,
    "commit_delay_s": 0.0,
    "duration_s": 2.93
   },
@@ -3072,16 +3100,12 @@
    "vid": "05816",
    "gloss": "behind",
    "kind": "other",
-   "words": [
-    "brother"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "first": "brother",
-   "first_tier": "guess",
-   "commit_at": 35,
-   "commit_delay_s": 0.2,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 3.84
   },
   {
@@ -3104,10 +3128,14 @@
    "vid": "55776",
    "gloss": "sunday",
    "kind": "other",
-   "words": [],
-   "tiers": [],
-   "first": null,
-   "first_tier": null,
+   "words": [
+    "computer"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "computer",
+   "first_tier": "guess",
    "commit_at": null,
    "commit_delay_s": null,
    "duration_s": 1.53
@@ -3117,13 +3145,13 @@
    "gloss": "window",
    "kind": "other",
    "words": [
-    "happy"
+    "day"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
-   "first": "happy",
-   "first_tier": "commit",
+   "first": "day",
+   "first_tier": "guess",
    "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.07
@@ -3156,7 +3184,7 @@
    ],
    "first": "why",
    "first_tier": "guess",
-   "commit_at": 27,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.4
   },
@@ -3200,8 +3228,8 @@
    ],
    "first": "school",
    "first_tier": "guess",
-   "commit_at": 24,
-   "commit_delay_s": 0.0,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.67
   },
   {
@@ -3216,7 +3244,7 @@
    ],
    "first": "cold",
    "first_tier": "guess",
-   "commit_at": 24,
+   "commit_at": 30,
    "commit_delay_s": 0.0,
    "duration_s": 2.87
   },
@@ -3249,12 +3277,12 @@
    "gloss": "lose",
    "kind": "other",
    "words": [
-    "buy"
+    "school"
    ],
    "tiers": [
     "guess"
    ],
-   "first": "buy",
+   "first": "school",
    "first_tier": "guess",
    "commit_at": 24,
    "commit_delay_s": 0.0,
@@ -3276,13 +3304,1077 @@
    "vid": "55056",
    "gloss": "straight",
    "kind": "other",
+   "words": [
+    "mother"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "mother",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 3.1
+  },
+  {
+   "vid": "02585",
+   "gloss": "animal",
+   "kind": "other",
    "words": [],
    "tiers": [],
    "first": null,
    "first_tier": null,
    "commit_at": null,
    "commit_delay_s": null,
-   "duration_s": 3.1
+   "duration_s": 2.6
+  },
+  {
+   "vid": "00426",
+   "gloss": "about",
+   "kind": "other",
+   "words": [
+    "coffee"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "coffee",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 3.24
+  },
+  {
+   "vid": "41927",
+   "gloss": "people",
+   "kind": "other",
+   "words": [
+    "walk"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "walk",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.2
+  },
+  {
+   "vid": "46272",
+   "gloss": "read",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.13
+  },
+  {
+   "vid": "57530",
+   "gloss": "test",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.73
+  },
+  {
+   "vid": "41312",
+   "gloss": "party",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.54
+  },
+  {
+   "vid": "23574",
+   "gloss": "friend",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.94
+  },
+  {
+   "vid": "01436",
+   "gloss": "afternoon",
+   "kind": "other",
+   "words": [
+    "school"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "school",
+   "first_tier": "guess",
+   "commit_at": 33,
+   "commit_delay_s": 0.07,
+   "duration_s": 4.33
+  },
+  {
+   "vid": "20373",
+   "gloss": "expensive",
+   "kind": "other",
+   "words": [
+    "walk"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "walk",
+   "first_tier": "guess",
+   "commit_at": 37,
+   "commit_delay_s": 0.33,
+   "duration_s": 2.84
+  },
+  {
+   "vid": "57659",
+   "gloss": "thank you",
+   "kind": "other",
+   "words": [
+    "good"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "good",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "14481",
+   "gloss": "cut",
+   "kind": "other",
+   "words": [
+    "day"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "day",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "59252",
+   "gloss": "traffic",
+   "kind": "other",
+   "words": [
+    "walk"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "walk",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "42966",
+   "gloss": "pizza",
+   "kind": "other",
+   "words": [
+    "yes"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "yes",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.54
+  },
+  {
+   "vid": "32450",
+   "gloss": "law",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.53
+  },
+  {
+   "vid": "37370",
+   "gloss": "music",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "05230",
+   "gloss": "basketball",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.27
+  },
+  {
+   "vid": "05204",
+   "gloss": "basement",
+   "kind": "other",
+   "words": [
+    "day"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "day",
+   "first_tier": "guess",
+   "commit_at": 33,
+   "commit_delay_s": 0.07,
+   "duration_s": 3.17
+  },
+  {
+   "vid": "04873",
+   "gloss": "balloon",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.07
+  },
+  {
+   "vid": "11313",
+   "gloss": "clothes",
+   "kind": "other",
+   "words": [
+    "school"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "school",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.2
+  },
+  {
+   "vid": "26779",
+   "gloss": "have",
+   "kind": "other",
+   "words": [
+    "baby"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "baby",
+   "first_tier": "guess",
+   "commit_at": 31,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.24
+  },
+  {
+   "vid": "39589",
+   "gloss": "ok",
+   "kind": "other",
+   "words": [
+    "no"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "no",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.93
+  },
+  {
+   "vid": "52324",
+   "gloss": "sleep",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.57
+  },
+  {
+   "vid": "39627",
+   "gloss": "old",
+   "kind": "other",
+   "words": [
+    "girl"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "girl",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 3.07
+  },
+  {
+   "vid": "15537",
+   "gloss": "dentist",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.37
+  },
+  {
+   "vid": "40991",
+   "gloss": "pants",
+   "kind": "other",
+   "words": [
+    "walk"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "walk",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.47
+  },
+  {
+   "vid": "10637",
+   "gloss": "choose",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.8
+  },
+  {
+   "vid": "51081",
+   "gloss": "shirt",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.57
+  },
+  {
+   "vid": "50414",
+   "gloss": "sentence",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.27
+  },
+  {
+   "vid": "01466",
+   "gloss": "again",
+   "kind": "other",
+   "words": [
+    "buy"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "buy",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "04631",
+   "gloss": "backpack",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.17
+  },
+  {
+   "vid": "43529",
+   "gloss": "police",
+   "kind": "other",
+   "words": [
+    "deaf"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "deaf",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.6
+  },
+  {
+   "vid": "64057",
+   "gloss": "write",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "33539",
+   "gloss": "live",
+   "kind": "other",
+   "words": [
+    "happy"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "happy",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.73
+  },
+  {
+   "vid": "42227",
+   "gloss": "person",
+   "kind": "other",
+   "words": [
+    "what"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "what",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.07
+  },
+  {
+   "vid": "60357",
+   "gloss": "ugly",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.77
+  },
+  {
+   "vid": "61062",
+   "gloss": "use",
+   "kind": "other",
+   "words": [
+    "computer"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "computer",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.4
+  },
+  {
+   "vid": "01495",
+   "gloss": "age",
+   "kind": "other",
+   "words": [
+    "who"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "who",
+   "first_tier": "guess",
+   "commit_at": 29,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.5
+  },
+  {
+   "vid": "53301",
+   "gloss": "soon",
+   "kind": "other",
+   "words": [
+    "happy"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "happy",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.07
+  },
+  {
+   "vid": "06478",
+   "gloss": "black",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.47
+  },
+  {
+   "vid": "49334",
+   "gloss": "saturday",
+   "kind": "other",
+   "words": [
+    "who"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "who",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.14
+  },
+  {
+   "vid": "56563",
+   "gloss": "table",
+   "kind": "other",
+   "words": [
+    "day"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "day",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "53210",
+   "gloss": "some",
+   "kind": "other",
+   "words": [
+    "buy"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "buy",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.4
+  },
+  {
+   "vid": "28319",
+   "gloss": "humble",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.3
+  },
+  {
+   "vid": "43684",
+   "gloss": "poor",
+   "kind": "other",
+   "words": [
+    "happy"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "happy",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "45851",
+   "gloss": "rabbit",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.7
+  },
+  {
+   "vid": "34831",
+   "gloss": "many",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "07815",
+   "gloss": "bring",
+   "kind": "other",
+   "words": [
+    "help"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "help",
+   "first_tier": "guess",
+   "commit_at": 40,
+   "commit_delay_s": 0.53,
+   "duration_s": 3.04
+  },
+  {
+   "vid": "62713",
+   "gloss": "wednesday",
+   "kind": "other",
+   "words": [
+    "water"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "water",
+   "first_tier": "guess",
+   "commit_at": 26,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.4
+  },
+  {
+   "vid": "38186",
+   "gloss": "newspaper",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.04
+  },
+  {
+   "vid": "30985",
+   "gloss": "jealous",
+   "kind": "other",
+   "words": [
+    "think"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "think",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.2
+  },
+  {
+   "vid": "24732",
+   "gloss": "glasses",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.57
+  },
+  {
+   "vid": "48801",
+   "gloss": "run",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.47
+  },
+  {
+   "vid": "33214",
+   "gloss": "light",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.67
+  },
+  {
+   "vid": "42434",
+   "gloss": "phone",
+   "kind": "other",
+   "words": [
+    "girl"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "girl",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.9
+  },
+  {
+   "vid": "41026",
+   "gloss": "paper",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.6
+  },
+  {
+   "vid": "08955",
+   "gloss": "can",
+   "kind": "other",
+   "words": [
+    "go"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "go",
+   "first_tier": "guess",
+   "commit_at": 35,
+   "commit_delay_s": 0.2,
+   "duration_s": 2.57
+  },
+  {
+   "vid": "26573",
+   "gloss": "hard",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.13
+  },
+  {
+   "vid": "01388",
+   "gloss": "africa",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 4.13
+  },
+  {
+   "vid": "32333",
+   "gloss": "later",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.27
+  },
+  {
+   "vid": "43835",
+   "gloss": "possible",
+   "kind": "other",
+   "words": [
+    "go"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "go",
+   "first_tier": "guess",
+   "commit_at": 24,
+   "commit_delay_s": 0.0,
+   "duration_s": 1.8
+  },
+  {
+   "vid": "23585",
+   "gloss": "friendly",
+   "kind": "other",
+   "words": [
+    "sad"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "sad",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
+  },
+  {
+   "vid": "58684",
+   "gloss": "today",
+   "kind": "other",
+   "words": [
+    "now"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "now",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.13
+  },
+  {
+   "vid": "53271",
+   "gloss": "son",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.87
+  },
+  {
+   "vid": "04900",
+   "gloss": "banana",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 3.73
+  },
+  {
+   "vid": "48908",
+   "gloss": "russia",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.07
+  },
+  {
+   "vid": "59316",
+   "gloss": "train",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.94
+  },
+  {
+   "vid": "35369",
+   "gloss": "meat",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.9
+  },
+  {
+   "vid": "44687",
+   "gloss": "problem",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.6
+  },
+  {
+   "vid": "60547",
+   "gloss": "understand",
+   "kind": "other",
+   "words": [
+    "why"
+   ],
+   "tiers": [
+    "commit"
+   ],
+   "first": "why",
+   "first_tier": "commit",
+   "commit_at": 20,
+   "commit_delay_s": 0.0,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "10708",
+   "gloss": "christmas",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "32608",
+   "gloss": "learn",
+   "kind": "other",
+   "words": [
+    "school"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "school",
+   "first_tier": "guess",
+   "commit_at": 32,
+   "commit_delay_s": 0.0,
+   "duration_s": 4.53
+  },
+  {
+   "vid": "40119",
+   "gloss": "orange",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.93
+  },
+  {
+   "vid": "63108",
+   "gloss": "which",
+   "kind": "other",
+   "words": [
+    "brother"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "brother",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.07
+  },
+  {
+   "vid": "29145",
+   "gloss": "improve",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.53
+  },
+  {
+   "vid": "02229",
+   "gloss": "always",
+   "kind": "other",
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 2.67
+  },
+  {
+   "vid": "49658",
+   "gloss": "scissors",
+   "kind": "other",
+   "words": [
+    "day"
+   ],
+   "tiers": [
+    "guess"
+   ],
+   "first": "day",
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
+   "duration_s": 1.33
   }
  ]
 }

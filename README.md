@@ -13,17 +13,17 @@ Two recognisers ship in this repository:
 **Read the numbers before the demo.** On signers the model never saw:
 
 - ASL words: 55% top-1, 78% top-3 over 48 signs, measured on 4 held-out signers.
-- End to end (what a reader actually gets): something appears on screen for 74%
-  of signs. Just under a third of those are committed words, 91% of which are
-  right; the rest are shown as "(maybe: ...)", 54% of which are right. Overall
-  49% of signs come out correct.
-- Out-of-vocabulary signs: 7.5% still produce a wrong *committed* word, 51% a
-  marked guess, 42% nothing at all. The commit threshold was chosen to make a
-  false claim rarer than a missed sign - both rates are in docs/RESULTS.md
-  rather than one accuracy number. Widening the vocabulary from 28 to 48 signs
-  made this number worse before the ensemble brought it back: the single model
-  that came out of the wider set committed a wrong word on 15% of unknown
-  signs, and averaging three seeds at the same 0.75 threshold halved it.
+- End to end (what a reader actually gets): something appears on screen for 81%
+  of signs. A sixth of those are committed words, 92% of which are right; the
+  rest are shown as "(maybe: ...)", most of them wrong. Overall 47% of signs
+  come out correct.
+- Out-of-vocabulary signs: 2.3% still produce a wrong *committed* word (3 of
+  129 unknown clips), and 54% produce a marked guess. The commit threshold was
+  chosen to make a false claim rarer than a missed sign - both rates are in
+  docs/RESULTS.md rather than one accuracy number. Widening the vocabulary from
+  28 to 48 signs pushed this the wrong way at first (15% of unknown signs with a
+  single model), which is why three seeds are averaged at the same 0.75
+  threshold.
 - Arabic letters: 63-88% over 32 letters across leave-one-corpus-out folds (four
   recording setups, each taking a turn as the unseen test set), and 68% when
   trained on two corpora and tested on the other two. Same-corpus accuracy is

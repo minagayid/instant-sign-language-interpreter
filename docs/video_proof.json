@@ -1,10 +1,10 @@
 {
  "summary": {
   "clips": 10,
-  "correct": 4,
+  "correct": 2,
   "wrong_committed": 0,
-  "wrong_guess": 4,
-  "silent": 2,
+  "wrong_guess": 3,
+  "silent": 5,
   "note": "each clip runs through the same Recognizer the webcam page uses; nothing is replayed from a stored prediction"
  },
  "clips": [
@@ -51,19 +51,11 @@
    "signed": "brother",
    "frames": 30,
    "duration_s": 1.0,
-   "first_output": {
-    "at_s": 0.77,
-    "word": "brother",
-    "tier": "commit"
-   },
-   "text": "Brother",
-   "words": [
-    "brother"
-   ],
-   "tiers": [
-    "commit"
-   ],
-   "verdict": "correct",
+   "first_output": null,
+   "text": "",
+   "words": [],
+   "tiers": [],
+   "verdict": "silent",
    "timeline": [
     {
      "t": 0.17,
@@ -82,18 +74,18 @@
     },
     {
      "t": 0.67,
-     "status": "uncertain",
+     "status": "out_of_vocabulary",
      "text": ""
     },
     {
      "t": 0.83,
-     "status": "listening",
-     "text": "Brother"
+     "status": "out_of_vocabulary",
+     "text": ""
     },
     {
      "t": 1.0,
-     "status": "listening",
-     "text": "Brother"
+     "status": "out_of_vocabulary",
+     "text": ""
     }
    ]
   },
@@ -138,7 +130,7 @@
     },
     {
      "t": 0.82,
-     "status": "uncertain",
+     "status": "out_of_vocabulary",
      "text": ""
     },
     {
@@ -158,7 +150,7 @@
     },
     {
      "t": 1.48,
-     "status": "uncertain",
+     "status": "listening",
      "text": "(maybe: day)"
     },
     {
@@ -277,27 +269,27 @@
     },
     {
      "t": 1.17,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: now)"
     },
     {
      "t": 1.33,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: now)"
     },
     {
      "t": 1.5,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: now)"
     },
     {
      "t": 1.67,
-     "status": "committed",
+     "status": "uncertain",
      "text": "(maybe: now)"
     },
     {
      "t": 1.83,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: now)"
     },
     {
@@ -332,19 +324,11 @@
    "signed": "want",
    "frames": 25,
    "duration_s": 0.83,
-   "first_output": {
-    "at_s": 0.83,
-    "word": "what",
-    "tier": "guess"
-   },
-   "text": "(maybe: what)",
-   "words": [
-    "what"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "verdict": "wrong-guess",
+   "first_output": null,
+   "text": "",
+   "words": [],
+   "tiers": [],
+   "verdict": "silent",
    "timeline": [
     {
      "t": 0.17,
@@ -368,8 +352,8 @@
     },
     {
      "t": 0.83,
-     "status": "guessed",
-     "text": "(maybe: what)"
+     "status": "uncertain",
+     "text": ""
     }
    ]
   },
@@ -379,7 +363,7 @@
    "frames": 26,
    "duration_s": 0.87,
    "first_output": {
-    "at_s": 0.87,
+    "at_s": 0.83,
     "word": "know",
     "tier": "guess"
    },
@@ -414,8 +398,8 @@
     },
     {
      "t": 0.83,
-     "status": "uncertain",
-     "text": ""
+     "status": "guessed",
+     "text": "(maybe: know)"
     }
    ]
   },
@@ -472,79 +456,12 @@
    "duration_s": 1.67,
    "first_output": {
     "at_s": 0.83,
-    "word": "work",
+    "word": "computer",
     "tier": "guess"
    },
-   "text": "(maybe: work)",
+   "text": "(maybe: computer)",
    "words": [
-    "work"
-   ],
-   "tiers": [
-    "guess"
-   ],
-   "verdict": "correct",
-   "timeline": [
-    {
-     "t": 0.17,
-     "status": "warming_up",
-     "text": ""
-    },
-    {
-     "t": 0.33,
-     "status": "warming_up",
-     "text": ""
-    },
-    {
-     "t": 0.5,
-     "status": "warming_up",
-     "text": ""
-    },
-    {
-     "t": 0.67,
-     "status": "uncertain",
-     "text": ""
-    },
-    {
-     "t": 0.83,
-     "status": "guessed",
-     "text": "(maybe: work)"
-    },
-    {
-     "t": 1.0,
-     "status": "uncertain",
-     "text": "(maybe: work)"
-    },
-    {
-     "t": 1.17,
-     "status": "uncertain",
-     "text": "(maybe: work)"
-    },
-    {
-     "t": 1.33,
-     "status": "uncertain",
-     "text": "(maybe: work)"
-    },
-    {
-     "t": 1.5,
-     "status": "uncertain",
-     "text": "(maybe: work)"
-    },
-    {
-     "t": 1.67,
-     "status": "uncertain",
-     "text": "(maybe: work)"
-    }
-   ]
-  },
-  {
-   "clip": "64219.mp4",
-   "signed": "year",
-   "frames": 27,
-   "duration_s": 0.9,
-   "first_output": null,
-   "text": "(maybe: coffee)",
-   "words": [
-    "coffee"
+    "computer"
    ],
    "tiers": [
     "guess"
@@ -573,7 +490,70 @@
     },
     {
      "t": 0.83,
+     "status": "guessed",
+     "text": "(maybe: computer)"
+    },
+    {
+     "t": 1.0,
      "status": "uncertain",
+     "text": "(maybe: computer)"
+    },
+    {
+     "t": 1.17,
+     "status": "uncertain",
+     "text": "(maybe: computer)"
+    },
+    {
+     "t": 1.33,
+     "status": "uncertain",
+     "text": "(maybe: computer)"
+    },
+    {
+     "t": 1.5,
+     "status": "uncertain",
+     "text": "(maybe: computer)"
+    },
+    {
+     "t": 1.67,
+     "status": "uncertain",
+     "text": "(maybe: computer)"
+    }
+   ]
+  },
+  {
+   "clip": "64219.mp4",
+   "signed": "year",
+   "frames": 27,
+   "duration_s": 0.9,
+   "first_output": null,
+   "text": "",
+   "words": [],
+   "tiers": [],
+   "verdict": "silent",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "out_of_vocabulary",
      "text": ""
     }
    ]

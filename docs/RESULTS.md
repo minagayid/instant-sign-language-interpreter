@@ -8,87 +8,87 @@ Every number on this page comes from a script in this repository reading a file 
 - Held-out signers: [11, 12, 13, 36] (no clip from these signers was trained on)
 - Test windows: 865
 - **Top-1 accuracy on held-out signers: 55%**
-- Top-3 accuracy: 78%
-- Out-of-vocabulary clips correctly rejected: 32%
+- Top-3 accuracy: 81%
+- Out-of-vocabulary clips correctly rejected: 29%
 - Clips with no hands / not signing correctly called idle: 100%
 
 | sign | test clips | top-1 |
 | --- | --- | --- |
-| go | 5 | 0.0% |
-| hot | 20 | 0.0% |
+| brother | 15 | 0.0% |
+| wait | 20 | 0.0% |
 | what | 25 | 0.0% |
 | woman | 25 | 0.0% |
-| before | 40 | 15.0% |
-| now | 25 | 20.0% |
+| hot | 20 | 5.0% |
+| yes | 10 | 10.0% |
+| before | 40 | 17.5% |
 | candy | 20 | 25.0% |
-| wait | 20 | 25.0% |
-| bad | 25 | 32.0% |
-| brother | 15 | 33.3% |
 | car | 15 | 33.3% |
-| computer | 15 | 33.3% |
+| cold | 15 | 33.3% |
 | girl | 15 | 33.3% |
-| man | 15 | 33.3% |
-| good | 15 | 40.0% |
-| mother | 20 | 40.0% |
-| drink | 25 | 44.0% |
-| who | 25 | 48.0% |
-| happy | 10 | 50.0% |
+| good | 15 | 33.3% |
+| bad | 25 | 36.0% |
+| finish | 15 | 40.0% |
+| no | 15 | 40.0% |
+| school | 15 | 40.0% |
+| drink | 25 | 48.0% |
+| baby | 20 | 50.0% |
+| coffee | 10 | 50.0% |
 | home | 10 | 50.0% |
+| mother | 20 | 50.0% |
+| time | 20 | 50.0% |
 | want | 20 | 50.0% |
-| school | 15 | 53.3% |
-| fine | 20 | 55.0% |
+| who | 25 | 56.0% |
+| father | 15 | 60.0% |
 | more | 25 | 60.0% |
-| no | 15 | 60.0% |
-| year | 25 | 60.0% |
-| father | 15 | 66.7% |
-| finish | 15 | 66.7% |
-| why | 30 | 66.7% |
-| cold | 15 | 73.3% |
-| water | 15 | 73.3% |
-| baby | 20 | 75.0% |
-| please | 20 | 75.0% |
-| time | 20 | 75.0% |
-| help | 30 | 80.0% |
-| yes | 10 | 80.0% |
-| family | 15 | 93.3% |
-| know | 15 | 93.3% |
+| now | 25 | 60.0% |
+| work | 20 | 65.0% |
+| computer | 15 | 66.7% |
+| sick | 15 | 66.7% |
+| year | 25 | 72.0% |
+| know | 15 | 73.3% |
+| happy | 10 | 80.0% |
+| water | 15 | 80.0% |
+| help | 30 | 86.7% |
+| fine | 20 | 90.0% |
+| please | 20 | 90.0% |
+| why | 30 | 93.3% |
 | boy | 15 | 100.0% |
 | buy | 10 | 100.0% |
-| coffee | 10 | 100.0% |
 | day | 10 | 100.0% |
 | deaf | 10 | 100.0% |
+| family | 15 | 100.0% |
+| go | 5 | 100.0% |
+| man | 15 | 100.0% |
 | sad | 20 | 100.0% |
-| sick | 15 | 100.0% |
 | think | 15 | 100.0% |
 | walk | 15 | 100.0% |
-| work | 20 | 100.0% |
 
 Most frequent confusions on held-out signers:
 
 | true | predicted | count |
 | --- | --- | --- |
 | woman | man | 15 |
-| before | why | 13 |
-| mother | water | 12 |
-| bad | good | 12 |
-| computer | other | 10 |
-| year | coffee | 10 |
-| hot | other | 10 |
+| before | candy | 10 |
+| before | know | 10 |
+| candy | think | 10 |
+| mother | water | 10 |
 | now | buy | 10 |
+| what | want | 10 |
+| woman | fine | 10 |
 
 ## ASL words: end to end through the live decoder
 
 A clip counts as correct only if the first word the decoder commits is the clip's real sign. This is what a second person reading the captions would actually get.
 
 - Held-out clips: 154
-- Clips that produced anything on screen (coverage): 74%
-  - of which committed words: 23% (35 clips)
-  - of which marked guesses: 79 clips
-- **Accuracy of committed words: 91%**
-- Accuracy of marked guesses: 54%
-- Signs that come out right, out of every sign attempted: 49% (committed words alone: 21%)
-- Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.46 s (plus ~1.3 s of context before the first decision is allowed)
-- Out-of-vocabulary clips (53) that produced anything: 58%; that produced a wrong *committed* word: 8%
+- Clips that produced anything on screen (coverage): 80%
+  - of which committed words: 16% (25 clips)
+  - of which marked guesses: 99 clips
+- **Accuracy of committed words: 92%**
+- Accuracy of marked guesses: 50%
+- Signs that come out right, out of every sign attempted: 47% (committed words alone: 15%)
+- Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.16 s (plus ~1.3 s of context before the first decision is allowed)
+- Out-of-vocabulary clips (129) that produced anything: 52%; that produced a wrong *committed* word: 2%
 
 
 Rendering rule: a word appears as a statement only if the model was at least 70% confident when it was written; anything below that is shown as `(maybe: ...)`, committed word or guess alike. The confidence displayed next to a word is that same recorded value, so the number a reader sees and the number that decided the rendering are one number.
@@ -97,52 +97,52 @@ Rendering rule: a word appears as a statement only if the model was at least 70%
 | --- | --- | --- |
 | bad | 0 | 5 |
 | brother | 0 | 2 |
-| buy | 0 | 1 |
 | candy | 0 | 3 |
-| car | 0 | 3 |
 | finish | 0 | 1 |
-| go | 0 | 1 |
-| happy | 0 | 2 |
 | hot | 0 | 4 |
 | man | 0 | 2 |
+| wait | 0 | 4 |
 | what | 0 | 5 |
 | woman | 0 | 4 |
+| year | 0 | 4 |
+| yes | 0 | 2 |
 | before | 1 | 7 |
 | more | 1 | 4 |
-| mother | 1 | 4 |
-| wait | 1 | 4 |
-| computer | 1 | 3 |
+| car | 1 | 3 |
 | girl | 1 | 3 |
+| no | 1 | 3 |
 | think | 1 | 3 |
-| want | 1 | 3 |
 | baby | 2 | 4 |
+| boy | 1 | 2 |
+| coffee | 1 | 2 |
 | drink | 2 | 4 |
 | fine | 2 | 4 |
+| happy | 1 | 2 |
 | home | 1 | 2 |
-| now | 2 | 4 |
-| year | 2 | 4 |
-| yes | 1 | 2 |
-| help | 3 | 5 |
+| mother | 2 | 4 |
+| work | 2 | 4 |
+| who | 3 | 5 |
+| why | 3 | 5 |
+| computer | 2 | 3 |
 | family | 2 | 3 |
 | good | 2 | 3 |
-| no | 2 | 3 |
+| know | 2 | 3 |
 | school | 2 | 3 |
+| sick | 2 | 3 |
 | time | 2 | 3 |
-| water | 2 | 3 |
-| work | 3 | 4 |
-| who | 4 | 5 |
-| why | 4 | 5 |
-| boy | 2 | 2 |
-| coffee | 2 | 2 |
+| want | 2 | 3 |
+| now | 3 | 4 |
+| help | 4 | 5 |
+| buy | 1 | 1 |
 | cold | 3 | 3 |
 | day | 2 | 2 |
 | deaf | 2 | 2 |
 | father | 2 | 2 |
-| know | 3 | 3 |
+| go | 1 | 1 |
 | please | 4 | 4 |
 | sad | 3 | 3 |
-| sick | 3 | 3 |
 | walk | 3 | 3 |
+| water | 3 | 3 |
 
 ## Arabic fingerspelling: 32 letters
 
@@ -198,6 +198,17 @@ Leave-one-corpus-out: each recording setup takes a turn as the unseen test set.
 | sheen (ش) | 93% | 415 |
 | seen (س) | 96% | 433 |
 
+## What widening the vocabulary cost the signs it already knew
+
+Two models, same recipe, same held-out signers [11, 12, 13, 36], same 555 held-out windows; the only difference is how many classes share the model.
+
+| model | top-1 on the 28 original signs | top-1 over everything it knows | top-3 |
+| --- | --- | --- | --- |
+| 28 signs | 56% | 56% | 80% |
+| 48 signs | 52% | 55% | 81% |
+
+The 20 added signs are recognised about as well as the original 28, so the cost lands on the old signs: -3.2 points on them.
+
 ## Choosing the commit threshold: false claims against silence
 
 A wrong committed word tells the reader something false; a missed sign tells them nothing. These are not the same failure, so the threshold is chosen on both rates rather than on accuracy.
@@ -224,20 +235,20 @@ Shipped threshold: **0.75** - the value the decoder in `signlang/engine.py` comm
 
 10 recorded clips from held-out signers, each run frame by frame through the same Recognizer the webcam page uses. `docs/proof.mp4` shows four of them.
 
-- correct: 4, wrong committed: 0, wrong marked guess: 4, silent: 2
+- correct: 2, wrong committed: 0, wrong marked guess: 3, silent: 5
 
 | signed | what appeared | verdict | first output |
 | --- | --- | --- | --- |
 | before | (nothing) | silent |  |
-| brother | Brother | correct | 0.77 s (commit) |
+| brother | (nothing) | silent |  |
 | day | (maybe: day) | correct | 1.35 s (guess) |
 | fine | (nothing) | silent |  |
 | now | (maybe: now) | correct | 0.83 s (guess) |
-| want | (maybe: what) | wrong-guess | 0.83 s (guess) |
-| why | (maybe: know) | wrong-guess | 0.87 s (guess) |
+| want | (nothing) | silent |  |
+| why | (maybe: know) | wrong-guess | 0.83 s (guess) |
 | woman | (maybe: fine) | wrong-guess | 0.83 s (guess) |
-| work | (maybe: work) | correct | 0.83 s (guess) |
-| year | (maybe: coffee) | wrong-guess |  |
+| work | (maybe: computer) | wrong-guess | 0.83 s (guess) |
+| year | (nothing) | silent |  |
 
 ## Latency, measured on real video
 

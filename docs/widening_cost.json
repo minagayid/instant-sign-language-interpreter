@@ -1,0 +1,176 @@
+{
+ "note": "same held-out signers [11,12,13,36], same 555 held-out windows, same recipe; the only difference is how many classes share the model",
+ "held_out_signers": [
+  11,
+  12,
+  13,
+  36
+ ],
+ "shared_signs": 28,
+ "shared_test_windows": 555,
+ "top1_28sign_model_on_shared": 0.5568,
+ "top1_48sign_model_on_shared": 0.5243,
+ "delta": -0.0325,
+ "top1_28sign_model_all": 0.5568,
+ "top1_48sign_model_all": 0.5526,
+ "top3_28sign_model_all": 0.7964,
+ "top3_48sign_model_all": 0.8116,
+ "oov_recall_28sign_model": 0.3455,
+ "oov_recall_48sign_model": 0.2909,
+ "per_sign": {
+  "bad": {
+   "n": 25,
+   "top1_28": 0.2,
+   "top1_48": 0.36
+  },
+  "before": {
+   "n": 40,
+   "top1_28": 0.125,
+   "top1_48": 0.175
+  },
+  "candy": {
+   "n": 20,
+   "top1_28": 0.25,
+   "top1_48": 0.25
+  },
+  "cold": {
+   "n": 15,
+   "top1_28": 0.667,
+   "top1_48": 0.333
+  },
+  "computer": {
+   "n": 15,
+   "top1_28": 0.333,
+   "top1_48": 0.667
+  },
+  "deaf": {
+   "n": 10,
+   "top1_28": 0.5,
+   "top1_48": 1.0
+  },
+  "drink": {
+   "n": 25,
+   "top1_28": 0.6,
+   "top1_48": 0.48
+  },
+  "family": {
+   "n": 15,
+   "top1_28": 1.0,
+   "top1_48": 1.0
+  },
+  "fine": {
+   "n": 20,
+   "top1_28": 0.9,
+   "top1_48": 0.9
+  },
+  "go": {
+   "n": 5,
+   "top1_28": 1.0,
+   "top1_48": 1.0
+  },
+  "good": {
+   "n": 15,
+   "top1_28": 0.333,
+   "top1_48": 0.333
+  },
+  "help": {
+   "n": 30,
+   "top1_28": 0.933,
+   "top1_48": 0.867
+  },
+  "hot": {
+   "n": 20,
+   "top1_28": 0.25,
+   "top1_48": 0.05
+  },
+  "man": {
+   "n": 15,
+   "top1_28": 1.0,
+   "top1_48": 1.0
+  },
+  "mother": {
+   "n": 20,
+   "top1_28": 1.0,
+   "top1_48": 0.5
+  },
+  "no": {
+   "n": 15,
+   "top1_28": 0.6,
+   "top1_48": 0.4
+  },
+  "now": {
+   "n": 25,
+   "top1_28": 0.16,
+   "top1_48": 0.6
+  },
+  "school": {
+   "n": 15,
+   "top1_28": 0.333,
+   "top1_48": 0.4
+  },
+  "walk": {
+   "n": 15,
+   "top1_28": 1.0,
+   "top1_48": 1.0
+  },
+  "want": {
+   "n": 20,
+   "top1_28": 0.75,
+   "top1_48": 0.5
+  },
+  "water": {
+   "n": 15,
+   "top1_28": 0.667,
+   "top1_48": 0.8
+  },
+  "what": {
+   "n": 25,
+   "top1_28": 0.28,
+   "top1_48": 0.0
+  },
+  "who": {
+   "n": 25,
+   "top1_28": 0.6,
+   "top1_48": 0.56
+  },
+  "why": {
+   "n": 30,
+   "top1_28": 0.633,
+   "top1_48": 0.933
+  },
+  "woman": {
+   "n": 25,
+   "top1_28": 0.0,
+   "top1_48": 0.0
+  },
+  "work": {
+   "n": 20,
+   "top1_28": 1.0,
+   "top1_48": 0.65
+  },
+  "year": {
+   "n": 25,
+   "top1_28": 0.76,
+   "top1_48": 0.72
+  },
+  "yes": {
+   "n": 10,
+   "top1_28": 1.0,
+   "top1_48": 0.1
+  }
+ },
+ "members": {
+  "seed_count": 3,
+  "val_acc_28": {
+   "0": 0.6538461446762085,
+   "1": 0.5854700803756714,
+   "2": 0.6709401607513428
+  },
+  "val_acc_48": {
+   "0": 0.6327160596847534,
+   "1": 0.5864197611808777,
+   "2": 0.5833333134651184
+  }
+ },
+ "validation": "split by video_id; val accuracy is a real held-out-clip number now, not the 1.000 leak"
+}

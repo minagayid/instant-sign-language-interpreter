@@ -322,12 +322,17 @@ def main() -> int:
 
     train = [it for it in items if not is_test(it)]
     test = [it for it in items if is_test(it)]
-    # validation slice for early stopping. The reported numbers come from the
-    # held-out signers above; this slice only decides when to stop training.
+    # Validation slice for early stopping, split by clip rather than by window.
+    # Each clip contributes five windows (one clean, four augmented), so a
+    # window-level split leaves the validation clip's siblings in training: val
+    # accuracy sat at 1.000 from epoch 10 and early stopping was blind. Splitting
+    # on video_id keeps every window of a clip on one side.
     rng2 = random.Random(seeds[0] + 7)
-    val = rng2.sample(train, max(1, int(0.15 * len(train))))
-    val_ids = {id(it) for it in val}
-    train = [it for it in train if id(it) not in val_ids]
+    train_vids = sorted({it["vid"] for it in train})
+    n_val = max(1, int(0.15 * len(train_vids)))
+    val_vids = set(rng2.sample(train_vids, n_val))
+    val = [it for it in train if it["vid"] in val_vids]
+    train = [it for it in train if it["vid"] not in val_vids]
     print(f"train {len(train)} / val {len(val)} / test {len(test)} windows")
 
     X = lambda its: torch.tensor(np.stack([it["window"] for it in its]))  # noqa: E731

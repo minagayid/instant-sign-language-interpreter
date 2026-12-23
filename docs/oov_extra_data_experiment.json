@@ -1,0 +1,19 @@
+{
+ "note": "adding out-of-vocabulary clips from 120 to 320 glosses, everything else unchanged: it cut coverage and committed accuracy and did not reduce wrong commits, so it was rejected",
+ "with_120_oov": {
+  "oov_clips": 129,
+  "wrong_committed": 3,
+  "rate": 0.023,
+  "coverage": 0.805,
+  "accuracy_when_committed": 0.92,
+  "accuracy_overall": 0.474
+ },
+ "with_320_oov": {
+  "oov_clips": 129,
+  "wrong_committed": 3,
+  "rate": 0.023,
+  "coverage": 0.688,
+  "accuracy_when_committed": 0.87,
+  "accuracy_overall": 0.455
+ }
+}
