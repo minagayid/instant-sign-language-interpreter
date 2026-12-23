@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "instant-sign-language-interpreter"
 version = "1.0.0"
-description = "Local webcam sign-language captioning: 28 ASL signs and 32 Arabic letters, measured on held-out signers"
+description = "Local webcam sign-language captioning: 48 ASL signs and 32 Arabic letters, measured on held-out signers"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

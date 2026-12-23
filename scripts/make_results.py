@@ -9,9 +9,11 @@ this repo produced; nothing is typed by hand.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 DOCS = ROOT / "docs"
 
 
@@ -142,7 +144,14 @@ def main() -> int:
         for r in trade["thresholds"]:
             a(f"| {r['threshold']:.2f} | {pct(r['miss_rate'])} | {pct(r['wrong_commit_rate'])} | "
               f"{pct(r['oov_wrong_commit_rate'])} | {pct(r['oov_silent_rate'])} | {pct(r['correct_rate'])} |")
-        a(f"\nShipped threshold: **{trade['chosen']:.2f}** - {trade['rule']}.\n")
+        # The decoder is the source of truth for the shipped threshold: this
+        # line reads it from the engine so the page cannot drift from the code.
+        from signlang.engine import Recognizer
+        shipped = Recognizer("asl", None, ["a"]).decoder.cfg.threshold
+        a(f"\nShipped threshold: **{shipped:.2f}** - the value the decoder in "
+          f"`signlang/engine.py` commits at. The rule in `scripts/commit_tradeoff.py` "
+          f"would pick {trade['chosen']:.2f}; the row above for {shipped:.2f} is what "
+          f"the shipped decoder actually does.\n")
 
     arl = load("arsl_live_eval.json")
     if arl:

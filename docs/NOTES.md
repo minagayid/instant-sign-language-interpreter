@@ -68,3 +68,44 @@ under half their frames). So it was confidence, not vision.
   0.58 s to 0.14 s. Kept.
 - What is left is signer variation with 9-15 clips per sign. That needs more
   signers per sign, which is a corpus problem, not a tuning one.
+
+## Widening the vocabulary: what it cost, and what hid it
+
+The vocabulary went from 28 signs to 48 (`scripts/build_manifest.py` holds the
+list). With the same recipe, the wider set scored *higher* per window, not
+lower: 55% top-1 against 49% before. That is not a controlled comparison - the
+held-out signers differ, because the split is chosen from the signs present -
+so the honest reading is "widening did not cost accuracy on this corpus", not
+"widening improved accuracy".
+
+What it did cost was the out-of-vocabulary class. With 28 classes the model
+rejected 64% of unknown signs per window; with 48 classes it rejects 32%. More
+classes means more chances to find one that fits an unknown sign. Through the
+live decoder at the unchanged 0.75 threshold that showed up as 15% of unknown
+signs producing a wrong committed word, against 9% before. That is the failure
+this project cares most about, so it was not shipped as-is.
+
+Averaging three seeds at the same threshold brought it back: 7.5% of unknown
+signs produce a wrong committed word, committed words are 91% right, and overall
+correctness is 49%. The cost of the ensemble is coverage: 74% of signs produce
+something, against 81% for the single model, because the averaged probabilities
+sit lower and fewer windows clear the bar. The single model was the better
+captioner if you count only correct words; the ensemble is the better one if a
+false word is worse than a missed one, which is the rule this project chose.
+Both numbers are in `docs/RESULTS.md`; `docs/video_proof.json` is the ensemble on
+10 recorded clips: 4 correct, 0 wrong committed, 4 marked wrong guesses, 2 silent.
+
+## The validation split that cannot fail
+
+`--seeds` trained happily and every seed reported validation accuracy between
+0.997 and 1.000 by epoch 10. The reason is a leak: the validation slice is drawn
+from training *windows*, and each clip contributes five windows (one clean, four
+augmented), so a clip in validation usually still has siblings in training. The
+number was never measuring generalisation, only memorisation, which means the
+early-stopping choice has been arbitrary in every run that used it.
+
+Not fixed in this commit. The fix is to split validation by `video_id` rather
+than by window; the reported numbers are unaffected because they come from the
+held-out *signers*, which are disjoint at the clip level. Until it is fixed, the
+validation number should be read as "the model fit the training clips", nothing
+more.

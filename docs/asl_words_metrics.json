@@ -1,25 +1,43 @@
 {
- "feature_version": 1,
- "windows": 3414,
  "vocab": [
+  "baby",
   "bad",
   "before",
+  "boy",
+  "brother",
+  "buy",
   "candy",
+  "car",
+  "coffee",
   "cold",
   "computer",
+  "day",
   "deaf",
   "drink",
   "family",
+  "father",
   "fine",
+  "finish",
+  "girl",
   "go",
   "good",
+  "happy",
   "help",
+  "home",
   "hot",
+  "know",
   "man",
+  "more",
   "mother",
   "no",
   "now",
+  "please",
+  "sad",
   "school",
+  "sick",
+  "think",
+  "time",
+  "wait",
   "walk",
   "want",
   "water",
@@ -32,24 +50,44 @@
   "yes"
  ],
  "classes": [
+  "baby",
   "bad",
   "before",
+  "boy",
+  "brother",
+  "buy",
   "candy",
+  "car",
+  "coffee",
   "cold",
   "computer",
+  "day",
   "deaf",
   "drink",
   "family",
+  "father",
   "fine",
+  "finish",
+  "girl",
   "go",
   "good",
+  "happy",
   "help",
+  "home",
   "hot",
+  "know",
   "man",
+  "more",
   "mother",
   "no",
   "now",
+  "please",
+  "sad",
   "school",
+  "sick",
+  "think",
+  "time",
+  "wait",
   "walk",
   "want",
   "water",
@@ -64,69 +102,124 @@
   "idle"
  ],
  "held_out_signers": [
-  4,
   11,
+  12,
   13,
   36
  ],
- "split": {
-  "train": 1903,
-  "val": 335,
-  "test": 1176
- },
- "test_vocab_clips": 590,
- "top1": 0.494915246963501,
- "top3": 0.7745762711864407,
+ "test_vocab_clips": 865,
+ "top1": 0.5502890348434448,
+ "top3": 0.7780346820809249,
  "per_class": {
+  "baby": {
+   "n": 20,
+   "top1": 0.75,
+   "top3": 0.75,
+   "top1_pct": 75.0
+  },
   "bad": {
    "n": 25,
-   "top1": 0.23999999463558197,
-   "top3": 0.6,
-   "top1_pct": 24.0
+   "top1": 0.3199999928474426,
+   "top3": 0.4,
+   "top1_pct": 32.0
   },
   "before": {
-   "n": 35,
-   "top1": 0.1428571492433548,
-   "top3": 0.14285714285714285,
-   "top1_pct": 14.3
+   "n": 40,
+   "top1": 0.15000000596046448,
+   "top3": 0.375,
+   "top1_pct": 15.0
+  },
+  "boy": {
+   "n": 15,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
+  },
+  "brother": {
+   "n": 15,
+   "top1": 0.3333333432674408,
+   "top3": 0.3333333333333333,
+   "top1_pct": 33.3
+  },
+  "buy": {
+   "n": 10,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
   },
   "candy": {
-   "n": 25,
-   "top1": 0.5199999809265137,
-   "top3": 0.84,
-   "top1_pct": 52.0
+   "n": 20,
+   "top1": 0.25,
+   "top3": 0.3,
+   "top1_pct": 25.0
+  },
+  "car": {
+   "n": 15,
+   "top1": 0.3333333432674408,
+   "top3": 0.6,
+   "top1_pct": 33.3
+  },
+  "coffee": {
+   "n": 10,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
   },
   "cold": {
    "n": 15,
-   "top1": 0.9333333373069763,
+   "top1": 0.7333333492279053,
    "top3": 1.0,
-   "top1_pct": 93.3
+   "top1_pct": 73.3
   },
   "computer": {
-   "n": 40,
-   "top1": 0.5,
-   "top3": 0.7,
-   "top1_pct": 50.0
+   "n": 15,
+   "top1": 0.3333333432674408,
+   "top3": 1.0,
+   "top1_pct": 33.3
+  },
+  "day": {
+   "n": 10,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
   },
   "deaf": {
-   "n": 15,
-   "top1": 0.9333333373069763,
+   "n": 10,
+   "top1": 1.0,
    "top3": 1.0,
-   "top1_pct": 93.3
+   "top1_pct": 100.0
   },
   "drink": {
-   "n": 15,
-   "top1": 0.800000011920929,
-   "top3": 1.0,
-   "top1_pct": 80.0
+   "n": 25,
+   "top1": 0.4399999976158142,
+   "top3": 0.8,
+   "top1_pct": 44.0
   },
   "family": {
    "n": 15,
-   "top1": 0.6666666865348816,
+   "top1": 0.9333333373069763,
    "top3": 1.0,
+   "top1_pct": 93.3
+  },
+  "father": {
+   "n": 15,
+   "top1": 0.6666666865348816,
+   "top3": 0.6666666666666666,
    "top1_pct": 66.7
   },
   "fine": {
+   "n": 20,
+   "top1": 0.550000011920929,
+   "top3": 0.9,
+   "top1_pct": 55.0
+  },
+  "finish": {
+   "n": 15,
+   "top1": 0.6666666865348816,
+   "top3": 0.7333333333333333,
+   "top1_pct": 66.7
+  },
+  "girl": {
    "n": 15,
    "top1": 0.3333333432674408,
    "top3": 0.6666666666666666,
@@ -134,151 +227,226 @@
   },
   "go": {
    "n": 5,
-   "top1": 1.0,
+   "top1": 0.0,
    "top3": 1.0,
-   "top1_pct": 100.0
+   "top1_pct": 0.0
   },
   "good": {
-   "n": 20,
+   "n": 15,
+   "top1": 0.4000000059604645,
+   "top3": 0.8666666666666667,
+   "top1_pct": 40.0
+  },
+  "happy": {
+   "n": 10,
    "top1": 0.5,
-   "top3": 0.75,
+   "top3": 1.0,
    "top1_pct": 50.0
   },
   "help": {
    "n": 30,
-   "top1": 0.6666666865348816,
-   "top3": 0.8333333333333334,
-   "top1_pct": 66.7
-  },
-  "hot": {
-   "n": 15,
-   "top1": 0.3333333432674408,
-   "top3": 0.4666666666666667,
-   "top1_pct": 33.3
-  },
-  "man": {
-   "n": 20,
-   "top1": 0.10000000149011612,
-   "top3": 0.85,
-   "top1_pct": 10.0
-  },
-  "mother": {
-   "n": 25,
-   "top1": 0.6000000238418579,
-   "top3": 0.8,
-   "top1_pct": 60.0
-  },
-  "no": {
-   "n": 15,
-   "top1": 0.3333333432674408,
-   "top3": 1.0,
-   "top1_pct": 33.3
-  },
-  "now": {
-   "n": 20,
    "top1": 0.800000011920929,
    "top3": 1.0,
    "top1_pct": 80.0
   },
-  "school": {
+  "home": {
+   "n": 10,
+   "top1": 0.5,
+   "top3": 1.0,
+   "top1_pct": 50.0
+  },
+  "hot": {
+   "n": 20,
+   "top1": 0.0,
+   "top3": 0.5,
+   "top1_pct": 0.0
+  },
+  "know": {
+   "n": 15,
+   "top1": 0.9333333373069763,
+   "top3": 1.0,
+   "top1_pct": 93.3
+  },
+  "man": {
    "n": 15,
    "top1": 0.3333333432674408,
-   "top3": 0.6666666666666666,
+   "top3": 1.0,
    "top1_pct": 33.3
   },
-  "walk": {
-   "n": 15,
-   "top1": 0.6666666865348816,
-   "top3": 1.0,
-   "top1_pct": 66.7
-  },
-  "want": {
+  "more": {
    "n": 25,
-   "top1": 0.23999999463558197,
-   "top3": 1.0,
-   "top1_pct": 24.0
+   "top1": 0.6000000238418579,
+   "top3": 0.84,
+   "top1_pct": 60.0
   },
-  "water": {
-   "n": 10,
+  "mother": {
+   "n": 20,
+   "top1": 0.4000000059604645,
+   "top3": 1.0,
+   "top1_pct": 40.0
+  },
+  "no": {
+   "n": 15,
+   "top1": 0.6000000238418579,
+   "top3": 1.0,
+   "top1_pct": 60.0
+  },
+  "now": {
+   "n": 25,
+   "top1": 0.20000000298023224,
+   "top3": 0.8,
+   "top1_pct": 20.0
+  },
+  "please": {
+   "n": 20,
+   "top1": 0.75,
+   "top3": 1.0,
+   "top1_pct": 75.0
+  },
+  "sad": {
+   "n": 20,
    "top1": 1.0,
    "top3": 1.0,
    "top1_pct": 100.0
   },
-  "what": {
+  "school": {
+   "n": 15,
+   "top1": 0.5333333611488342,
+   "top3": 0.6666666666666666,
+   "top1_pct": 53.3
+  },
+  "sick": {
+   "n": 15,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
+  },
+  "think": {
+   "n": 15,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
+  },
+  "time": {
+   "n": 20,
+   "top1": 0.75,
+   "top3": 0.75,
+   "top1_pct": 75.0
+  },
+  "wait": {
    "n": 20,
    "top1": 0.25,
-   "top3": 0.75,
+   "top3": 0.5,
    "top1_pct": 25.0
+  },
+  "walk": {
+   "n": 15,
+   "top1": 1.0,
+   "top3": 1.0,
+   "top1_pct": 100.0
+  },
+  "want": {
+   "n": 20,
+   "top1": 0.5,
+   "top3": 0.95,
+   "top1_pct": 50.0
+  },
+  "water": {
+   "n": 15,
+   "top1": 0.7333333492279053,
+   "top3": 1.0,
+   "top1_pct": 73.3
+  },
+  "what": {
+   "n": 25,
+   "top1": 0.0,
+   "top3": 0.24,
+   "top1_pct": 0.0
   },
   "who": {
    "n": 25,
-   "top1": 0.3199999928474426,
-   "top3": 0.56,
-   "top1_pct": 32.0
+   "top1": 0.47999998927116394,
+   "top3": 0.6,
+   "top1_pct": 48.0
   },
   "why": {
    "n": 30,
-   "top1": 0.5333333611488342,
+   "top1": 0.6666666865348816,
    "top3": 0.8333333333333334,
-   "top1_pct": 53.3
+   "top1_pct": 66.7
   },
   "woman": {
-   "n": 30,
-   "top1": 0.30000001192092896,
-   "top3": 0.3333333333333333,
-   "top1_pct": 30.0
+   "n": 25,
+   "top1": 0.0,
+   "top3": 0.24,
+   "top1_pct": 0.0
   },
   "work": {
-   "n": 25,
+   "n": 20,
    "top1": 1.0,
    "top3": 1.0,
    "top1_pct": 100.0
   },
   "year": {
-   "n": 30,
-   "top1": 0.36666667461395264,
-   "top3": 1.0,
-   "top1_pct": 36.7
+   "n": 25,
+   "top1": 0.6000000238418579,
+   "top3": 0.96,
+   "top1_pct": 60.0
   },
   "yes": {
-   "n": 15,
-   "top1": 0.6666666865348816,
+   "n": 10,
+   "top1": 0.800000011920929,
    "top3": 1.0,
-   "top1_pct": 66.7
+   "top1_pct": 80.0
   }
  },
- "oov_recall": 0.6384615302085876,
- "oov_false_accept": 0.36153846979141235,
+ "oov_recall": 0.3163636326789856,
+ "oov_false_accept": 0.6836363673210144,
  "idle_recall": 1.0,
  "top_confusions": [
   {
-   "true": "before",
-   "predicted": "why",
-   "n": 20
-  },
-  {
-   "true": "year",
-   "predicted": "other",
-   "n": 19
-  },
-  {
-   "true": "man",
-   "predicted": "other",
-   "n": 18
-  },
-  {
-   "true": "what",
-   "predicted": "other",
+   "true": "woman",
+   "predicted": "man",
    "n": 15
   },
   {
-   "true": "want",
-   "predicted": "now",
-   "n": 14
+   "true": "before",
+   "predicted": "why",
+   "n": 13
   },
   {
-   "true": "woman",
+   "true": "mother",
+   "predicted": "water",
+   "n": 12
+  },
+  {
+   "true": "bad",
+   "predicted": "good",
+   "n": 12
+  },
+  {
+   "true": "computer",
    "predicted": "other",
+   "n": 10
+  },
+  {
+   "true": "year",
+   "predicted": "coffee",
+   "n": 10
+  },
+  {
+   "true": "hot",
+   "predicted": "other",
+   "n": 10
+  },
+  {
+   "true": "now",
+   "predicted": "buy",
+   "n": 10
+  },
+  {
+   "true": "what",
+   "predicted": "want",
    "n": 10
   },
   {
@@ -287,59 +455,82 @@
    "n": 10
   },
   {
-   "true": "why",
-   "predicted": "go",
-   "n": 10
-  },
-  {
-   "true": "bad",
+   "true": "man",
    "predicted": "other",
    "n": 10
   },
   {
-   "true": "school",
-   "predicted": "other",
+   "true": "wait",
+   "predicted": "what",
    "n": 10
-  },
-  {
-   "true": "computer",
-   "predicted": "other",
-   "n": 8
-  },
-  {
-   "true": "computer",
-   "predicted": "drink",
-   "n": 7
   }
  ],
  "per_class_test_counts": {
+  "baby": 4,
   "bad": 5,
-  "before": 7,
-  "candy": 5,
+  "before": 8,
+  "boy": 3,
+  "brother": 3,
+  "buy": 2,
+  "candy": 4,
+  "car": 3,
+  "coffee": 2,
   "cold": 3,
-  "computer": 8,
-  "deaf": 3,
-  "drink": 3,
+  "computer": 3,
+  "day": 2,
+  "deaf": 2,
+  "drink": 5,
   "family": 3,
-  "fine": 3,
+  "father": 3,
+  "fine": 4,
+  "finish": 3,
+  "girl": 3,
   "go": 1,
-  "good": 4,
+  "good": 3,
+  "happy": 2,
   "help": 6,
-  "hot": 3,
-  "man": 4,
-  "mother": 5,
+  "home": 2,
+  "hot": 4,
+  "know": 3,
+  "man": 3,
+  "more": 5,
+  "mother": 4,
   "no": 3,
-  "now": 4,
+  "now": 5,
+  "please": 4,
+  "sad": 4,
   "school": 3,
+  "sick": 3,
+  "think": 3,
+  "time": 4,
+  "wait": 4,
   "walk": 3,
-  "want": 5,
-  "water": 2,
-  "what": 4,
+  "want": 4,
+  "water": 3,
+  "what": 5,
   "who": 5,
   "why": 6,
-  "woman": 6,
-  "work": 5,
-  "year": 6,
-  "yes": 3
+  "woman": 5,
+  "work": 4,
+  "year": 5,
+  "yes": 2
+ },
+ "feature_version": 1,
+ "windows": 3542,
+ "split": {
+  "train": 1848,
+  "val": 326,
+  "test": 1368
+ },
+ "members": 3,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "member_val_acc": {
+  "0": 1.0,
+  "1": 0.9969325065612793,
+  "2": 1.0
  }
 }

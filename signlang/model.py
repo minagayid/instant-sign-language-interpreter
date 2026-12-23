@@ -51,9 +51,54 @@ class SignGRU(nn.Module):
         return self.head(out[:, -k:, :].mean(dim=1))
 
 
+class EnsembleGRU(nn.Module):
+    """Average of independently trained GRUs, as one model.
+
+    The members disagree most on the signs that are hard for this corpus - the
+    ones with few signers - so averaging their probabilities raises confidence
+    on the signs they get right instead of moving the decision boundary. It is
+    cheap here because the GRU is a few milliseconds and MediaPipe dominates the
+    frame budget.
+
+    forward() returns log of the mean probability, so a caller that does
+    `model(x).softmax(-1)` gets the mean of the members' probabilities rather
+    than the mean of their logits.
+    """
+
+    def __init__(self, members: list[SignGRU]):
+        super().__init__()
+        if not members:
+            raise ValueError("ensemble needs at least one member")
+        self.members = nn.ModuleList(members)
+        self.use_velocity = members[0].use_velocity
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        probs = torch.stack([m(x).softmax(-1) for m in self.members]).mean(dim=0)
+        return probs.clamp_min(1e-8).log()
+
+
 def save_checkpoint(model: nn.Module, classes: list[str], path: str | Path, meta: dict | None = None) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(model, EnsembleGRU):
+        payload = {
+            "classes": list(classes),
+            "architecture": "sign_gru_ensemble_v1",
+            "feature_dim": FEATURE_DIM,
+            "use_velocity": bool(model.use_velocity),
+            "members": [
+                dict(
+                    state_dict=m.state_dict(),
+                    hidden=m.gru.hidden_size,
+                    layers=m.gru.num_layers,
+                    use_velocity=m.use_velocity,
+                )
+                for m in model.members
+            ],
+            "meta": meta or {},
+        }
+        torch.save(payload, path)
+        return
     torch.save(
         {
             "state_dict": model.state_dict(),
@@ -72,6 +117,16 @@ def save_checkpoint(model: nn.Module, classes: list[str], path: str | Path, meta
 def load_checkpoint(path: str | Path, device: str = "cpu"):
     payload = torch.load(path, map_location=device, weights_only=False)
     classes = payload["classes"]
+    if payload.get("architecture") == "sign_gru_ensemble_v1":
+        members = []
+        for m in payload["members"]:
+            member = SignGRU(len(classes), hidden=m["hidden"], layers=m["layers"],
+                             use_velocity=bool(m.get("use_velocity", False)))
+            member.load_state_dict(m["state_dict"])
+            member.to(device).eval()
+            members.append(member)
+        model = EnsembleGRU(members).to(device).eval()
+        return model, classes, payload.get("meta", {})
     sd = payload["state_dict"]
     hidden = payload.get("hidden") or int(sd["gru.weight_hh_l0"].shape[1])
     layers = payload.get("layers") or sum(

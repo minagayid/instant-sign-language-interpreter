@@ -7,6 +7,10 @@ written to docs/ next to the checkpoint.
     python scripts/train_words.py \
         --features /path/features/asl --out models/asl_words.pt \
         --report docs/asl_words_metrics.json
+
+--seeds trains one model per seed and saves their averaged probabilities as a
+single checkpoint. The split is computed once, so every member is judged on the
+same held-out signers.
 """
 
 from __future__ import annotations
@@ -24,7 +28,7 @@ from torch import nn
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from signlang.model import SignGRU, save_checkpoint  # noqa: E402
+from signlang.model import EnsembleGRU, SignGRU, save_checkpoint  # noqa: E402
 
 T = 32  # frames per window at ~15 fps -> ~2.1 s
 IDLE = "idle"
@@ -103,13 +107,17 @@ def augment(w: np.ndarray, rng: random.Random) -> np.ndarray:
     return w
 
 
-def build_dataset(features_dir: str, seed: int = 0):
+def build_dataset(features_dir: str, seed: int = 0, vocab_only: set[str] | None = None):
     index = json.load(open(os.path.join(features_dir, "index.json")))
     rng = random.Random(seed)
     items = []
     for vid, meta in index.items():
         path = os.path.join(features_dir, f"{vid}.npy")
         if not os.path.exists(path):
+            continue
+        # A narrower vocabulary run keeps the same clips out of `other` so the
+        # two runs differ in one thing only: how many classes share the model.
+        if vocab_only is not None and meta["kind"] == "vocab" and meta["gloss"] not in vocab_only:
             continue
         feats = np.load(path)
         if feats.shape[0] < 6:
@@ -176,51 +184,13 @@ def choose_test_signers(items, vocab, min_test=1, min_train=5):
     return chosen, by_class
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--features", required=True)
-    ap.add_argument("--out", default="models/asl_words.pt")
-    ap.add_argument("--report", default="docs/asl_words_metrics.json")
-    ap.add_argument("--epochs", type=int, default=60)
-    ap.add_argument("--velocity", action="store_true", help="also feed frame-to-frame differences (measured worse; off)")
-    ap.add_argument("--seed", type=int, default=0)
-    args = ap.parse_args()
-
-    torch.manual_seed(args.seed)
-    np.random.seed(args.seed)
-    random.seed(args.seed)
-
-    items, index = build_dataset(args.features, args.seed)
-    vocab = sorted({it["label"] for it in items if it["kind"] == "vocab"})
-    classes = vocab + [OTHER, IDLE]
-    cls_idx = {c: i for i, c in enumerate(classes)}
-    print(f"{len(items)} windows, {len(vocab)} signs, classes={len(classes)}")
-
-    test_signers, by_class = choose_test_signers(items, vocab)
-    print("held-out signers:", sorted(test_signers))
-
-    def is_test(it):
-        return it["signer"] in test_signers
-
-    train = [it for it in items if not is_test(it)]
-    test = [it for it in items if is_test(it)]
-    # validation slice for early stopping. The reported numbers come from the
-    # held-out signers above; this slice only decides when to stop training.
-    rng2 = random.Random(args.seed + 7)
-    val = rng2.sample(train, max(1, int(0.15 * len(train))))
-    val_ids = {id(it) for it in val}
-    train = [it for it in train if id(it) not in val_ids]
-    print(f"train {len(train)} / val {len(val)} / test {len(test)} windows")
-
-    X = lambda its: torch.tensor(np.stack([it["window"] for it in its]))  # noqa: E731
-    y = lambda its: torch.tensor([cls_idx[it["label"]] for it in its])  # noqa: E731
-
-    xtr, ytr = X(train), y(train)
-    xva, yva = X(val), y(val)
-    xte, yte = X(test), y(test)
-
-    model = SignGRU(len(classes), hidden=96, dropout=0.3, use_velocity=args.velocity)
-    counts = np.bincount(ytr.numpy(), minlength=len(classes)).astype(np.float32)
+def train_one(xtr, ytr, xva, yva, n_classes, args, seed):
+    """Train a single GRU with its own seed; returns the model at its best epoch."""
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+    model = SignGRU(n_classes, hidden=96, dropout=0.3, use_velocity=args.velocity)
+    counts = np.bincount(ytr.numpy(), minlength=n_classes).astype(np.float32)
     weights = torch.tensor((counts.sum() / np.maximum(counts, 1)) ** 0.5)
     weights = weights / weights.mean()
     crit = nn.CrossEntropyLoss(weight=weights, label_smoothing=0.05)
@@ -248,33 +218,32 @@ def main() -> int:
         if acc >= best[0]:
             best = (acc, {k: v.clone() for k, v in model.state_dict().items()})
         if (epoch + 1) % 10 == 0:
-            print(f"epoch {epoch+1:3d} loss {tot/len(xtr):.3f} val {acc:.3f}", flush=True)
+            print(f"  seed {seed} epoch {epoch+1:3d} loss {tot/len(xtr):.3f} val {acc:.3f}", flush=True)
 
     model.load_state_dict(best[1])
     model.eval()
+    return model, best[0]
+
+
+def evaluate(model, test, classes, cls_idx, vocab, by_class, test_signers):
+    vocab_ids = [cls_idx[c] for c in vocab]
     with torch.no_grad():
-        logits = model(xte)
-        probs = logits.softmax(1)
+        probs = model(torch.tensor(np.stack([it["window"] for it in test]))).softmax(1)
+    yte = torch.tensor([cls_idx[it["label"]] for it in test])
     pred = probs.argmax(1)
 
-    vocab_ids = [cls_idx[c] for c in vocab]
     vocab_mask = torch.tensor([it["kind"] == "vocab" for it in test])
     top1 = float((pred[vocab_mask] == yte[vocab_mask]).float().mean()) if vocab_mask.any() else 0.0
-    top3_hits = 0
     per_class = {}
+    top3_hits = 0
     for c in vocab:
         m = torch.tensor([it["kind"] == "vocab" and it["label"] == c for it in test])
         if not m.any():
             continue
         hits = (pred[m] == yte[m]).float()
-        top3 = sum(1 for row in probs[m][:, vocab_ids].topk(min(3, len(vocab_ids)), dim=1).indices
-                   for v in [1] )  # placeholder, computed below
         k = min(3, len(vocab_ids))
         t3 = probs[m][:, vocab_ids].topk(k, dim=1).indices
-        top3_correct = 0
-        for row_i in range(m.sum()):
-            if cls_idx[c] in t3[row_i].tolist():
-                top3_correct += 1
+        top3_correct = sum(1 for row_i in range(int(m.sum())) if cls_idx[c] in t3[row_i].tolist())
         top3_hits += top3_correct
         per_class[c] = dict(
             n=int(m.sum()),
@@ -288,25 +257,20 @@ def main() -> int:
     idle_mask = torch.tensor([it["kind"] == "idle" for it in test])
     other_recall = float((pred[other_mask] == cls_idx[OTHER]).float().mean()) if other_mask.any() else None
     idle_recall = float((pred[idle_mask] == cls_idx[IDLE]).float().mean()) if idle_mask.any() else None
-    # out-of-vocabulary clips wrongly accepted as a vocabulary sign
     oov_false_accept = (
         float(torch.tensor([p.item() in vocab_ids for p in pred[other_mask]]).float().mean())
         if other_mask.any() else None
     )
 
-    # confusion: most frequent mistakes on held-out signers
     conf = collections.Counter()
     for it, p in zip(test, pred.tolist()):
         if it["kind"] == "vocab" and classes[p] != it["label"]:
             conf[(it["label"], classes[p])] += 1
 
-    report = dict(
-        feature_version=1,
-        windows=len(items),
+    return dict(
         vocab=vocab,
         classes=classes,
         held_out_signers=sorted(test_signers),
-        split=dict(train=len(train), val=len(val), test=len(test)),
         test_vocab_clips=int(vocab_mask.sum()),
         top1=top1,
         top3=top3,
@@ -317,11 +281,85 @@ def main() -> int:
         top_confusions=[dict(true=a, predicted=b, n=n) for (a, b), n in conf.most_common(12)],
         per_class_test_counts={c: int(sum(by_class[c].get(s, 0) for s in test_signers)) for c in vocab},
     )
-    save_checkpoint(model, classes, args.out, meta=dict(vocab=vocab, held_out_signers=sorted(test_signers)))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--features", required=True)
+    ap.add_argument("--out", default="models/asl_words.pt")
+    ap.add_argument("--report", default="docs/asl_words_metrics.json")
+    ap.add_argument("--epochs", type=int, default=60)
+    ap.add_argument("--velocity", action="store_true", help="also feed frame-to-frame differences (measured worse; off)")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--seeds", default="", help="comma-separated seeds to average; overrides --seed")
+    ap.add_argument("--vocab-file", default="", help="restrict the vocabulary to this file (one sign per line)")
+    ap.add_argument("--holdout-signers", default="", help="comma-separated signers to hold out, instead of choosing them")
+    args = ap.parse_args()
+
+    seeds = [int(s) for s in args.seeds.split(",") if s.strip()] or [args.seed]
+
+    vocab_only = None
+    if args.vocab_file:
+        vocab_only = {line.strip() for line in open(args.vocab_file) if line.strip()}
+    items, index = build_dataset(args.features, seeds[0], vocab_only)
+    vocab = sorted({it["label"] for it in items if it["kind"] == "vocab"})
+    classes = vocab + [OTHER, IDLE]
+    cls_idx = {c: i for i, c in enumerate(classes)}
+    print(f"{len(items)} windows, {len(vocab)} signs, classes={len(classes)}")
+
+    if args.holdout_signers:
+        test_signers = {int(s) for s in args.holdout_signers.split(",") if s.strip()}
+        by_class = collections.defaultdict(lambda: collections.defaultdict(int))
+        for it in items:
+            if it["kind"] == "vocab" and not it.get("aug"):
+                by_class[it["label"]][it["signer"]] += 1
+    else:
+        test_signers, by_class = choose_test_signers(items, vocab)
+    print("held-out signers:", sorted(test_signers))
+
+    def is_test(it):
+        return it["signer"] in test_signers
+
+    train = [it for it in items if not is_test(it)]
+    test = [it for it in items if is_test(it)]
+    # validation slice for early stopping. The reported numbers come from the
+    # held-out signers above; this slice only decides when to stop training.
+    rng2 = random.Random(seeds[0] + 7)
+    val = rng2.sample(train, max(1, int(0.15 * len(train))))
+    val_ids = {id(it) for it in val}
+    train = [it for it in train if id(it) not in val_ids]
+    print(f"train {len(train)} / val {len(val)} / test {len(test)} windows")
+
+    X = lambda its: torch.tensor(np.stack([it["window"] for it in its]))  # noqa: E731
+    y = lambda its: torch.tensor([cls_idx[it["label"]] for it in its])  # noqa: E731
+
+    xtr, ytr = X(train), y(train)
+    xva, yva = X(val), y(val)
+
+    members, member_val = [], {}
+    for seed in seeds:
+        model, val_acc = train_one(xtr, ytr, xva, yva, len(classes), args, seed)
+        members.append(model)
+        member_val[str(seed)] = val_acc
+        print(f"seed {seed}: val {val_acc:.3f}", flush=True)
+    model = members[0] if len(members) == 1 else EnsembleGRU(members)
+    model.eval()
+
+    report = evaluate(model, test, classes, cls_idx, vocab, by_class, test_signers)
+    report.update(
+        feature_version=1,
+        windows=len(items),
+        split=dict(train=len(train), val=len(val), test=len(test)),
+        members=len(members),
+        seeds=seeds,
+        member_val_acc=member_val,
+    )
+    save_checkpoint(model, classes, args.out,
+                    meta=dict(vocab=vocab, held_out_signers=sorted(test_signers), seeds=seeds))
     os.makedirs(os.path.dirname(args.report) or ".", exist_ok=True)
     json.dump(report, open(args.report, "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: report[k] for k in ("top1", "top3", "oov_recall", "idle_recall", "split")}, indent=1))
-    print("per-class:", {k: v["top1_pct"] for k, v in per_class.items()})
+    print("per-class:", {k: v["top1_pct"] for k, v in report["per_class"].items()})
     return 0
 
 
