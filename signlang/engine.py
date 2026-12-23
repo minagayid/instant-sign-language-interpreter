@@ -62,9 +62,16 @@ class Recognizer:
         self.buffer.push(vec)
         if len(self.buffer.frames) < self.decoder.cfg.min_window:
             return dict(status="warming_up", label="", confidence=0.0, text=self.render(), emitted=None)
-        x = torch.tensor(self.buffer.array()[None, :, :])
+        window = self.buffer.array()
+        if self.static:
+            # the letter model takes a single frame as (batch, features); feeding
+            # it (batch, 1, features) made softmax run over the wrong axis and
+            # every prediction collapsed onto one class
+            x = torch.tensor(window[-1:])
+        else:
+            x = torch.tensor(window[None, :, :])
         with torch.no_grad():
-            probs = self.model(x).softmax(1)[0].numpy()
+            probs = self.model(x).softmax(-1)[0].numpy()
         self.decoder.cfg.threshold = (
             self.decoder.cfg.threshold if self.buffer.full() else self.decoder.cfg.partial_threshold
         )

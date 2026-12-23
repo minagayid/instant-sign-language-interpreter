@@ -74,6 +74,31 @@ def test_displayed_confidence_is_the_recorded_one():
     assert render_stream(["work"], ["commit"], [0.62]) == "(maybe: work)"
 
 
+def test_static_engine_matches_the_model_it_wraps():
+    """A letter prediction must equal the classifier's own top class.
+
+    This is the bug that made every Arabic prediction collapse onto one letter:
+    the frame was fed as (1, 1, 128) and softmax ran over the wrong axis.
+    """
+    import pytest
+    import torch
+    from pathlib import Path
+    from signlang.engine import Recognizer
+    from signlang.features import hands_only
+
+    ckpt = Path("models/arsl_letters.pt")
+    if not ckpt.exists():
+        pytest.skip("letter checkpoint not built")
+    rec = Recognizer.from_checkpoint("arsl", ckpt)
+    feat = np.zeros(156, dtype=np.float32)
+    feat[22:85] = np.linspace(-0.5, 0.5, 63)
+    feat[85] = 1.0
+    out = rec.push(feat)
+    with torch.no_grad():
+        raw = rec.model(torch.tensor(hands_only(feat)[None])).softmax(-1)[0].numpy()
+    assert out["label"] == rec.classes[int(raw.argmax())]
+
+
 def test_text_assembly():
     assert asl_text(["help", "yes"]) == "Help yes"
     assert arabic_text(["bb", "aleff", "bb"]) == "باب"

@@ -113,6 +113,16 @@ def main() -> int:
             a(f"| {k} ({ar['letters'].get(k, '')}) | {100 * v['acc']:.0f}% | {v['n']} |")
         a("")
 
+    arl = load("arsl_live_eval.json")
+    if arl:
+        a("## Arabic letters: end to end through the live decoder\n")
+        a(f"- {arl['samples']} landmark samples from `{'+'.join(arl['sources'])}`, each held "
+          f"for {arl.get('frames_per_sample', 12)} frames")
+        a(f"- Coverage: {pct(arl['coverage'])}; accuracy of committed letters "
+          f"{pct(arl['accuracy_when_committed'])}; overall {pct(arl['accuracy_overall'])}")
+        a(f"- Time to a committed letter: median {arl['median_commit_delay_s']} s")
+        a(f"- {arl['note']}\n")
+
     if lat:
         pf = lat["per_frame_ms"]
         st = lat["stages"]

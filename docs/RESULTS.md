@@ -155,6 +155,13 @@ Leave-one-corpus-out: each recording setup takes a turn as the unseen test set.
 | sheen (ش) | 94% | 415 |
 | seen (س) | 94% | 433 |
 
+## Arabic letters: end to end through the live decoder
+
+- 347 landmark samples from `arasl+aasl`, each held for 12 frames
+- Coverage: 98%; accuracy of committed letters 88%; overall 87%
+- Time to a committed letter: median 0.33 s
+- These corpora are inside the shipped model's training data, so this is an in-domain number. Unseen-corpus performance is the leave-one-corpus-out range in docs/arsl_letters_metrics.json.
+
 ## Latency, measured on real video
 
 - 20 real clips, 1147 frames, single CPU core
