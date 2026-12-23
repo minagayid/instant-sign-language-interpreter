@@ -110,6 +110,7 @@ Rendering rule: a word appears as a statement only if the model was at least 70%
 - Same-corpus random split (optimistic reference): 93% on 14151 samples
 - **Trained on `aslad+arsl21l`, tested on `arasl+aasl`: 68% on 14086 samples** — different people, different recording setups
 - Held-out non-letters (2687 frames of ASL hand shapes and empty frames, never trained on): 97% were rejected as "not a letter"
+- Synthetic non-letter cases were tried and **rejected**: transitions between letters were refused only 42% of the time and partial hands 16%, while letter accuracy on unseen corpora fell 2-6 points and rejection of real non-letters fell from 97% to 80%. Details in docs/synthetic_negatives_experiment.json.
 - Letters wrongly shown as "not a letter": 0%
 
 Leave-one-corpus-out: each recording setup takes a turn as the unseen test set.
@@ -120,8 +121,6 @@ Leave-one-corpus-out: each recording setup takes a turn as the unseen test set.
 | arasl | 63% | 12283 |
 | arsl21l | 63% | 3173 |
 | aslad | 88% | 42741 |
-| neg_idle | 0% | 1635 |
-| neg_other | 0% | 9116 |
 
 
 | letter | accuracy | samples |

@@ -104,6 +104,50 @@ def load_negatives(asl_features: str, per_frame: int = 12000, seed: int = 0):
     return other, idle
 
 
+def synth_negatives(letters: np.ndarray, n: int, rng) -> tuple[np.ndarray, list[str]]:
+    """Non-letter hand shapes built in the same landmark space as the corpus.
+
+    The corpus is isolated letters, so it cannot show what a real user produces
+    between letters. Three synthetic cases, all clearly synthetic:
+
+      * transition - a hand halfway between two letters, which is what a hand
+        moving from one letter to the next looks like;
+      * partial   - the hand scaled towards the wrist, or one hand missing, as
+        when a hand leaves the crop or is occluded;
+      * edge      - the hand pushed off-centre and shrunk, as at the edge of the
+        frame.
+
+    Synthetic data is a stand-in for a corpus that does not exist publicly; it is
+    labelled as synthetic everywhere it is reported.
+    """
+    out, kinds = [], []
+    idx = np.arange(len(letters))
+    for _ in range(n):
+        kind = str(rng.choice(["transition", "partial", "edge"], p=[0.5, 0.3, 0.2]))
+        a = letters[rng.integers(len(idx))].copy()
+        if kind == "transition":
+            b = letters[rng.integers(len(idx))]
+            t = float(rng.uniform(0.3, 0.7))
+            for block in (0, 64):
+                if a[block + 63] > 0 and b[block + 63] > 0:
+                    a[block : block + 63] = (1 - t) * a[block : block + 63] + t * b[block : block + 63]
+        elif kind == "partial":
+            block = 0 if rng.random() < 0.5 else 64
+            if rng.random() < 0.5:
+                a[block : block + 63] *= float(rng.uniform(0.35, 0.8))
+            else:
+                a[block : block + 64] = 0.0
+                if a[127 - block] == 0:
+                    a[block : block + 64] = letters[rng.integers(len(idx))][block : block + 64]
+        else:  # edge
+            block = 0 if rng.random() < 0.5 else 64
+            a[block : block + 63] = a[block : block + 63] * float(rng.uniform(0.3, 0.6))
+            a[block : block + 63 : 3] += float(rng.uniform(0.8, 1.6))
+        out.append(a.astype(np.float32))
+        kinds.append(kind)
+    return np.stack(out), kinds
+
+
 def train_mlp(x_tr, y_tr, x_va, y_va, n_classes, epochs=25, seed=0):
     torch.manual_seed(seed)
     model = LetterMLP(n_classes)
@@ -166,6 +210,8 @@ def main() -> int:
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--max-samples", type=int, default=80000)
     ap.add_argument("--asl-features", default="", help="directory of ASL .npy features for OOV negatives")
+    ap.add_argument("--synthetic-negatives", action="store_true",
+                    help="also train on synthetic transitions/partial/edge cases (measured to hurt; off by default)")
     args = ap.parse_args()
 
     X, y, src = load_dataset(args.parquet)
@@ -178,8 +224,18 @@ def main() -> int:
     yi = np.array([cls_idx[c] for c in y])
     letters_n = len(canon)
 
+    syn_hold = syn_hold_kinds = None
     if args.asl_features:
         other_x, idle_x = load_negatives(args.asl_features, seed=args.seed)
+        if args.synthetic_negatives:
+            rng = np.random.default_rng(args.seed + 11)
+            synth_x, synth_kinds = synth_negatives(X, max(2000, len(X) // 8), rng)
+            order = rng.permutation(len(synth_x))
+            cut = int(0.8 * len(order))
+            syn_train, syn_hold = synth_x[order[:cut]], synth_x[order[cut:]]
+            syn_hold_kinds = [synth_kinds[i] for i in order[cut:]]
+            other_x = np.concatenate([other_x, syn_train])
+            print(f"synthetic negatives: {len(syn_train)} train, {len(syn_hold)} held out")
         print(f"negatives: {len(other_x)} non-Arabic hand shapes, {len(idle_x)} empty frames")
         yi = np.concatenate([yi, np.full(len(other_x), letters_n), np.full(len(idle_x), letters_n + 1)])
         X = np.concatenate([X, other_x, idle_x])
@@ -269,6 +325,18 @@ def main() -> int:
             as_idle=round(float(np.mean(p_hold == idle_id)), 3),
         )
         print(f"held-out negatives: {rejection}")
+    if syn_hold is not None and len(syn_hold):
+        with torch.no_grad():
+            p_syn = final(torch.tensor(syn_hold)).argmax(1).numpy()
+        other_id, idle_id = canon.index("other"), canon.index("idle")
+        per_kind = {}
+        for kind in sorted(set(syn_hold_kinds)):
+            m = np.array([k == kind for k in syn_hold_kinds])
+            per_kind[kind] = dict(n=int(m.sum()),
+                                  rejected=round(float(np.mean([p in (other_id, idle_id) for p in p_syn[m]])), 3))
+        rejection["synthetic"] = dict(n=int(len(syn_hold)), per_kind=per_kind,
+                                      note="synthetic non-letters, held out of training")
+        print("synthetic holdout rejection:", per_kind)
     results["abstention"] = rejection
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)

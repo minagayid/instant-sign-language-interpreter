@@ -1,0 +1,33 @@
+{
+ "experiment": "synthetic non-letter negatives for the Arabic model",
+ "why": "the Arabic corpus is isolated letters, so transitions, partial hands and edge-of-frame hands were synthesised in the same landmark space",
+ "method": "6000 synthetic samples trained as the 'other' class, 1500 held out; same seeds and epochs as the shipped model",
+ "result_letters": {
+  "leave_one_corpus_out": {
+   "aasl": 0.859,
+   "arasl": 0.594,
+   "arsl21l": 0.637,
+   "aslad": 0.831
+  },
+  "cross_corpus": 0.676,
+  "in_corpus": 0.897,
+  "shipped_model_for_comparison": {
+   "aasl": 0.846,
+   "arasl": 0.632,
+   "arsl21l": 0.629,
+   "aslad": 0.883,
+   "cross_corpus": 0.685,
+   "in_corpus": 0.935
+  }
+ },
+ "result_rejection": {
+  "held_out_real_negatives": 0.8,
+  "shipped_model_for_comparison": 0.969,
+  "synthetic_holdout_by_kind": {
+   "edge": 0.987,
+   "partial": 0.162,
+   "transition": 0.415
+  }
+ },
+ "conclusion": "rejected. Synthetic transitions sit too close to real letters in this feature space: teaching the model to refuse them cost 2-6 points of letter accuracy on unseen corpora and 17 points of rejection on real non-letters, while still refusing only 42% of transitions and 16% of partial hands. The shipped model keeps the real negatives only, and the caveat that Arabic non-letter gestures are unmeasured stays stated rather than papered over."
+}

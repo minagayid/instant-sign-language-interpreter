@@ -104,6 +104,16 @@ def main() -> int:
         if ab:
             a(f"- Held-out non-letters ({ab['n']} frames of ASL hand shapes and empty frames, "
               f"never trained on): {pct(ab['rejected'])} were rejected as \"not a letter\"")
+        exp = load("synthetic_negatives_experiment.json")
+        if exp:
+            k = exp["result_rejection"]["synthetic_holdout_by_kind"]
+            a(f"- Synthetic non-letter cases were tried and **rejected**: transitions between "
+              f"letters were refused only {pct(k['transition'])} of the time and partial hands "
+              f"{pct(k['partial'])}, while letter accuracy on unseen corpora fell 2-6 points and "
+              f"rejection of real non-letters fell from "
+              f"{pct(exp['result_rejection']['shipped_model_for_comparison'])} to "
+              f"{pct(exp['result_rejection']['held_out_real_negatives'])}. Details in "
+              f"docs/synthetic_negatives_experiment.json.")
         if cc.get("letter_shown_as_abstain") is not None:
             a(f"- Letters wrongly shown as \"not a letter\": {pct(cc['letter_shown_as_abstain'])}")
         loco = ar["results"].get("leave_one_corpus_out") or {}
@@ -111,7 +121,7 @@ def main() -> int:
             a("\nLeave-one-corpus-out: each recording setup takes a turn as the unseen test set.\n")
             a("| held-out corpus | accuracy | samples |")
             a("| --- | --- | --- |")
-            for name, v in loco.items():
+            for name, v in ((n, x) for n, x in loco.items() if not n.startswith("neg_")):
                 a(f"| {name} | {100 * v['acc']:.0f}% | {v['n']} |")
             a("")
         a("\n| letter | accuracy | samples |")
