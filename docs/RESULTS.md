@@ -61,14 +61,14 @@ Most frequent confusions on held-out signers:
 A clip counts as correct only if the first word the decoder commits is the clip's real sign. This is what a second person reading the captions would actually get.
 
 - Held-out clips: 103
-- Clips that produced anything on screen (coverage): 70%
-  - of which committed words: 50% (52 clips)
-  - of which marked guesses: 20 clips
-- **Accuracy of committed words: 71%**
-- Accuracy of marked guesses: 60%
-- Signs that come out right, out of every sign attempted: 48% (committed words alone: 36%)
-- Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.6 s (plus ~1.3 s of context before the first decision is allowed)
-- Out-of-vocabulary clips (69) that produced anything: 38%; that produced a wrong *committed* word: 20%
+- Clips that produced anything on screen (coverage): 66%
+  - of which committed words: 33% (34 clips)
+  - of which marked guesses: 34 clips
+- **Accuracy of committed words: 79%**
+- Accuracy of marked guesses: 62%
+- Signs that come out right, out of every sign attempted: 47% (committed words alone: 26%)
+- Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.58 s (plus ~1.3 s of context before the first decision is allowed)
+- Out-of-vocabulary clips (69) that produced anything: 38%; that produced a wrong *committed* word: 13%
 
 
 Rendering rule: a word appears as a statement only if the model was at least 70% confident when it was written; anything below that is shown as `(maybe: ...)`, committed word or guess alike. The confidence displayed next to a word is that same recorded value, so the number a reader sees and the number that decided the rendering are one number.
@@ -81,6 +81,7 @@ Rendering rule: a word appears as a statement only if the model was at least 70%
 | man | 0 | 3 |
 | woman | 0 | 4 |
 | before | 1 | 6 |
+| candy | 1 | 4 |
 | want | 1 | 4 |
 | family | 1 | 3 |
 | good | 1 | 3 |
@@ -89,7 +90,6 @@ Rendering rule: a word appears as a statement only if the model was at least 70%
 | what | 1 | 3 |
 | computer | 3 | 8 |
 | mother | 2 | 5 |
-| candy | 2 | 4 |
 | yes | 1 | 2 |
 | help | 3 | 5 |
 | who | 3 | 5 |
@@ -106,60 +106,81 @@ Rendering rule: a word appears as a statement only if the model was at least 70%
 
 ## Arabic fingerspelling: 32 letters
 
-- Letters: 32
-- Same-corpus random split (optimistic reference): 93% on 12000 samples
+- Letters: 32 (plus two abstain classes: "not a letter" and "no hands")
+- Same-corpus random split (optimistic reference): 93% on 14151 samples
 - **Trained on `aslad+arsl21l`, tested on `arasl+aasl`: 68% on 14086 samples** — different people, different recording setups
+- Held-out non-letters (2687 frames of ASL hand shapes and empty frames, never trained on): 97% were rejected as "not a letter"
+- Letters wrongly shown as "not a letter": 0%
 
 Leave-one-corpus-out: each recording setup takes a turn as the unseen test set.
 
 | held-out corpus | accuracy | samples |
 | --- | --- | --- |
-| aasl | 84% | 1803 |
-| arasl | 66% | 12283 |
-| arsl21l | 66% | 3173 |
-| aslad | 89% | 42741 |
+| aasl | 85% | 1803 |
+| arasl | 63% | 12283 |
+| arsl21l | 63% | 3173 |
+| aslad | 88% | 42741 |
+| neg_idle | 0% | 1635 |
+| neg_other | 0% | 9116 |
 
 
 | letter | accuracy | samples |
 | --- | --- | --- |
-| ta (ط) | 30% | 459 |
-| ain (ع) | 37% | 535 |
+| ta (ط) | 29% | 459 |
+| ain (ع) | 39% | 535 |
 | ghain (غ) | 40% | 571 |
-| thal (ذ) | 46% | 422 |
-| fa (ف) | 46% | 512 |
-| gaaf (ق) | 48% | 430 |
-| ra (ر) | 56% | 430 |
-| taa (ت) | 57% | 448 |
-| zay (ز) | 60% | 376 |
-| ya (ي) | 61% | 426 |
-| dal (د) | 65% | 397 |
-| saad (ص) | 70% | 462 |
-| toot (ة) | 72% | 449 |
-| waw (و) | 72% | 386 |
-| nun (ن) | 72% | 482 |
-| meem (م) | 72% | 459 |
-| laam (ل) | 74% | 484 |
-| jeem (ج) | 74% | 377 |
-| dha (ظ) | 75% | 461 |
-| la (لا) | 76% | 431 |
-| haa (ح) | 76% | 400 |
-| khaa (خ) | 77% | 436 |
-| dhad (ض) | 78% | 458 |
-| bb (ب) | 80% | 485 |
-| ha (ه) | 80% | 423 |
-| thaa (ث) | 82% | 478 |
-| yaa (ى) | 83% | 305 |
-| aleff (ا) | 84% | 440 |
-| al (ال) | 86% | 346 |
-| kaaf (ك) | 88% | 470 |
-| sheen (ش) | 94% | 415 |
-| seen (س) | 94% | 433 |
+| taa (ت) | 49% | 448 |
+| fa (ف) | 49% | 512 |
+| thal (ذ) | 52% | 422 |
+| gaaf (ق) | 57% | 430 |
+| yaa (ى) | 58% | 305 |
+| ya (ي) | 58% | 426 |
+| zay (ز) | 58% | 376 |
+| dal (د) | 59% | 397 |
+| ra (ر) | 64% | 430 |
+| meem (م) | 70% | 459 |
+| nun (ن) | 70% | 482 |
+| dha (ظ) | 71% | 461 |
+| saad (ص) | 71% | 462 |
+| khaa (خ) | 75% | 436 |
+| la (لا) | 75% | 431 |
+| laam (ل) | 76% | 484 |
+| jeem (ج) | 77% | 377 |
+| haa (ح) | 77% | 400 |
+| waw (و) | 77% | 386 |
+| bb (ب) | 78% | 485 |
+| ha (ه) | 79% | 423 |
+| dhad (ض) | 80% | 458 |
+| toot (ة) | 82% | 449 |
+| thaa (ث) | 84% | 478 |
+| aleff (ا) | 86% | 440 |
+| al (ال) | 87% | 346 |
+| kaaf (ك) | 89% | 470 |
+| sheen (ش) | 93% | 415 |
+| seen (س) | 96% | 433 |
+
+## Choosing the commit threshold: false claims against silence
+
+A wrong committed word tells the reader something false; a missed sign tells them nothing. These are not the same failure, so the threshold is chosen on both rates rather than on accuracy.
+
+| threshold | missed signs | wrong committed (known signs) | wrong committed (unknown signs) | unknown signs left silent | correct |
+| --- | --- | --- | --- | --- | --- |
+| 0.45 | 30% | 16% | 20% | 62% | 48% |
+| 0.50 | 30% | 15% | 20% | 62% | 48% |
+| 0.55 | 31% | 13% | 19% | 64% | 47% |
+| 0.60 | 31% | 11% | 17% | 64% | 47% |
+| 0.65 | 32% | 10% | 14% | 64% | 47% |
+| 0.70 | 34% | 7% | 13% | 62% | 47% |
+| 0.75 | 34% | 7% | 7% | 62% | 47% |
+
+Shipped threshold: **0.75** - lowest out-of-vocabulary wrong-commit rate that is also at or below the miss rate.
 
 ## Arabic letters: end to end through the live decoder
 
 - 347 landmark samples from `arasl+aasl`, each held for 12 frames
-- Coverage: 98%; accuracy of committed letters 88%; overall 87%
+- Coverage: 96%; accuracy of committed letters 91%; overall 87%
 - Time to a committed letter: median 0.33 s
+- Clips that are not letters at all (118): 98% produced no output, i.e. the model said nothing rather than a wrong letter
 - These corpora are inside the shipped model's training data, so this is an in-domain number. Unseen-corpus performance is the leave-one-corpus-out range in docs/arsl_letters_metrics.json.
 
 ## Latency, measured on real video

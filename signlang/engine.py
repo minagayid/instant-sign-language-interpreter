@@ -32,8 +32,11 @@ class Recognizer:
         self.decoder = SignDecoder(
             self.classes,
             DecoderConfig(
-                threshold=0.55 if self.static else 0.50,
-                partial_threshold=0.70 if self.static else 0.65,
+                # ASL commit threshold chosen by scripts/commit_tradeoff.py: the
+                # point where a wrong committed word (6.8% of signs, 7-13% of
+                # unknown signs) is far rarer than a missed sign (34%).
+                threshold=0.55 if self.static else 0.75,
+                partial_threshold=0.70 if self.static else 0.85,
                 min_window=1 if self.static else 16,
                 stable_frames=6 if self.static else 5,
                 cooldown_frames=8 if self.static else 8,

@@ -31,7 +31,9 @@
   "waw",
   "ya",
   "yaa",
-  "zay"
+  "zay",
+  "other",
+  "idle"
  ],
  "letters": {
   "ain": "ع",
@@ -65,145 +67,156 @@
   "waw": "و",
   "ya": "ي",
   "yaa": "ى",
-  "zay": "ز"
+  "zay": "ز",
+  "other": "other",
+  "idle": "idle"
  },
  "results": {
   "in_corpus": {
-   "acc": 0.9274166666666667,
+   "acc": 0.9347042611829552,
    "per_class": {
     "ain": {
-     "n": 376,
-     "acc": 0.973
+     "n": 366,
+     "acc": 0.978
     },
     "al": {
-     "n": 357,
-     "acc": 0.955
+     "n": 335,
+     "acc": 0.958
     },
     "aleff": {
-     "n": 381,
-     "acc": 0.982
+     "n": 383,
+     "acc": 0.974
     },
     "bb": {
-     "n": 287,
-     "acc": 0.916
+     "n": 275,
+     "acc": 0.924
     },
     "dal": {
-     "n": 315,
-     "acc": 0.921
+     "n": 324,
+     "acc": 0.917
     },
     "dha": {
-     "n": 418,
-     "acc": 0.923
+     "n": 389,
+     "acc": 0.946
     },
     "dhad": {
-     "n": 392,
-     "acc": 0.934
+     "n": 409,
+     "acc": 0.924
     },
     "fa": {
-     "n": 439,
-     "acc": 0.904
+     "n": 440,
+     "acc": 0.948
     },
     "gaaf": {
-     "n": 337,
-     "acc": 0.887
+     "n": 348,
+     "acc": 0.888
     },
     "ghain": {
-     "n": 365,
-     "acc": 0.915
+     "n": 389,
+     "acc": 0.954
     },
     "ha": {
-     "n": 444,
-     "acc": 0.962
+     "n": 416,
+     "acc": 0.945
     },
     "haa": {
-     "n": 402,
-     "acc": 0.893
+     "n": 412,
+     "acc": 0.93
     },
     "jeem": {
-     "n": 395,
-     "acc": 0.952
+     "n": 380,
+     "acc": 0.942
     },
     "kaaf": {
-     "n": 428,
-     "acc": 0.979
+     "n": 412,
+     "acc": 0.983
     },
     "khaa": {
-     "n": 399,
-     "acc": 0.885
+     "n": 409,
+     "acc": 0.873
     },
     "la": {
-     "n": 384,
-     "acc": 0.938
+     "n": 369,
+     "acc": 0.962
     },
     "laam": {
-     "n": 370,
-     "acc": 0.892
+     "n": 377,
+     "acc": 0.915
     },
     "meem": {
-     "n": 349,
-     "acc": 0.96
+     "n": 345,
+     "acc": 0.962
     },
     "nun": {
-     "n": 386,
-     "acc": 0.907
+     "n": 397,
+     "acc": 0.879
     },
     "ra": {
-     "n": 378,
-     "acc": 0.944
+     "n": 353,
+     "acc": 0.935
     },
     "saad": {
-     "n": 413,
-     "acc": 0.92
+     "n": 397,
+     "acc": 0.914
     },
     "seen": {
-     "n": 286,
-     "acc": 0.986
+     "n": 274,
+     "acc": 0.974
     },
     "sheen": {
-     "n": 329,
-     "acc": 0.991
+     "n": 373,
+     "acc": 0.973
     },
     "ta": {
-     "n": 362,
-     "acc": 0.898
+     "n": 370,
+     "acc": 0.881
     },
     "taa": {
-     "n": 361,
-     "acc": 0.906
+     "n": 354,
+     "acc": 0.898
     },
     "thaa": {
-     "n": 377,
-     "acc": 0.944
+     "n": 356,
+     "acc": 0.952
     },
     "thal": {
-     "n": 418,
-     "acc": 0.933
+     "n": 427,
+     "acc": 0.888
     },
     "toot": {
-     "n": 396,
-     "acc": 0.937
+     "n": 391,
+     "acc": 0.944
     },
     "waw": {
-     "n": 365,
-     "acc": 0.953
+     "n": 348,
+     "acc": 0.957
     },
     "ya": {
-     "n": 402,
-     "acc": 0.836
+     "n": 369,
+     "acc": 0.829
     },
     "yaa": {
-     "n": 363,
-     "acc": 0.887
+     "n": 383,
+     "acc": 0.89
     },
     "zay": {
-     "n": 326,
-     "acc": 0.871
+     "n": 340,
+     "acc": 0.956
+    },
+    "other": {
+     "n": 1899,
+     "acc": 0.949
+    },
+    "idle": {
+     "n": 342,
+     "acc": 1.0
     }
    },
-   "n": 12000
+   "n": 14151,
+   "letter_shown_as_abstain": 0.156
   },
   "cross_corpus": {
-   "acc": 0.6819537129064319,
+   "acc": 0.6848644043731364,
    "train_sources": [
     "aslad",
     "arsl21l"
@@ -215,209 +228,210 @@
    "per_class": {
     "ain": {
      "n": 535,
-     "acc": 0.368
+     "acc": 0.394
     },
     "al": {
      "n": 346,
-     "acc": 0.864
+     "acc": 0.867
     },
     "aleff": {
      "n": 440,
-     "acc": 0.836
+     "acc": 0.861
     },
     "bb": {
      "n": 485,
-     "acc": 0.804
+     "acc": 0.775
     },
     "dal": {
      "n": 397,
-     "acc": 0.652
+     "acc": 0.587
     },
     "dha": {
      "n": 461,
-     "acc": 0.753
+     "acc": 0.711
     },
     "dhad": {
      "n": 458,
-     "acc": 0.782
+     "acc": 0.803
     },
     "fa": {
      "n": 512,
-     "acc": 0.463
+     "acc": 0.49
     },
     "gaaf": {
      "n": 430,
-     "acc": 0.484
+     "acc": 0.57
     },
     "ghain": {
      "n": 571,
-     "acc": 0.396
+     "acc": 0.403
     },
     "ha": {
      "n": 423,
-     "acc": 0.804
+     "acc": 0.794
     },
     "haa": {
      "n": 400,
-     "acc": 0.765
+     "acc": 0.772
     },
     "jeem": {
      "n": 377,
-     "acc": 0.745
+     "acc": 0.769
     },
     "kaaf": {
      "n": 470,
-     "acc": 0.877
+     "acc": 0.894
     },
     "khaa": {
      "n": 436,
-     "acc": 0.768
+     "acc": 0.748
     },
     "la": {
      "n": 431,
-     "acc": 0.756
+     "acc": 0.754
     },
     "laam": {
      "n": 484,
-     "acc": 0.736
+     "acc": 0.756
     },
     "meem": {
      "n": 459,
-     "acc": 0.725
+     "acc": 0.704
     },
     "nun": {
      "n": 482,
-     "acc": 0.722
+     "acc": 0.705
     },
     "ra": {
      "n": 430,
-     "acc": 0.56
+     "acc": 0.64
     },
     "saad": {
      "n": 462,
-     "acc": 0.701
+     "acc": 0.712
     },
     "seen": {
      "n": 433,
-     "acc": 0.945
+     "acc": 0.958
     },
     "sheen": {
      "n": 415,
-     "acc": 0.937
+     "acc": 0.93
     },
     "ta": {
      "n": 459,
-     "acc": 0.301
+     "acc": 0.29
     },
     "taa": {
      "n": 448,
-     "acc": 0.569
+     "acc": 0.487
     },
     "thaa": {
      "n": 478,
-     "acc": 0.818
+     "acc": 0.843
     },
     "thal": {
      "n": 422,
-     "acc": 0.462
+     "acc": 0.524
     },
     "toot": {
      "n": 449,
-     "acc": 0.719
+     "acc": 0.824
     },
     "waw": {
      "n": 386,
-     "acc": 0.72
+     "acc": 0.772
     },
     "ya": {
      "n": 426,
-     "acc": 0.608
+     "acc": 0.58
     },
     "yaa": {
      "n": 305,
-     "acc": 0.833
+     "acc": 0.577
     },
     "zay": {
      "n": 376,
-     "acc": 0.596
+     "acc": 0.585
     }
    },
+   "letter_shown_as_abstain": 0.0,
    "n": 14086,
    "top_confusions": [
     {
-     "true": "ghain",
-     "predicted": "yaa",
-     "n": 211
-    },
-    {
      "true": "ta",
      "predicted": "taa",
-     "n": 183
+     "n": 205
+    },
+    {
+     "true": "ghain",
+     "predicted": "yaa",
+     "n": 201
     },
     {
      "true": "taa",
      "predicted": "ta",
-     "n": 136
+     "n": 170
     },
     {
-     "true": "fa",
-     "predicted": "saad",
-     "n": 125
+     "true": "yaa",
+     "predicted": "ya",
+     "n": 101
     },
     {
      "true": "ain",
      "predicted": "waw",
-     "n": 91
+     "n": 96
     },
     {
-     "true": "gaaf",
-     "predicted": "ha",
-     "n": 74
-    },
-    {
-     "true": "ya",
-     "predicted": "dhad",
-     "n": 74
-    },
-    {
-     "true": "toot",
-     "predicted": "taa",
-     "n": 65
+     "true": "fa",
+     "predicted": "saad",
+     "n": 89
     },
     {
      "true": "dal",
      "predicted": "ra",
-     "n": 64
+     "n": 76
     },
     {
-     "true": "saad",
+     "true": "ya",
      "predicted": "dhad",
-     "n": 63
-    },
-    {
-     "true": "thal",
-     "predicted": "zay",
-     "n": 63
+     "n": 74
     },
     {
      "true": "ya",
      "predicted": "yaa",
-     "n": 60
+     "n": 72
+    },
+    {
+     "true": "saad",
+     "predicted": "dhad",
+     "n": 71
+    },
+    {
+     "true": "thal",
+     "predicted": "zay",
+     "n": 66
+    },
+    {
+     "true": "ghain",
+     "predicted": "ya",
+     "n": 63
     }
    ]
   },
   "leave_one_corpus_out": {
    "aasl": {
-    "acc": 0.8374930671103716,
+    "acc": 0.8463671658347199,
     "n": 1803,
     "per_class": {
      "ain": {
       "n": 59,
-      "acc": 0.983
+      "acc": 0.966
      },
      "al": {
       "n": 52,
-      "acc": 0.981
+      "acc": 1.0
      },
      "aleff": {
       "n": 60,
@@ -425,31 +439,31 @@
      },
      "bb": {
       "n": 80,
-      "acc": 0.863
+      "acc": 0.85
      },
      "dal": {
       "n": 53,
-      "acc": 0.962
+      "acc": 0.849
      },
      "dha": {
       "n": 53,
-      "acc": 0.642
+      "acc": 0.698
      },
      "dhad": {
       "n": 60,
-      "acc": 0.767
+      "acc": 0.883
      },
      "fa": {
       "n": 64,
-      "acc": 0.797
+      "acc": 0.828
      },
      "gaaf": {
       "n": 48,
-      "acc": 0.938
+      "acc": 0.833
      },
      "ghain": {
       "n": 62,
-      "acc": 0.806
+      "acc": 0.984
      },
      "ha": {
       "n": 53,
@@ -457,19 +471,19 @@
      },
      "haa": {
       "n": 69,
-      "acc": 0.841
+      "acc": 0.913
      },
      "jeem": {
       "n": 48,
-      "acc": 0.646
+      "acc": 0.667
      },
      "kaaf": {
       "n": 60,
-      "acc": 0.883
+      "acc": 0.767
      },
      "khaa": {
       "n": 69,
-      "acc": 0.725
+      "acc": 0.826
      },
      "la": {
       "n": 63,
@@ -477,23 +491,23 @@
      },
      "laam": {
       "n": 50,
-      "acc": 0.94
+      "acc": 0.88
      },
      "meem": {
       "n": 57,
-      "acc": 1.0
+      "acc": 0.895
      },
      "nun": {
       "n": 60,
-      "acc": 0.867
+      "acc": 0.95
      },
      "ra": {
       "n": 42,
-      "acc": 0.69
+      "acc": 0.643
      },
      "saad": {
       "n": 64,
-      "acc": 0.656
+      "acc": 0.828
      },
      "seen": {
       "n": 66,
@@ -501,11 +515,11 @@
      },
      "sheen": {
       "n": 68,
-      "acc": 0.882
+      "acc": 0.985
      },
      "ta": {
       "n": 50,
-      "acc": 0.72
+      "acc": 0.58
      },
      "taa": {
       "n": 74,
@@ -513,255 +527,257 @@
      },
      "thaa": {
       "n": 72,
-      "acc": 1.0
+      "acc": 0.986
      },
      "thal": {
       "n": 54,
-      "acc": 0.981
+      "acc": 0.852
      },
      "toot": {
       "n": 41,
-      "acc": 0.854
+      "acc": 0.878
      },
      "waw": {
       "n": 55,
-      "acc": 0.745
+      "acc": 0.764
      },
      "ya": {
       "n": 47,
-      "acc": 0.723
+      "acc": 0.851
      },
      "zay": {
       "n": 50,
-      "acc": 0.78
+      "acc": 0.66
      }
     },
+    "letter_shown_as_abstain": 0.007,
     "top_confusions": [
      {
-      "true": "jeem",
-      "predicted": "haa",
-      "n": 16
-     },
-     {
-      "true": "khaa",
-      "predicted": "haa",
-      "n": 16
-     },
-     {
       "true": "taa",
-      "predicted": "ta",
-      "n": 16
+      "predicted": "toot",
+      "n": 25
      },
      {
       "true": "la",
       "predicted": "nun",
+      "n": 15
+     },
+     {
+      "true": "jeem",
+      "predicted": "haa",
       "n": 14
-     },
-     {
-      "true": "ya",
-      "predicted": "yaa",
-      "n": 12
-     },
-     {
-      "true": "dhad",
-      "predicted": "ya",
-      "n": 11
-     },
-     {
-      "true": "ghain",
-      "predicted": "ain",
-      "n": 11
-     },
-     {
-      "true": "ra",
-      "predicted": "dal",
-      "n": 11
-     }
-    ]
-   },
-   "arasl": {
-    "acc": 0.6562728975006106,
-    "n": 12283,
-    "per_class": {
-     "ain": {
-      "n": 476,
-      "acc": 0.345
-     },
-     "al": {
-      "n": 294,
-      "acc": 0.844
-     },
-     "aleff": {
-      "n": 380,
-      "acc": 0.808
-     },
-     "bb": {
-      "n": 405,
-      "acc": 0.706
-     },
-     "dal": {
-      "n": 344,
-      "acc": 0.57
-     },
-     "dha": {
-      "n": 408,
-      "acc": 0.733
-     },
-     "dhad": {
-      "n": 398,
-      "acc": 0.799
-     },
-     "fa": {
-      "n": 448,
-      "acc": 0.44
-     },
-     "gaaf": {
-      "n": 382,
-      "acc": 0.408
-     },
-     "ghain": {
-      "n": 509,
-      "acc": 0.346
-     },
-     "ha": {
-      "n": 370,
-      "acc": 0.741
-     },
-     "haa": {
-      "n": 331,
-      "acc": 0.755
-     },
-     "jeem": {
-      "n": 329,
-      "acc": 0.757
-     },
-     "kaaf": {
-      "n": 410,
-      "acc": 0.854
-     },
-     "khaa": {
-      "n": 367,
-      "acc": 0.728
-     },
-     "la": {
-      "n": 368,
-      "acc": 0.761
-     },
-     "laam": {
-      "n": 434,
-      "acc": 0.753
-     },
-     "meem": {
-      "n": 402,
-      "acc": 0.692
-     },
-     "nun": {
-      "n": 422,
-      "acc": 0.711
-     },
-     "ra": {
-      "n": 388,
-      "acc": 0.624
-     },
-     "saad": {
-      "n": 398,
-      "acc": 0.563
-     },
-     "seen": {
-      "n": 367,
-      "acc": 0.965
-     },
-     "sheen": {
-      "n": 347,
-      "acc": 0.963
-     },
-     "ta": {
-      "n": 409,
-      "acc": 0.333
-     },
-     "taa": {
-      "n": 374,
-      "acc": 0.364
-     },
-     "thaa": {
-      "n": 406,
-      "acc": 0.773
-     },
-     "thal": {
-      "n": 368,
-      "acc": 0.44
-     },
-     "toot": {
-      "n": 408,
-      "acc": 0.804
-     },
-     "waw": {
-      "n": 331,
-      "acc": 0.68
-     },
-     "ya": {
-      "n": 379,
-      "acc": 0.639
-     },
-     "yaa": {
-      "n": 305,
-      "acc": 0.911
-     },
-     "zay": {
-      "n": 326,
-      "acc": 0.503
-     }
-    },
-    "top_confusions": [
-     {
-      "true": "ghain",
-      "predicted": "yaa",
-      "n": 260
-     },
-     {
-      "true": "taa",
-      "predicted": "ta",
-      "n": 197
      },
      {
       "true": "ta",
       "predicted": "taa",
-      "n": 152
+      "n": 14
      },
      {
-      "true": "ain",
+      "true": "kaaf",
+      "predicted": "seen",
+      "n": 9
+     },
+     {
+      "true": "khaa",
       "predicted": "haa",
+      "n": 8
+     },
+     {
+      "true": "gaaf",
+      "predicted": "ha",
+      "n": 8
+     },
+     {
+      "true": "ra",
+      "predicted": "dal",
+      "n": 8
+     }
+    ]
+   },
+   "arasl": {
+    "acc": 0.632093136855817,
+    "n": 12283,
+    "per_class": {
+     "ain": {
+      "n": 476,
+      "acc": 0.366
+     },
+     "al": {
+      "n": 294,
+      "acc": 0.84
+     },
+     "aleff": {
+      "n": 380,
+      "acc": 0.632
+     },
+     "bb": {
+      "n": 405,
+      "acc": 0.728
+     },
+     "dal": {
+      "n": 344,
+      "acc": 0.439
+     },
+     "dha": {
+      "n": 408,
+      "acc": 0.684
+     },
+     "dhad": {
+      "n": 398,
+      "acc": 0.779
+     },
+     "fa": {
+      "n": 448,
+      "acc": 0.384
+     },
+     "gaaf": {
+      "n": 382,
+      "acc": 0.463
+     },
+     "ghain": {
+      "n": 509,
+      "acc": 0.332
+     },
+     "ha": {
+      "n": 370,
+      "acc": 0.776
+     },
+     "haa": {
+      "n": 331,
+      "acc": 0.822
+     },
+     "jeem": {
+      "n": 329,
+      "acc": 0.726
+     },
+     "kaaf": {
+      "n": 410,
+      "acc": 0.851
+     },
+     "khaa": {
+      "n": 367,
+      "acc": 0.678
+     },
+     "la": {
+      "n": 368,
+      "acc": 0.739
+     },
+     "laam": {
+      "n": 434,
+      "acc": 0.735
+     },
+     "meem": {
+      "n": 402,
+      "acc": 0.709
+     },
+     "nun": {
+      "n": 422,
+      "acc": 0.664
+     },
+     "ra": {
+      "n": 388,
+      "acc": 0.415
+     },
+     "saad": {
+      "n": 398,
+      "acc": 0.58
+     },
+     "seen": {
+      "n": 367,
+      "acc": 0.946
+     },
+     "sheen": {
+      "n": 347,
+      "acc": 0.951
+     },
+     "ta": {
+      "n": 409,
+      "acc": 0.357
+     },
+     "taa": {
+      "n": 374,
+      "acc": 0.299
+     },
+     "thaa": {
+      "n": 406,
+      "acc": 0.783
+     },
+     "thal": {
+      "n": 368,
+      "acc": 0.473
+     },
+     "toot": {
+      "n": 408,
+      "acc": 0.789
+     },
+     "waw": {
+      "n": 331,
+      "acc": 0.704
+     },
+     "ya": {
+      "n": 379,
+      "acc": 0.636
+     },
+     "yaa": {
+      "n": 305,
+      "acc": 0.83
+     },
+     "zay": {
+      "n": 326,
+      "acc": 0.399
+     }
+    },
+    "letter_shown_as_abstain": 0.069,
+    "top_confusions": [
+     {
+      "true": "taa",
+      "predicted": "ta",
+      "n": 224
+     },
+     {
+      "true": "ghain",
+      "predicted": "yaa",
+      "n": 191
+     },
+     {
+      "true": "ra",
+      "predicted": "other",
       "n": 101
      },
      {
-      "true": "saad",
-      "predicted": "dhad",
-      "n": 98
+      "true": "ta",
+      "predicted": "other",
+      "n": 96
      },
      {
       "true": "fa",
       "predicted": "saad",
-      "n": 94
+      "n": 86
      },
      {
-      "true": "ain",
-      "predicted": "yaa",
-      "n": 70
+      "true": "ghain",
+      "predicted": "ya",
+      "n": 77
      },
      {
-      "true": "ya",
-      "predicted": "dhad",
-      "n": 68
+      "true": "ta",
+      "predicted": "taa",
+      "n": 76
+     },
+     {
+      "true": "khaa",
+      "predicted": "haa",
+      "n": 74
      }
     ]
    },
    "arsl21l": {
-    "acc": 0.6646706586826348,
+    "acc": 0.6290576741254333,
     "n": 3173,
     "per_class": {
      "ain": {
       "n": 98,
-      "acc": 0.786
+      "acc": 0.653
      },
      "al": {
       "n": 82,
@@ -769,87 +785,87 @@
      },
      "aleff": {
       "n": 90,
-      "acc": 0.989
+      "acc": 0.9
      },
      "bb": {
       "n": 91,
-      "acc": 0.813
+      "acc": 0.857
      },
      "dal": {
       "n": 101,
-      "acc": 0.743
+      "acc": 0.624
      },
      "dha": {
       "n": 108,
-      "acc": 0.861
+      "acc": 0.769
      },
      "dhad": {
       "n": 82,
-      "acc": 0.537
+      "acc": 0.585
      },
      "fa": {
       "n": 109,
-      "acc": 0.734
+      "acc": 0.679
      },
      "gaaf": {
       "n": 100,
-      "acc": 0.8
+      "acc": 0.76
      },
      "ghain": {
       "n": 118,
-      "acc": 0.915
+      "acc": 0.864
      },
      "ha": {
       "n": 113,
-      "acc": 0.867
+      "acc": 0.832
      },
      "haa": {
       "n": 111,
-      "acc": 0.721
+      "acc": 0.667
      },
      "jeem": {
       "n": 90,
-      "acc": 0.7
+      "acc": 0.589
      },
      "kaaf": {
       "n": 95,
-      "acc": 0.705
+      "acc": 0.695
      },
      "khaa": {
       "n": 94,
-      "acc": 0.904
+      "acc": 0.883
      },
      "la": {
       "n": 96,
-      "acc": 0.844
+      "acc": 0.792
      },
      "laam": {
       "n": 89,
-      "acc": 0.674
+      "acc": 0.753
      },
      "meem": {
       "n": 116,
-      "acc": 0.836
+      "acc": 0.828
      },
      "nun": {
       "n": 108,
-      "acc": 0.796
+      "acc": 0.843
      },
      "ra": {
       "n": 94,
-      "acc": 0.798
+      "acc": 0.723
      },
      "saad": {
       "n": 108,
-      "acc": 0.852
+      "acc": 0.63
      },
      "seen": {
       "n": 109,
-      "acc": 0.734
+      "acc": 0.817
      },
      "sheen": {
       "n": 95,
-      "acc": 0.832
+      "acc": 0.695
      },
      "ta": {
       "n": 96,
@@ -857,19 +873,19 @@
      },
      "taa": {
       "n": 92,
-      "acc": 0.0
+      "acc": 0.022
      },
      "thaa": {
       "n": 105,
-      "acc": 0.962
+      "acc": 0.933
      },
      "thal": {
       "n": 103,
-      "acc": 0.621
+      "acc": 0.563
      },
      "toot": {
       "n": 81,
-      "acc": 0.765
+      "acc": 0.679
      },
      "waw": {
       "n": 107,
@@ -881,67 +897,68 @@
      },
      "yaa": {
       "n": 107,
-      "acc": 0.019
+      "acc": 0.047
      },
      "zay": {
       "n": 93,
-      "acc": 0.72
+      "acc": 0.731
      }
     },
+    "letter_shown_as_abstain": 0.034,
     "top_confusions": [
      {
       "true": "yaa",
       "predicted": "ya",
-      "n": 84
+      "n": 92
      },
      {
       "true": "ta",
       "predicted": "taa",
-      "n": 68
+      "n": 81
      },
      {
       "true": "ya",
       "predicted": "yaa",
-      "n": 61
+      "n": 63
      },
      {
       "true": "taa",
       "predicted": "ta",
-      "n": 56
+      "n": 59
+     },
+     {
+      "true": "waw",
+      "predicted": "nun",
+      "n": 26
      },
      {
       "true": "waw",
       "predicted": "dal",
-      "n": 35
-     },
-     {
-      "true": "kaaf",
-      "predicted": "thaa",
-      "n": 23
-     },
-     {
-      "true": "laam",
-      "predicted": "dal",
-      "n": 20
+      "n": 25
      },
      {
       "true": "thal",
       "predicted": "zay",
-      "n": 19
+      "n": 24
+     },
+     {
+      "true": "jeem",
+      "predicted": "haa",
+      "n": 24
      }
     ]
    },
    "aslad": {
-    "acc": 0.8852857911607122,
+    "acc": 0.8826419597108163,
     "n": 42741,
     "per_class": {
      "ain": {
       "n": 1135,
-      "acc": 0.408
+      "acc": 0.485
      },
      "al": {
       "n": 1255,
-      "acc": 0.976
+      "acc": 0.959
      },
      "aleff": {
       "n": 1423,
@@ -949,75 +966,75 @@
      },
      "bb": {
       "n": 852,
-      "acc": 0.857
+      "acc": 0.986
      },
      "dal": {
       "n": 1145,
-      "acc": 0.797
+      "acc": 0.773
      },
      "dha": {
       "n": 1293,
-      "acc": 0.984
+      "acc": 0.989
      },
      "dhad": {
       "n": 1410,
-      "acc": 0.713
+      "acc": 0.773
      },
      "fa": {
       "n": 1606,
-      "acc": 0.826
+      "acc": 0.803
      },
      "gaaf": {
       "n": 1285,
-      "acc": 0.952
+      "acc": 0.929
      },
      "ghain": {
       "n": 1338,
-      "acc": 0.978
+      "acc": 0.863
      },
      "ha": {
       "n": 1520,
-      "acc": 0.952
+      "acc": 0.946
      },
      "haa": {
       "n": 1627,
-      "acc": 0.766
+      "acc": 0.789
      },
      "jeem": {
       "n": 1484,
-      "acc": 0.862
+      "acc": 0.9
      },
      "kaaf": {
       "n": 1429,
-      "acc": 0.992
+      "acc": 0.986
      },
      "khaa": {
       "n": 1535,
-      "acc": 0.894
+      "acc": 0.87
      },
      "la": {
       "n": 1290,
-      "acc": 0.979
+      "acc": 0.978
      },
      "laam": {
       "n": 1225,
-      "acc": 0.942
+      "acc": 0.939
      },
      "meem": {
       "n": 1233,
-      "acc": 0.897
+      "acc": 0.912
      },
      "nun": {
       "n": 1396,
-      "acc": 0.923
+      "acc": 0.919
      },
      "ra": {
       "n": 1318,
-      "acc": 0.846
+      "acc": 0.802
      },
      "saad": {
       "n": 1317,
-      "acc": 0.812
+      "acc": 0.909
      },
      "seen": {
       "n": 1020,
@@ -1025,88 +1042,166 @@
      },
      "sheen": {
       "n": 1238,
-      "acc": 0.98
+      "acc": 0.979
      },
      "ta": {
       "n": 1386,
-      "acc": 0.948
+      "acc": 0.957
      },
      "taa": {
       "n": 1253,
-      "acc": 0.928
+      "acc": 0.777
      },
      "thaa": {
       "n": 1282,
-      "acc": 0.949
+      "acc": 0.934
      },
      "thal": {
       "n": 1562,
-      "acc": 0.923
+      "acc": 0.926
      },
      "toot": {
       "n": 1580,
-      "acc": 0.92
+      "acc": 0.901
      },
      "waw": {
       "n": 1397,
-      "acc": 0.95
+      "acc": 0.897
      },
      "ya": {
       "n": 1483,
-      "acc": 0.806
+      "acc": 0.721
      },
      "yaa": {
       "n": 1306,
-      "acc": 0.61
+      "acc": 0.791
      },
      "zay": {
       "n": 1118,
-      "acc": 0.962
+      "acc": 0.906
      }
     },
+    "letter_shown_as_abstain": 0.014,
     "top_confusions": [
      {
       "true": "ain",
       "predicted": "ghain",
-      "n": 659
-     },
-     {
-      "true": "yaa",
-      "predicted": "ya",
-      "n": 320
-     },
-     {
-      "true": "dhad",
-      "predicted": "saad",
-      "n": 284
-     },
-     {
-      "true": "haa",
-      "predicted": "khaa",
-      "n": 196
+      "n": 359
      },
      {
       "true": "fa",
       "predicted": "saad",
-      "n": 193
+      "n": 236
      },
      {
-      "true": "jeem",
-      "predicted": "haa",
-      "n": 122
+      "true": "ain",
+      "predicted": "other",
+      "n": 221
      },
      {
-      "true": "khaa",
-      "predicted": "haa",
-      "n": 96
+      "true": "taa",
+      "predicted": "toot",
+      "n": 213
+     },
+     {
+      "true": "dhad",
+      "predicted": "saad",
+      "n": 177
      },
      {
       "true": "ya",
-      "predicted": "saad",
-      "n": 95
+      "predicted": "yaa",
+      "n": 152
+     },
+     {
+      "true": "ghain",
+      "predicted": "other",
+      "n": 134
+     },
+     {
+      "true": "ra",
+      "predicted": "dal",
+      "n": 107
+     }
+    ]
+   },
+   "neg_idle": {
+    "acc": 0.0,
+    "n": 1635,
+    "per_class": {
+     "idle": {
+      "n": 1635,
+      "acc": 0.0
+     }
+    },
+    "letter_shown_as_abstain": 1.0,
+    "top_confusions": [
+     {
+      "true": "idle",
+      "predicted": "other",
+      "n": 1635
+     }
+    ]
+   },
+   "neg_other": {
+    "acc": 0.0,
+    "n": 9116,
+    "per_class": {
+     "other": {
+      "n": 9116,
+      "acc": 0.0
+     }
+    },
+    "letter_shown_as_abstain": 0.0,
+    "top_confusions": [
+     {
+      "true": "other",
+      "predicted": "aleff",
+      "n": 1195
+     },
+     {
+      "true": "other",
+      "predicted": "waw",
+      "n": 911
+     },
+     {
+      "true": "other",
+      "predicted": "yaa",
+      "n": 707
+     },
+     {
+      "true": "other",
+      "predicted": "ain",
+      "n": 525
+     },
+     {
+      "true": "other",
+      "predicted": "seen",
+      "n": 516
+     },
+     {
+      "true": "other",
+      "predicted": "ra",
+      "n": 439
+     },
+     {
+      "true": "other",
+      "predicted": "dal",
+      "n": 428
+     },
+     {
+      "true": "other",
+      "predicted": "zay",
+      "n": 380
      }
     ]
    }
+  },
+  "abstention": {
+   "n": 2687,
+   "rejected": 0.969,
+   "as_other": 0.833,
+   "as_idle": 0.136
   }
  }
 }

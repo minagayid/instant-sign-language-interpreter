@@ -95,10 +95,17 @@ def main() -> int:
         cc = ar["results"]["cross_corpus"]
         ic = ar["results"]["in_corpus"]
         a("## Arabic fingerspelling: 32 letters\n")
-        a(f"- Letters: {len(ar['classes'])}")
+        letters = [c for c in ar["classes"] if c not in ("other", "idle")]
+        a(f"- Letters: {len(letters)} (plus two abstain classes: \"not a letter\" and \"no hands\")")
         a(f"- Same-corpus random split (optimistic reference): {pct(ic['acc'])} on {ic['n']} samples")
         a(f"- **Trained on `{'+'.join(cc['train_sources'])}`, tested on `{'+'.join(cc['test_sources'])}`: "
           f"{pct(cc['acc'])} on {cc['n']} samples** — different people, different recording setups")
+        ab = (ar["results"].get("abstention") or {})
+        if ab:
+            a(f"- Held-out non-letters ({ab['n']} frames of ASL hand shapes and empty frames, "
+              f"never trained on): {pct(ab['rejected'])} were rejected as \"not a letter\"")
+        if cc.get("letter_shown_as_abstain") is not None:
+            a(f"- Letters wrongly shown as \"not a letter\": {pct(cc['letter_shown_as_abstain'])}")
         loco = ar["results"].get("leave_one_corpus_out") or {}
         if loco:
             a("\nLeave-one-corpus-out: each recording setup takes a turn as the unseen test set.\n")
@@ -109,9 +116,23 @@ def main() -> int:
             a("")
         a("\n| letter | accuracy | samples |")
         a("| --- | --- | --- |")
-        for k, v in sorted(cc["per_class"].items(), key=lambda kv: kv[1]["acc"]):
+        for k, v in sorted(((k, v) for k, v in cc["per_class"].items() if k not in ("other", "idle")),
+                           key=lambda kv: kv[1]["acc"]):
             a(f"| {k} ({ar['letters'].get(k, '')}) | {100 * v['acc']:.0f}% | {v['n']} |")
         a("")
+
+    trade = load("commit_tradeoff.json")
+    if trade:
+        a("## Choosing the commit threshold: false claims against silence\n")
+        a("A wrong committed word tells the reader something false; a missed sign tells "
+          "them nothing. These are not the same failure, so the threshold is chosen on both "
+          "rates rather than on accuracy.\n")
+        a("| threshold | missed signs | wrong committed (known signs) | wrong committed (unknown signs) | unknown signs left silent | correct |")
+        a("| --- | --- | --- | --- | --- | --- |")
+        for r in trade["thresholds"]:
+            a(f"| {r['threshold']:.2f} | {pct(r['miss_rate'])} | {pct(r['wrong_commit_rate'])} | "
+              f"{pct(r['oov_wrong_commit_rate'])} | {pct(r['oov_silent_rate'])} | {pct(r['correct_rate'])} |")
+        a(f"\nShipped threshold: **{trade['chosen']:.2f}** - {trade['rule']}.\n")
 
     arl = load("arsl_live_eval.json")
     if arl:
@@ -121,6 +142,10 @@ def main() -> int:
         a(f"- Coverage: {pct(arl['coverage'])}; accuracy of committed letters "
           f"{pct(arl['accuracy_when_committed'])}; overall {pct(arl['accuracy_overall'])}")
         a(f"- Time to a committed letter: median {arl['median_commit_delay_s']} s")
+        nal = arl.get("not_a_letter")
+        if nal:
+            a(f"- Clips that are not letters at all ({nal['clips']}): {pct(nal['silence_rate'])} "
+              f"produced no output, i.e. the model said nothing rather than a wrong letter")
         a(f"- {arl['note']}\n")
 
     if lat:

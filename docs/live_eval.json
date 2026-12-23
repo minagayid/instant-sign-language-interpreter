@@ -6,19 +6,19 @@
   36
  ],
  "vocab_clips": 103,
- "coverage": 0.699,
- "coverage_committed": 0.505,
- "committed_clips": 52,
- "guessed_clips": 20,
- "accuracy_when_committed": 0.712,
- "accuracy_when_guessed": 0.6,
- "accuracy_overall": 0.476,
- "accuracy_overall_committed_only": 0.359,
+ "coverage": 0.66,
+ "coverage_committed": 0.33,
+ "committed_clips": 34,
+ "guessed_clips": 34,
+ "accuracy_when_committed": 0.794,
+ "accuracy_when_guessed": 0.618,
+ "accuracy_overall": 0.466,
+ "accuracy_overall_committed_only": 0.262,
  "median_commit_delay_s": 0.0,
- "p95_commit_delay_s": 0.6,
+ "p95_commit_delay_s": 0.58,
  "oov_clips": 69,
  "oov_false_commit_rate": 0.377,
- "oov_false_commit_only_rate": 0.203,
+ "oov_false_commit_only_rate": 0.13,
  "per_gloss": {
   "bad": {
    "correct": 0,
@@ -29,7 +29,7 @@
    "n": 6
   },
   "candy": {
-   "correct": 2,
+   "correct": 1,
    "n": 4
   },
   "cold": {
@@ -162,16 +162,12 @@
    "vid": "05732",
    "gloss": "before",
    "kind": "vocab",
-   "words": [
-    "why"
-   ],
-   "tiers": [
-    "commit"
-   ],
-   "first": "why",
-   "first_tier": "commit",
-   "commit_at": 41,
-   "commit_delay_s": 0.6,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.87
   },
   {
@@ -186,8 +182,8 @@
    ],
    "first": "before",
    "first_tier": "commit",
-   "commit_at": 34,
-   "commit_delay_s": 0.13,
+   "commit_at": 36,
+   "commit_delay_s": 0.27,
    "duration_s": 3.6
   },
   {
@@ -230,12 +226,12 @@
     "why"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "why",
-   "first_tier": "commit",
-   "commit_at": 19,
-   "commit_delay_s": 0.0,
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.6
   },
   {
@@ -270,11 +266,11 @@
     "help"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "help",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 1.8
   },
@@ -370,11 +366,11 @@
     "computer"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "computer",
-   "first_tier": "commit",
-   "commit_at": 24,
+   "first_tier": "guess",
+   "commit_at": 26,
    "commit_delay_s": 0.0,
    "duration_s": 1.94
   },
@@ -474,12 +470,12 @@
     "who"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "who",
-   "first_tier": "commit",
-   "commit_at": 22,
-   "commit_delay_s": 0.0,
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.0
   },
   {
@@ -534,16 +530,12 @@
    "vid": "34733",
    "gloss": "man",
    "kind": "vocab",
-   "words": [
-    "fine"
-   ],
-   "tiers": [
-    "commit"
-   ],
-   "first": "fine",
-   "first_tier": "commit",
-   "commit_at": 41,
-   "commit_delay_s": 0.6,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.94
   },
   {
@@ -630,7 +622,7 @@
    ],
    "first": "drink",
    "first_tier": "commit",
-   "commit_at": 24,
+   "commit_at": 27,
    "commit_delay_s": 0.0,
    "duration_s": 2.94
   },
@@ -646,7 +638,7 @@
    ],
    "first": "candy",
    "first_tier": "commit",
-   "commit_at": 26,
+   "commit_at": 29,
    "commit_delay_s": 0.0,
    "duration_s": 2.87
   },
@@ -654,16 +646,12 @@
    "vid": "08920",
    "gloss": "candy",
    "kind": "vocab",
-   "words": [
-    "candy"
-   ],
-   "tiers": [
-    "commit"
-   ],
-   "first": "candy",
-   "first_tier": "commit",
-   "commit_at": 37,
-   "commit_delay_s": 0.33,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 2.54
   },
   {
@@ -734,7 +722,7 @@
    ],
    "first": "what",
    "first_tier": "commit",
-   "commit_at": 19,
+   "commit_at": 22,
    "commit_delay_s": 0.0,
    "duration_s": 2.47
   },
@@ -774,7 +762,7 @@
    ],
    "first": "man",
    "first_tier": "guess",
-   "commit_at": 28,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.34
   },
@@ -782,16 +770,12 @@
    "vid": "63669",
    "gloss": "woman",
    "kind": "vocab",
-   "words": [
-    "fine"
-   ],
-   "tiers": [
-    "commit"
-   ],
-   "first": "fine",
-   "first_tier": "commit",
-   "commit_at": 40,
-   "commit_delay_s": 0.53,
+   "words": [],
+   "tiers": [],
+   "first": null,
+   "first_tier": null,
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 3.13
   },
   {
@@ -818,8 +802,8 @@
    ],
    "first": "deaf",
    "first_tier": "commit",
-   "commit_at": 36,
-   "commit_delay_s": 0.27,
+   "commit_at": 40,
+   "commit_delay_s": 0.53,
    "duration_s": 3.6
   },
   {
@@ -962,7 +946,7 @@
    ],
    "first": "why",
    "first_tier": "commit",
-   "commit_at": 24,
+   "commit_at": 27,
    "commit_delay_s": 0.0,
    "duration_s": 3.2
   },
@@ -1006,7 +990,7 @@
    ],
    "first": "why",
    "first_tier": "commit",
-   "commit_at": 19,
+   "commit_at": 20,
    "commit_delay_s": 0.0,
    "duration_s": 2.47
   },
@@ -1090,12 +1074,12 @@
     "hot"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "hot",
-   "first_tier": "commit",
-   "commit_at": 33,
-   "commit_delay_s": 0.07,
+   "first_tier": "guess",
+   "commit_at": 34,
+   "commit_delay_s": 0.13,
    "duration_s": 2.34
   },
   {
@@ -1118,12 +1102,12 @@
     "fine"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "fine",
-   "first_tier": "commit",
-   "commit_at": 19,
-   "commit_delay_s": 0.0,
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.47
   },
   {
@@ -1150,7 +1134,7 @@
    ],
    "first": "year",
    "first_tier": "commit",
-   "commit_at": 19,
+   "commit_at": 20,
    "commit_delay_s": 0.0,
    "duration_s": 2.67
   },
@@ -1194,7 +1178,7 @@
    ],
    "first": "year",
    "first_tier": "commit",
-   "commit_at": 24,
+   "commit_at": 27,
    "commit_delay_s": 0.0,
    "duration_s": 1.94
   },
@@ -1234,11 +1218,11 @@
     "what"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "what",
-   "first_tier": "commit",
-   "commit_at": 24,
+   "first_tier": "guess",
+   "commit_at": 29,
    "commit_delay_s": 0.0,
    "duration_s": 2.47
   },
@@ -1310,7 +1294,7 @@
    ],
    "first": "work",
    "first_tier": "commit",
-   "commit_at": 29,
+   "commit_at": 32,
    "commit_delay_s": 0.0,
    "duration_s": 2.67
   },
@@ -1382,11 +1366,11 @@
     "water"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "water",
-   "first_tier": "commit",
-   "commit_at": 20,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.2
   },
@@ -1414,11 +1398,11 @@
     "walk"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "walk",
-   "first_tier": "commit",
-   "commit_at": 24,
+   "first_tier": "guess",
+   "commit_at": 29,
    "commit_delay_s": 0.0,
    "duration_s": 2.94
   },
@@ -1430,11 +1414,11 @@
     "walk"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "walk",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.73
   },
@@ -1466,7 +1450,7 @@
    ],
    "first": "fine",
    "first_tier": "commit",
-   "commit_at": 19,
+   "commit_at": 21,
    "commit_delay_s": 0.0,
    "duration_s": 2.67
   },
@@ -1542,12 +1526,12 @@
     "now"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "now",
-   "first_tier": "commit",
-   "commit_at": 19,
-   "commit_delay_s": 0.0,
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.4
   },
   {
@@ -1558,10 +1542,10 @@
     "now"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "now",
-   "first_tier": "commit",
+   "first_tier": "guess",
    "commit_at": 29,
    "commit_delay_s": 0.0,
    "duration_s": 2.54
@@ -1590,11 +1574,11 @@
     "now"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "now",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 1.73
   },
@@ -1638,11 +1622,11 @@
     "school"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "school",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 2.27
   },
@@ -1738,12 +1722,12 @@
     "fine"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "fine",
-   "first_tier": "commit",
-   "commit_at": 21,
-   "commit_delay_s": 0.0,
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.6
   },
   {
@@ -1902,7 +1886,7 @@
    ],
    "first": "yes",
    "first_tier": "commit",
-   "commit_at": 19,
+   "commit_at": 23,
    "commit_delay_s": 0.0,
    "duration_s": 2.67
   },
@@ -1946,7 +1930,7 @@
    ],
    "first": "computer",
    "first_tier": "commit",
-   "commit_at": 22,
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 3.07
   },
@@ -1962,7 +1946,7 @@
    ],
    "first": "deaf",
    "first_tier": "commit",
-   "commit_at": 19,
+   "commit_at": 21,
    "commit_delay_s": 0.0,
    "duration_s": 2.74
   },
@@ -2110,12 +2094,12 @@
     "now"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "now",
-   "first_tier": "commit",
-   "commit_at": 19,
-   "commit_delay_s": 0.0,
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.4
   },
   {
@@ -2234,7 +2218,7 @@
    ],
    "first": "yes",
    "first_tier": "commit",
-   "commit_at": 22,
+   "commit_at": 26,
    "commit_delay_s": 0.0,
    "duration_s": 2.13
   },
@@ -2398,11 +2382,11 @@
     "water"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "water",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 27,
    "commit_delay_s": 0.0,
    "duration_s": 4.0
   },
@@ -2442,11 +2426,11 @@
     "walk"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "walk",
-   "first_tier": "commit",
-   "commit_at": 19,
+   "first_tier": "guess",
+   "commit_at": 24,
    "commit_delay_s": 0.0,
    "duration_s": 3.27
   },
@@ -2538,12 +2522,12 @@
     "fine"
    ],
    "tiers": [
-    "commit"
+    "guess"
    ],
    "first": "fine",
-   "first_tier": "commit",
-   "commit_at": 19,
-   "commit_delay_s": 0.0,
+   "first_tier": "guess",
+   "commit_at": null,
+   "commit_delay_s": null,
    "duration_s": 1.4
   },
   {
@@ -2586,7 +2570,7 @@
    ],
    "first": "school",
    "first_tier": "commit",
-   "commit_at": 24,
+   "commit_at": 27,
    "commit_delay_s": 0.0,
    "duration_s": 4.47
   }

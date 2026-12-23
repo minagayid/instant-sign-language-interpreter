@@ -4,15 +4,15 @@
   "arasl",
   "aasl"
  ],
- "committed": 340,
- "coverage": 0.98,
- "correct": 301,
- "accuracy_when_committed": 0.885,
- "accuracy_overall": 0.867,
+ "committed": 333,
+ "coverage": 0.96,
+ "correct": 302,
+ "accuracy_when_committed": 0.907,
+ "accuracy_overall": 0.87,
  "median_commit_delay_s": 0.33,
  "per_letter": {
   "ain": {
-   "correct": 19,
+   "correct": 18,
    "n": 21
   },
   "al": {
@@ -20,7 +20,7 @@
    "n": 9
   },
   "aleff": {
-   "correct": 17,
+   "correct": 16,
    "n": 18
   },
   "bb": {
@@ -36,15 +36,15 @@
    "n": 9
   },
   "dhad": {
-   "correct": 6,
+   "correct": 7,
    "n": 7
   },
   "fa": {
-   "correct": 8,
+   "correct": 9,
    "n": 10
   },
   "gaaf": {
-   "correct": 4,
+   "correct": 3,
    "n": 6
   },
   "ghain": {
@@ -52,15 +52,15 @@
    "n": 14
   },
   "ha": {
-   "correct": 12,
+   "correct": 10,
    "n": 13
   },
   "haa": {
-   "correct": 7,
+   "correct": 6,
    "n": 9
   },
   "jeem": {
-   "correct": 8,
+   "correct": 9,
    "n": 11
   },
   "kaaf": {
@@ -72,7 +72,7 @@
    "n": 8
   },
   "la": {
-   "correct": 7,
+   "correct": 9,
    "n": 10
   },
   "laam": {
@@ -92,7 +92,7 @@
    "n": 12
   },
   "saad": {
-   "correct": 11,
+   "correct": 13,
    "n": 15
   },
   "seen": {
@@ -104,7 +104,7 @@
    "n": 6
   },
   "ta": {
-   "correct": 11,
+   "correct": 10,
    "n": 12
   },
   "taa": {
@@ -112,11 +112,11 @@
    "n": 10
   },
   "thaa": {
-   "correct": 9,
+   "correct": 11,
    "n": 13
   },
   "thal": {
-   "correct": 8,
+   "correct": 7,
    "n": 9
   },
   "toot": {
@@ -140,6 +140,10 @@
    "n": 7
   }
  },
- "note": "These corpora are inside the shipped model's training data, so this is an in-domain number. Unseen-corpus performance is the leave-one-corpus-out range in docs/arsl_letters_metrics.json.",
- "frames_per_sample": 12
+ "not_a_letter": {
+  "clips": 118,
+  "silent": 116,
+  "silence_rate": 0.983
+ },
+ "note": "These corpora are inside the shipped model's training data, so this is an in-domain number. Unseen-corpus performance is the leave-one-corpus-out range in docs/arsl_letters_metrics.json."
 }

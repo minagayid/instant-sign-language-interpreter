@@ -47,6 +47,7 @@ def main() -> int:
     ap.add_argument("--parquet", required=True)
     ap.add_argument("--sources", default="arasl,aasl", help="corpora to sample from")
     ap.add_argument("--samples", type=int, default=1500)
+    ap.add_argument("--asl-features", default="", help="ASL features used as 'not a letter' clips")
     ap.add_argument("--out", default="docs/arsl_live_eval.json")
     args = ap.parse_args()
 
@@ -88,6 +89,25 @@ def main() -> int:
             if first is not None:
                 delays.append(first / 15.0)
 
+    # "not a letter" through the same live path: ASL hand shapes must stay silent
+    rejection = None
+    if args.asl_features:
+        files = sorted(Path(args.asl_features).glob("*.npy"))[:120]
+        tested = silent = 0
+        for f in files:
+            arr = np.load(f)
+            if arr.ndim != 2 or arr.shape[1] < 156 or arr.shape[0] < FRAMES_PER_SAMPLE:
+                continue
+            rec.reset()
+            for i in range(FRAMES_PER_SAMPLE):
+                rec.push(arr[i][:156])
+            rec.decoder.flush()
+            tested += 1
+            silent += int(not rec.decoder.words)
+        rejection = dict(clips=tested, silent=silent,
+                         silence_rate=round(silent / max(1, tested), 3))
+        print(f"not-a-letter clips through the live path: {rejection}")
+
     summary = dict(
         samples=total,
         sources=srcs,
@@ -98,6 +118,7 @@ def main() -> int:
         accuracy_overall=round(correct / max(1, total), 3),
         median_commit_delay_s=round(float(np.median(delays)), 2) if delays else None,
         per_letter={k: dict(correct=v[0], n=v[1]) for k, v in sorted(per_letter.items())},
+        not_a_letter=rejection,
         note=(
             "These corpora are inside the shipped model's training data, so this is an "
             "in-domain number. Unseen-corpus performance is the leave-one-corpus-out range "

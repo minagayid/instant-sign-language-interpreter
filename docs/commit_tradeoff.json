@@ -1,0 +1,83 @@
+{
+ "thresholds": [
+  {
+   "threshold": 0.45,
+   "vocab_clips": 103,
+   "miss_rate": 0.301,
+   "correct_rate": 0.476,
+   "wrong_commit_rate": 0.165,
+   "wrong_guess_rate": 0.058,
+   "oov_silent_rate": 0.623,
+   "oov_wrong_commit_rate": 0.203,
+   "oov_wrong_guess_rate": 0.174
+  },
+  {
+   "threshold": 0.5,
+   "vocab_clips": 103,
+   "miss_rate": 0.301,
+   "correct_rate": 0.476,
+   "wrong_commit_rate": 0.146,
+   "wrong_guess_rate": 0.078,
+   "oov_silent_rate": 0.623,
+   "oov_wrong_commit_rate": 0.203,
+   "oov_wrong_guess_rate": 0.174
+  },
+  {
+   "threshold": 0.55,
+   "vocab_clips": 103,
+   "miss_rate": 0.311,
+   "correct_rate": 0.466,
+   "wrong_commit_rate": 0.126,
+   "wrong_guess_rate": 0.097,
+   "oov_silent_rate": 0.638,
+   "oov_wrong_commit_rate": 0.188,
+   "oov_wrong_guess_rate": 0.174
+  },
+  {
+   "threshold": 0.6,
+   "vocab_clips": 103,
+   "miss_rate": 0.311,
+   "correct_rate": 0.466,
+   "wrong_commit_rate": 0.107,
+   "wrong_guess_rate": 0.117,
+   "oov_silent_rate": 0.638,
+   "oov_wrong_commit_rate": 0.174,
+   "oov_wrong_guess_rate": 0.188
+  },
+  {
+   "threshold": 0.65,
+   "vocab_clips": 103,
+   "miss_rate": 0.32,
+   "correct_rate": 0.466,
+   "wrong_commit_rate": 0.097,
+   "wrong_guess_rate": 0.117,
+   "oov_silent_rate": 0.638,
+   "oov_wrong_commit_rate": 0.145,
+   "oov_wrong_guess_rate": 0.217
+  },
+  {
+   "threshold": 0.7,
+   "vocab_clips": 103,
+   "miss_rate": 0.34,
+   "correct_rate": 0.466,
+   "wrong_commit_rate": 0.068,
+   "wrong_guess_rate": 0.126,
+   "oov_silent_rate": 0.623,
+   "oov_wrong_commit_rate": 0.13,
+   "oov_wrong_guess_rate": 0.246
+  },
+  {
+   "threshold": 0.75,
+   "vocab_clips": 103,
+   "miss_rate": 0.34,
+   "correct_rate": 0.466,
+   "wrong_commit_rate": 0.068,
+   "wrong_guess_rate": 0.126,
+   "oov_silent_rate": 0.623,
+   "oov_wrong_commit_rate": 0.072,
+   "oov_wrong_guess_rate": 0.304
+  }
+ ],
+ "chosen": 0.75,
+ "rule": "lowest out-of-vocabulary wrong-commit rate that is also at or below the miss rate"
+}

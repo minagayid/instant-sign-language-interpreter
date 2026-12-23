@@ -13,16 +13,21 @@ Two recognisers ship in this repository:
 **Read the numbers before the demo.** On signers the model never saw:
 
 - ASL words: 48% top-1, 79% top-3 over 28 signs, measured on 4 held-out signers.
-- End to end (what a reader actually gets): something appears on screen for 70%
-  of signs. Half of those are committed words, 71% of which are right; the rest
-  are shown as "(maybe: ...)", 60% of which are right. Overall 48% of signs come
+- End to end (what a reader actually gets): something appears on screen for 66%
+  of signs. Half of those are committed words, 79% of which are right; the rest
+  are shown as "(maybe: ...)", 62% of which are right. Overall 47% of signs come
   out correct.
-- Out-of-vocabulary signs: one in five still produces a wrong *committed* word,
-  and another one in six produces a marked guess.
-- Arabic letters: 66-89% over 32 letters across leave-one-corpus-out folds (four
+- Out-of-vocabulary signs: 13% still produce a wrong *committed* word, 25% a
+  marked guess, 62% nothing at all. The commit threshold was chosen to make a
+  false claim rarer than a missed sign - both rates are in docs/RESULTS.md
+  rather than one accuracy number.
+- Arabic letters: 63-88% over 32 letters across leave-one-corpus-out folds (four
   recording setups, each taking a turn as the unseen test set), and 68% when
   trained on two corpora and tested on the other two. Same-corpus accuracy is
   93%, which is the optimistic number and not the one to trust.
+- Arabic can now say "not a letter": two abstain classes were added, trained on
+  ASL hand shapes and empty frames. 97% of held-out non-letters are rejected,
+  and 98% of clips that are not letters produce no output at all.
 - Delay from the start of a sign to a word on screen: ~1.3 s of context plus
   ~40 ms per frame of processing on one CPU core.
 
@@ -46,8 +51,9 @@ through a stability decoder, and print the words it is confident about.
 
 It does not: translate ASL grammar into English, handle two-handed continuous
 signing, keep up with a fluent signer, or recognise anything outside its
-vocabulary. Out-of-vocabulary signs come back either as silence, as a marked
-guess, or (one time in five) as a wrong committed word.
+vocabulary. Out-of-vocabulary signs come back as silence, as a marked guess, or
+(about one time in eight) as a wrong committed word. Arabic letters have their
+own "not a letter" class, so an unknown hand shape stays silent.
 
 ## Run it
 
@@ -64,6 +70,19 @@ The page shows the signer on the left and the caption on the right. Switch
 between ASL words and Arabic letters with the dropdown. The camera feed is
 mirrored for your comfort; the frames sent to the model are not mirrored,
 because that is how the training videos were recorded.
+
+Check the camera path on a machine that has one:
+
+```bash
+python scripts/check_camera.py            # or --lang arsl
+```
+
+It opens the webcam, runs the same recogniser the page uses, and prints a
+verdict: camera frames arriving, hands detected in at least half the frames, the
+loop holding 12 fps or better, and at least one word after you sign three. If
+hands are detected but nothing is ever recognised, the model is not matching
+that camera, that light or that signer - which is the honest thing to find out
+first.
 
 No webcam? Run a clip through the same path:
 
