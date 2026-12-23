@@ -166,6 +166,15 @@ scripts/                extraction, training, evaluation, benchmarks
 docs/RESULTS.md         measured numbers, generated from docs/*.json
 ```
 
+## Notes on what went wrong
+
+Three paths in this repo measured well and were wrong: an engine that answered
+with the same letter, a flag that silently dropped the training negatives, and a
+panel that showed two confidences for one word. Each is written up in
+[`docs/NOTES.md`](docs/NOTES.md) with the measurement that caught it, because the
+lesson is more reusable than the fix: when a number improves, check it against a
+measurement that could not have improved for the same reason.
+
 ## Known limits
 
 - 28 signs and 32 letters is a small vocabulary; ASL has thousands of signs.
