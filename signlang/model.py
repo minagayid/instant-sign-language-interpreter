@@ -16,11 +16,21 @@ FEATURE_DIM = 156
 
 
 class SignGRU(nn.Module):
-    def __init__(self, num_classes: int, hidden: int = 128, layers: int = 2, dropout: float = 0.2):
+    """GRU over landmark frames.
+
+    With use_velocity the model also sees frame-to-frame differences: a sign is a
+    movement, and without them the model has to infer motion from absolute
+    positions, which costs confidence exactly where a sign is subtle.
+    """
+
+    def __init__(self, num_classes: int, hidden: int = 128, layers: int = 2, dropout: float = 0.2,
+                 use_velocity: bool = False):
         super().__init__()
-        self.input_norm = nn.LayerNorm(FEATURE_DIM)
+        self.use_velocity = use_velocity
+        in_dim = FEATURE_DIM * 2 if use_velocity else FEATURE_DIM
+        self.input_norm = nn.LayerNorm(in_dim)
         self.gru = nn.GRU(
-            FEATURE_DIM,
+            in_dim,
             hidden,
             num_layers=layers,
             batch_first=True,
@@ -29,6 +39,10 @@ class SignGRU(nn.Module):
         self.head = nn.Sequential(nn.Dropout(dropout), nn.Linear(hidden, num_classes))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.use_velocity:
+            delta = torch.zeros_like(x)
+            delta[:, 1:] = x[:, 1:] - x[:, :-1]
+            x = torch.cat([x, delta], dim=-1)
         x = self.input_norm(x)
         out, _ = self.gru(x)
         # Mean of the last third of the window: the settled part of the sign,
@@ -47,6 +61,7 @@ def save_checkpoint(model: nn.Module, classes: list[str], path: str | Path, meta
             "architecture": "sign_gru_v1",
             "feature_dim": FEATURE_DIM,
             "hidden": model.gru.hidden_size,
+            "use_velocity": getattr(model, "use_velocity", False),
             "layers": model.gru.num_layers,
             "meta": meta or {},
         },
@@ -65,7 +80,8 @@ def load_checkpoint(path: str | Path, device: str = "cpu"):
     layers = payload.get("layers") or max(
         int(k.split("_l")[-1]) for k in sd if k.startswith("gru.weight_ih_l")
     ) + 1
-    model = SignGRU(len(classes), hidden=hidden, layers=layers)
+    model = SignGRU(len(classes), hidden=hidden, layers=layers,
+                    use_velocity=bool(payload.get("use_velocity", False)))
     model.load_state_dict(payload["state_dict"])
     model.to(device).eval()
     return model, classes, payload.get("meta", {})

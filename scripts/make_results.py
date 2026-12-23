@@ -158,6 +158,22 @@ def main() -> int:
               f"produced no output, i.e. the model said nothing rather than a wrong letter")
         a(f"- {arl['note']}\n")
 
+    proof = load("video_proof.json")
+    if proof:
+        su = proof["summary"]
+        a("## Proof on video: what was signed against what appeared\n")
+        a(f"{su['clips']} recorded clips from held-out signers, each run frame by frame through the "
+          f"same Recognizer the webcam page uses. `docs/proof.mp4` shows four of them.\n")
+        a(f"- correct: {su['correct']}, wrong committed: {su['wrong_committed']}, "
+          f"wrong marked guess: {su['wrong_guess']}, silent: {su['silent']}\n")
+        a("| signed | what appeared | verdict | first output |")
+        a("| --- | --- | --- | --- |")
+        for c in proof["clips"]:
+            f = c.get("first_output")
+            when = "" if not f else f"{f['at_s']} s ({f['tier']})"
+            a(f"| {c['signed']} | {c['text'] or '(nothing)'} | {c['verdict']} | {when} |")
+        a("")
+
     if lat:
         pf = lat["per_frame_ms"]
         st = lat["stages"]

@@ -1,0 +1,26 @@
+{
+ "experiment": "frame-to-frame velocity as extra model input",
+ "why": "a sign is a movement; the model may be losing confidence because it has to infer motion from absolute positions",
+ "method": "SignGRU concatenates the 156-dim feature vector with its first difference (312 inputs), same data, same split, 80 epochs",
+ "result": {
+  "top1": 0.436,
+  "top3": 0.832,
+  "live_at_0.75": {
+   "miss_rate": 0.417,
+   "correct_rate": 0.34,
+   "wrong_commit_rate": 0.019,
+   "oov_wrong_commit_rate": 0.043
+  },
+  "baseline_for_comparison": {
+   "top1": 0.495,
+   "top3": 0.775,
+   "live_at_0.75": {
+    "miss_rate": 0.33,
+    "correct_rate": 0.476,
+    "wrong_commit_rate": 0.039,
+    "oov_wrong_commit_rate": 0.058
+   }
+  }
+ },
+ "conclusion": "rejected. Top-3 rose 77.5% to 83.2%, which looked promising, but at every commit threshold the live correct rate fell from 47.6% to 34% and misses rose from 33% to 42%: the extra input made the model less confident about the signs it already knew. Kept behind --velocity, off by default."
+}

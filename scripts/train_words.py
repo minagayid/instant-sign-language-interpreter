@@ -182,6 +182,7 @@ def main() -> int:
     ap.add_argument("--out", default="models/asl_words.pt")
     ap.add_argument("--report", default="docs/asl_words_metrics.json")
     ap.add_argument("--epochs", type=int, default=60)
+    ap.add_argument("--velocity", action="store_true", help="also feed frame-to-frame differences (measured worse; off)")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
@@ -218,7 +219,7 @@ def main() -> int:
     xva, yva = X(val), y(val)
     xte, yte = X(test), y(test)
 
-    model = SignGRU(len(classes), hidden=96, dropout=0.3)
+    model = SignGRU(len(classes), hidden=96, dropout=0.3, use_velocity=args.velocity)
     counts = np.bincount(ytr.numpy(), minlength=len(classes)).astype(np.float32)
     weights = torch.tensor((counts.sum() / np.maximum(counts, 1)) ** 0.5)
     weights = weights / weights.mean()

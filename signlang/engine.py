@@ -27,6 +27,8 @@ class Recognizer:
         self.model = model
         self.classes = list(classes)
         self.meta = meta or {}
+        self.motion_window = True
+        self.motion_keep = 24
         self.window = 1 if self.static else WINDOW
         self.buffer = FrameBuffer(size=self.window, dim=HAND_DIM if self.static else FEATURE_DIM)
         self.decoder = SignDecoder(
@@ -54,6 +56,27 @@ class Recognizer:
             model, classes, meta = load_checkpoint(path)
         return cls(lang, model, classes, meta)
 
+    @staticmethod
+    def _most_active(window: np.ndarray, keep: int = 24) -> np.ndarray:
+        """Pick the busiest sub-window.
+
+        Training clips are cropped to the sign, but a live buffer is a fixed
+        window that drifts in and out of the sign: the same model sees far more
+        rest frames than it ever saw in training and loses confidence. Choosing
+        the busiest `keep` frames puts it back on the distribution it was
+        trained on, without touching the commit threshold.
+        """
+        if len(window) <= keep:
+            return window
+        coords = list(range(0, 21)) + list(range(22, 85)) + list(range(86, 149)) + list(range(150, 156))
+        energy = np.abs(np.diff(window[:, coords], axis=0)).sum(axis=1)
+        best, best_score = 0, -1.0
+        for start in range(0, len(window) - keep + 1):
+            score = float(energy[start : start + keep - 1].sum())
+            if score > best_score:
+                best, best_score = start, score
+        return window[best : best + keep]
+
     def reset(self) -> None:
         self.decoder.reset()
         self.buffer = FrameBuffer(size=self.window, dim=self.buffer.dim)
@@ -66,6 +89,8 @@ class Recognizer:
         if len(self.buffer.frames) < self.decoder.cfg.min_window:
             return dict(status="warming_up", label="", confidence=0.0, text=self.render(), emitted=None)
         window = self.buffer.array()
+        if not self.static and self.motion_window and len(window) == self.window:
+            window = self._most_active(window, keep=self.motion_keep)
         if self.static:
             # the letter model takes a single frame as (batch, features); feeding
             # it (batch, 1, features) made softmax run over the wrong axis and

@@ -1,0 +1,1109 @@
+{
+ "summary": {
+  "clips": 12,
+  "correct": 5,
+  "wrong_committed": 3,
+  "wrong_guess": 1,
+  "silent": 3,
+  "note": "each clip runs through the same Recognizer the webcam page uses; nothing is replayed from a stored prediction"
+ },
+ "clips": [
+  {
+   "clip": "24941.mp4",
+   "signed": "go",
+   "frames": 66,
+   "duration_s": 2.2,
+   "first_output": {
+    "at_s": 1.43,
+    "word": "go",
+    "tier": "commit"
+   },
+   "text": "Go",
+   "words": [
+    "go"
+   ],
+   "tiers": [
+    "commit"
+   ],
+   "verdict": "correct",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.17,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.33,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.5,
+     "status": "listening",
+     "text": "Go"
+    },
+    {
+     "t": 1.67,
+     "status": "listening",
+     "text": "Go"
+    },
+    {
+     "t": 1.84,
+     "status": "listening",
+     "text": "Go"
+    },
+    {
+     "t": 2.0,
+     "status": "uncertain",
+     "text": "Go"
+    },
+    {
+     "t": 2.17,
+     "status": "uncertain",
+     "text": "Go"
+    }
+   ]
+  },
+  {
+   "clip": "05731.mp4",
+   "signed": "before",
+   "frames": 45,
+   "duration_s": 1.88,
+   "first_output": null,
+   "text": "",
+   "words": [],
+   "tiers": [],
+   "verdict": "silent",
+   "timeline": [
+    {
+     "t": 0.21,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.42,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.63,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.04,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.25,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.46,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.67,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.88,
+     "status": "uncertain",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "clip": "27206.mp4",
+   "signed": "help",
+   "frames": 71,
+   "duration_s": 2.37,
+   "first_output": {
+    "at_s": 0.93,
+    "word": "help",
+    "tier": "commit"
+   },
+   "text": "Help school",
+   "words": [
+    "help",
+    "school"
+   ],
+   "tiers": [
+    "commit",
+    "commit"
+   ],
+   "verdict": "correct",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "listening",
+     "text": "Help"
+    },
+    {
+     "t": 1.17,
+     "status": "listening",
+     "text": "Help"
+    },
+    {
+     "t": 1.33,
+     "status": "listening",
+     "text": "Help"
+    },
+    {
+     "t": 1.5,
+     "status": "listening",
+     "text": "Help"
+    },
+    {
+     "t": 1.67,
+     "status": "uncertain",
+     "text": "Help"
+    },
+    {
+     "t": 1.84,
+     "status": "uncertain",
+     "text": "Help"
+    },
+    {
+     "t": 2.0,
+     "status": "uncertain",
+     "text": "Help school"
+    },
+    {
+     "t": 2.17,
+     "status": "uncertain",
+     "text": "Help school"
+    },
+    {
+     "t": 2.34,
+     "status": "uncertain",
+     "text": "Help school"
+    }
+   ]
+  },
+  {
+   "clip": "17710.mp4",
+   "signed": "drink",
+   "frames": 70,
+   "duration_s": 2.34,
+   "first_output": {
+    "at_s": 1.63,
+    "word": "mother",
+    "tier": "commit"
+   },
+   "text": "Mother",
+   "words": [
+    "mother"
+   ],
+   "tiers": [
+    "commit"
+   ],
+   "verdict": "wrong-committed",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "idle",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.17,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.33,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.5,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.67,
+     "status": "listening",
+     "text": "Mother"
+    },
+    {
+     "t": 1.84,
+     "status": "listening",
+     "text": "Mother"
+    },
+    {
+     "t": 2.0,
+     "status": "listening",
+     "text": "Mother"
+    },
+    {
+     "t": 2.17,
+     "status": "uncertain",
+     "text": "Mother"
+    },
+    {
+     "t": 2.34,
+     "status": "idle",
+     "text": "Mother"
+    }
+   ]
+  },
+  {
+   "clip": "12328.mp4",
+   "signed": "computer",
+   "frames": 88,
+   "duration_s": 2.94,
+   "first_output": {
+    "at_s": 0.67,
+    "word": "computer",
+    "tier": "commit"
+   },
+   "text": "Computer",
+   "words": [
+    "computer"
+   ],
+   "tiers": [
+    "commit"
+   ],
+   "verdict": "correct",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "committed",
+     "text": "Computer"
+    },
+    {
+     "t": 0.83,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 1.0,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 1.17,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 1.33,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 1.5,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 1.67,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 1.84,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 2.0,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 2.17,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 2.34,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 2.5,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 2.67,
+     "status": "listening",
+     "text": "Computer"
+    },
+    {
+     "t": 2.84,
+     "status": "listening",
+     "text": "Computer"
+    }
+   ]
+  },
+  {
+   "clip": "63226.mp4",
+   "signed": "who",
+   "frames": 67,
+   "duration_s": 2.24,
+   "first_output": {
+    "at_s": 0.93,
+    "word": "who",
+    "tier": "commit"
+   },
+   "text": "Who",
+   "words": [
+    "who"
+   ],
+   "tiers": [
+    "commit"
+   ],
+   "verdict": "correct",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "listening",
+     "text": "Who"
+    },
+    {
+     "t": 1.17,
+     "status": "listening",
+     "text": "Who"
+    },
+    {
+     "t": 1.33,
+     "status": "listening",
+     "text": "Who"
+    },
+    {
+     "t": 1.5,
+     "status": "uncertain",
+     "text": "Who"
+    },
+    {
+     "t": 1.67,
+     "status": "uncertain",
+     "text": "Who"
+    },
+    {
+     "t": 1.84,
+     "status": "uncertain",
+     "text": "Who"
+    },
+    {
+     "t": 2.0,
+     "status": "uncertain",
+     "text": "Who"
+    },
+    {
+     "t": 2.17,
+     "status": "uncertain",
+     "text": "Who"
+    }
+   ]
+  },
+  {
+   "clip": "34733.mp4",
+   "signed": "man",
+   "frames": 87,
+   "duration_s": 2.9,
+   "first_output": {
+    "at_s": 2.27,
+    "word": "fine",
+    "tier": "commit"
+   },
+   "text": "Fine",
+   "words": [
+    "fine"
+   ],
+   "tiers": [
+    "commit"
+   ],
+   "verdict": "wrong-committed",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "idle",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.17,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.33,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.5,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.67,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.84,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.0,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.17,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 2.34,
+     "status": "listening",
+     "text": "Fine"
+    },
+    {
+     "t": 2.5,
+     "status": "listening",
+     "text": "Fine"
+    },
+    {
+     "t": 2.67,
+     "status": "uncertain",
+     "text": "Fine"
+    },
+    {
+     "t": 2.84,
+     "status": "uncertain",
+     "text": "Fine"
+    }
+   ]
+  },
+  {
+   "clip": "11622.mp4",
+   "signed": "cold",
+   "frames": 75,
+   "duration_s": 2.5,
+   "first_output": null,
+   "text": "",
+   "words": [],
+   "tiers": [],
+   "verdict": "silent",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.17,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.33,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.5,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.67,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.84,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.0,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.17,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.34,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.5,
+     "status": "out_of_vocabulary",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "clip": "08916.mp4",
+   "signed": "candy",
+   "frames": 88,
+   "duration_s": 2.94,
+   "first_output": {
+    "at_s": 1.5,
+    "word": "deaf",
+    "tier": "guess"
+   },
+   "text": "Drink (maybe: deaf)",
+   "words": [
+    "deaf",
+    "drink"
+   ],
+   "tiers": [
+    "guess",
+    "commit"
+   ],
+   "verdict": "wrong-guess",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "idle",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "idle",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "idle",
+     "text": ""
+    },
+    {
+     "t": 1.17,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.33,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.5,
+     "status": "guessed",
+     "text": "(maybe: deaf)"
+    },
+    {
+     "t": 1.67,
+     "status": "uncertain",
+     "text": "(maybe: deaf)"
+    },
+    {
+     "t": 1.84,
+     "status": "uncertain",
+     "text": "(maybe: deaf)"
+    },
+    {
+     "t": 2.0,
+     "status": "uncertain",
+     "text": "(maybe: deaf)"
+    },
+    {
+     "t": 2.17,
+     "status": "listening",
+     "text": "Drink (maybe: deaf)"
+    },
+    {
+     "t": 2.34,
+     "status": "out_of_vocabulary",
+     "text": "Drink (maybe: deaf)"
+    },
+    {
+     "t": 2.5,
+     "status": "out_of_vocabulary",
+     "text": "Drink (maybe: deaf)"
+    },
+    {
+     "t": 2.67,
+     "status": "out_of_vocabulary",
+     "text": "Drink (maybe: deaf)"
+    },
+    {
+     "t": 2.84,
+     "status": "out_of_vocabulary",
+     "text": "Drink (maybe: deaf)"
+    }
+   ]
+  },
+  {
+   "clip": "64287.mp4",
+   "signed": "yes",
+   "frames": 68,
+   "duration_s": 2.27,
+   "first_output": {
+    "at_s": 0.8,
+    "word": "yes",
+    "tier": "commit"
+   },
+   "text": "Yes",
+   "words": [
+    "yes"
+   ],
+   "tiers": [
+    "commit"
+   ],
+   "verdict": "correct",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "listening",
+     "text": "Yes"
+    },
+    {
+     "t": 1.0,
+     "status": "listening",
+     "text": "Yes"
+    },
+    {
+     "t": 1.17,
+     "status": "listening",
+     "text": "Yes"
+    },
+    {
+     "t": 1.33,
+     "status": "listening",
+     "text": "Yes"
+    },
+    {
+     "t": 1.5,
+     "status": "listening",
+     "text": "Yes"
+    },
+    {
+     "t": 1.67,
+     "status": "listening",
+     "text": "Yes"
+    },
+    {
+     "t": 1.83,
+     "status": "listening",
+     "text": "Yes"
+    },
+    {
+     "t": 2.0,
+     "status": "listening",
+     "text": "Yes"
+    },
+    {
+     "t": 2.17,
+     "status": "listening",
+     "text": "Yes"
+    }
+   ]
+  },
+  {
+   "clip": "62970.mp4",
+   "signed": "what",
+   "frames": 88,
+   "duration_s": 2.93,
+   "first_output": null,
+   "text": "",
+   "words": [],
+   "tiers": [],
+   "verdict": "silent",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "idle",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.17,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.33,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.5,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 1.67,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.83,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.0,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.17,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 2.33,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 2.5,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.67,
+     "status": "out_of_vocabulary",
+     "text": ""
+    },
+    {
+     "t": 2.83,
+     "status": "out_of_vocabulary",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "clip": "63665.mp4",
+   "signed": "woman",
+   "frames": 72,
+   "duration_s": 2.4,
+   "first_output": {
+    "at_s": 1.07,
+    "word": "man",
+    "tier": "commit"
+   },
+   "text": "Man",
+   "words": [
+    "man"
+   ],
+   "tiers": [
+    "commit"
+   ],
+   "verdict": "wrong-committed",
+   "timeline": [
+    {
+     "t": 0.17,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.33,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.5,
+     "status": "warming_up",
+     "text": ""
+    },
+    {
+     "t": 0.67,
+     "status": "idle",
+     "text": ""
+    },
+    {
+     "t": 0.83,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.0,
+     "status": "uncertain",
+     "text": ""
+    },
+    {
+     "t": 1.17,
+     "status": "listening",
+     "text": "Man"
+    },
+    {
+     "t": 1.33,
+     "status": "listening",
+     "text": "Man"
+    },
+    {
+     "t": 1.5,
+     "status": "uncertain",
+     "text": "Man"
+    },
+    {
+     "t": 1.67,
+     "status": "uncertain",
+     "text": "Man"
+    },
+    {
+     "t": 1.84,
+     "status": "uncertain",
+     "text": "Man"
+    },
+    {
+     "t": 2.0,
+     "status": "uncertain",
+     "text": "Man"
+    },
+    {
+     "t": 2.17,
+     "status": "uncertain",
+     "text": "Man"
+    },
+    {
+     "t": 2.34,
+     "status": "uncertain",
+     "text": "Man"
+    }
+   ]
+  }
+ ]
+}

@@ -33,7 +33,11 @@ Two recognisers ship in this repository:
 
 Full per-sign tables, confusions and latency: [`docs/RESULTS.md`](docs/RESULTS.md).
 
-Watch it work on real clips: [`docs/demo.mp4`](docs/demo.mp4) (1 MB). Every frame of
+Proof on video, not on a promise: `python scripts/prove_on_video.py --clips clips.json`
+runs recorded clips through the live path and prints what was signed against what
+appeared, with timings; [`docs/proof.mp4`](docs/proof.mp4) is four of those clips
+rendered, including one it gets wrong. [`docs/demo.mp4`](docs/demo.mp4) is the
+longer walkthrough. Every frame of
 that video is the live decoder's own output on clips from held-out signers,
 including one out-of-vocabulary sign that produces a wrong committed word and
 one that produces nothing.

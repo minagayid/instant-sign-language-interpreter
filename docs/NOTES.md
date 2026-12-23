@@ -51,3 +51,20 @@ Recorded in `docs/synthetic_negatives_experiment.json`: a hand halfway between
 two letters is nearly a letter in this feature space, so teaching the model to
 refuse it blurred the letters instead. Shipped without them, with the numbers
 and the reason left where the next person will find them.
+
+## What moved the misses, and what did not
+
+34% of held-out signs produced nothing. The diagnosis: on silent clips the
+model's peak confidence sat at 0.67 against 0.91 on the ones it captioned, and
+hand detection was not the cause (only 7 of 35 silent clips had hands visible in
+under half their frames). So it was confidence, not vision.
+
+- **Velocity input** (`docs/velocity_experiment.json`): top-3 improved, live
+  correct fell 47.6% to 34%. Rejected.
+- **Motion-trimmed window** (`signlang/engine.py: _most_active`): training clips
+  are cropped to the sign, but a live buffer drifts in and out of it. Feeding the
+  busiest 24 of 32 frames cut wrong committed words on unknown signs from 13% to
+  6%, kept the correct rate, and dropped the 95th-percentile commit delay from
+  0.58 s to 0.14 s. Kept.
+- What is left is signer variation with 9-15 clips per sign. That needs more
+  signers per sign, which is a corpus problem, not a tuning one.
