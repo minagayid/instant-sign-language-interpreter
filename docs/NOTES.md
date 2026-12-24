@@ -140,3 +140,30 @@ than by window; the reported numbers are unaffected because they come from the
 held-out *signers*, which are disjoint at the clip level. Until it is fixed, the
 validation number should be read as "the model fit the training clips", nothing
 more.
+
+## Twelve more signs that the model could classify but never said
+
+The vocabulary went to 60 signs with the same recipe and the same held-out
+signers. Per window the 12 new signs looked trainable: bed 87%, later 100%,
+laugh 100%, dog 60%, change 40%, cry 40%, and per-window top-1 over the shared
+48 signs actually rose, 55.3% to 56.4%.
+
+Through the live decoder they were never spoken. On 41 held-out clips of those
+12 signs the model got 0 right, produced something on 16, and committed a wrong
+word on 2. Meanwhile the 48 signs it already knew were unchanged end to end
+(73 of 154 clips correct, coverage 80.5%, committed accuracy 92%) - identical
+numbers, because the added classes sit below the commit and guess bars rather
+than competing with the old ones.
+
+So window accuracy is not usability. A sign whose window confidence peaks around
+0.35 is a sign the decoder will never show, and the decoder's thresholds are
+tuned against the confidence distribution of the vocabulary that was shipped, not
+the one being added. The 12 signs are recorded in
+`docs/vocab_60_experiment.json` and the 48-sign checkpoint stays shipped. The
+lesson for the next widening: check end-to-end output for the *new* signs before
+counting them, because per-window top-1 will happily call them learned.
+
+Proof on 20 held-out clips, same clips both ways: 48-sign model 8 correct, 2
+wrong committed, 5 marked guesses, 5 silent; 60-sign model 8 correct, 1 wrong
+committed, 6 guesses, 5 silent. The two are the same model in practice, which is
+the point - the extra signs bought nothing a reader can see.

@@ -35,11 +35,17 @@ baby boy brother buy car coffee day father finish girl happy home know more
 please sad sick think time wait
 """.split()
 
-VOCAB = VOCAB_BASE + VOCAB_ADDED
+# Second widening, December 2026: everyday verbs and nouns that the corpus
+# carries with enough signers to train on (10-13 clips, 6-10 signers each).
+VOCAB_ADDED_2 = """
+bed call change cry dog give later laugh leave like many play
+""".split()
+
+VOCAB = VOCAB_BASE + VOCAB_ADDED + VOCAB_ADDED_2
 
 # Out-of-vocabulary clips: one clip per gloss, from as many different glosses as
 # possible, so the `other` class is not dominated by a handful of signs.
-OTHER_GLOSSES = 320
+OTHER_GLOSSES = 120
 
 
 def main() -> int:

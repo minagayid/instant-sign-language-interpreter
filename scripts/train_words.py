@@ -107,7 +107,8 @@ def augment(w: np.ndarray, rng: random.Random) -> np.ndarray:
     return w
 
 
-def build_dataset(features_dir: str, seed: int = 0, vocab_only: set[str] | None = None):
+def build_dataset(features_dir: str, seed: int = 0, vocab_only: set[str] | None = None,
+                  allowed_vids: set[str] | None = None):
     index = json.load(open(os.path.join(features_dir, "index.json")))
     rng = random.Random(seed)
     items = []
@@ -118,6 +119,10 @@ def build_dataset(features_dir: str, seed: int = 0, vocab_only: set[str] | None 
         # A narrower vocabulary run keeps the same clips out of `other` so the
         # two runs differ in one thing only: how many classes share the model.
         if vocab_only is not None and meta["kind"] == "vocab" and meta["gloss"] not in vocab_only:
+            continue
+        # The feature directory accumulates clips from earlier experiments; the
+        # manifest says which ones this run is allowed to see.
+        if allowed_vids is not None and vid not in allowed_vids:
             continue
         feats = np.load(path)
         if feats.shape[0] < 6:
@@ -294,6 +299,7 @@ def main() -> int:
     ap.add_argument("--seeds", default="", help="comma-separated seeds to average; overrides --seed")
     ap.add_argument("--vocab-file", default="", help="restrict the vocabulary to this file (one sign per line)")
     ap.add_argument("--holdout-signers", default="", help="comma-separated signers to hold out, instead of choosing them")
+    ap.add_argument("--manifest", default="", help="only use clips listed in this manifest (rows + other)")
     args = ap.parse_args()
 
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()] or [args.seed]
@@ -301,7 +307,11 @@ def main() -> int:
     vocab_only = None
     if args.vocab_file:
         vocab_only = {line.strip() for line in open(args.vocab_file) if line.strip()}
-    items, index = build_dataset(args.features, seeds[0], vocab_only)
+    allowed_vids = None
+    if args.manifest:
+        man = json.load(open(args.manifest))
+        allowed_vids = {r["video_id"] for r in man["rows"]} | {r["video_id"] for r in man["other"]}
+    items, index = build_dataset(args.features, seeds[0], vocab_only, allowed_vids)
     vocab = sorted({it["label"] for it in items if it["kind"] == "vocab"})
     classes = vocab + [OTHER, IDLE]
     cls_idx = {c: i for i, c in enumerate(classes)}

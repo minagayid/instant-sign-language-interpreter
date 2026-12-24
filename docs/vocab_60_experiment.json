@@ -1,0 +1,103 @@
+{
+ "note": "second widening attempt: 48 -> 60 signs, same recipe, same held-out signers. The 12 added signs are classified correctly in a cropped window but are never spoken through the live decoder, so the change was rejected and the 48-sign checkpoint stays shipped.",
+ "per_window_top1_48": 0.5526,
+ "per_window_top1_60": 0.526,
+ "per_window_shared48": {
+  "model48": 0.553,
+  "model60": 0.564,
+  "windows": 865
+ },
+ "end_to_end_shared48_clips": {
+  "model48": {
+   "clips": 154,
+   "correct": 73,
+   "correct_rate": 0.474,
+   "spoke": 124,
+   "wrong_committed": 2
+  },
+  "model60": {
+   "clips": 154,
+   "correct": 73,
+   "correct_rate": 0.474,
+   "spoke": 124,
+   "wrong_committed": 2
+  }
+ },
+ "end_to_end_new12_signs": {
+  "model60": {
+   "clips": 41,
+   "correct": 0,
+   "correct_rate": 0.0,
+   "spoke": 16,
+   "wrong_committed": 2
+  }
+ },
+ "per_sign_new12": {
+  "bed": {
+   "n": 15,
+   "top1": 86.7
+  },
+  "call": {
+   "n": 25,
+   "top1": 0.0
+  },
+  "change": {
+   "n": 25,
+   "top1": 40.0
+  },
+  "cry": {
+   "n": 25,
+   "top1": 40.0
+  },
+  "dog": {
+   "n": 15,
+   "top1": 60.0
+  },
+  "give": {
+   "n": 15,
+   "top1": 0.0
+  },
+  "later": {
+   "n": 15,
+   "top1": 100.0
+  },
+  "laugh": {
+   "n": 10,
+   "top1": 100.0
+  },
+  "leave": {
+   "n": 15,
+   "top1": 33.3
+  },
+  "like": {
+   "n": 25,
+   "top1": 24.0
+  },
+  "many": {
+   "n": 15,
+   "top1": 33.3
+  },
+  "play": {
+   "n": 30,
+   "top1": 16.7
+  }
+ },
+ "proof_on_20_clips": {
+  "before_48_signs": {
+   "clips": 20,
+   "correct": 8,
+   "wrong_committed": 2,
+   "wrong_guess": 5,
+   "silent": 5,
+   "note": "each clip runs through the same Recognizer the webcam page uses; nothing is replayed from a stored prediction"
+  },
+  "after_60_signs": {
+   "clips": 20,
+   "correct": 8,
+   "wrong_committed": 1,
+   "wrong_guess": 6,
+   "silent": 5,
+   "note": "each clip runs through the same Recognizer the webcam page uses; nothing is replayed from a stored prediction"
+  }
+ }
+}

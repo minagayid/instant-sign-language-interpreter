@@ -148,6 +148,19 @@ def main() -> int:
         a(f"\nThe 20 added signs are recognised about as well as the original 28, so the "
           f"cost lands on the old signs: {100 * widen['delta']:+.1f} points on them.\n")
 
+    v60 = load("vocab_60_experiment.json")
+    if v60:
+        a("## A second widening, rejected: signs the decoder never says\n")
+        a(f"48 signs to 60, same recipe, same held-out signers. Per-window top-1 "
+          f"{pct(v60['per_window_top1_48'])} to {pct(v60['per_window_top1_60'])}, and on the "
+          f"shared 48 signs it even rose ({pct(v60['per_window_shared48']['model48'])} to "
+          f"{pct(v60['per_window_shared48']['model60'])}).\n")
+        e = v60["end_to_end_new12_signs"]["model60"]
+        a(f"Through the live decoder the 12 new signs were never spoken: {e['correct']} of "
+          f"{e['clips']} held-out clips correct, {e['spoke']} produced anything, "
+          f"{e['wrong_committed']} wrong committed words. The 48 known signs were unchanged. "
+          f"Rejected; the 48-sign checkpoint is what ships.\n")
+
     trade = load("commit_tradeoff.json")
     if trade:
         a("## Choosing the commit threshold: false claims against silence\n")

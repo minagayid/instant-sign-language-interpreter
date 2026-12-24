@@ -209,6 +209,12 @@ Two models, same recipe, same held-out signers [11, 12, 13, 36], same 555 held-o
 
 The 20 added signs are recognised about as well as the original 28, so the cost lands on the old signs: -3.2 points on them.
 
+## A second widening, rejected: signs the decoder never says
+
+48 signs to 60, same recipe, same held-out signers. Per-window top-1 55% to 53%, and on the shared 48 signs it even rose (55% to 56%).
+
+Through the live decoder the 12 new signs were never spoken: 0 of 41 held-out clips correct, 16 produced anything, 2 wrong committed words. The 48 known signs were unchanged. Rejected; the 48-sign checkpoint is what ships.
+
 ## Choosing the commit threshold: false claims against silence
 
 A wrong committed word tells the reader something false; a missed sign tells them nothing. These are not the same failure, so the threshold is chosen on both rates rather than on accuracy.
@@ -233,22 +239,32 @@ Shipped threshold: **0.75** - the value the decoder in `signlang/engine.py` comm
 
 ## Proof on video: what was signed against what appeared
 
-10 recorded clips from held-out signers, each run frame by frame through the same Recognizer the webcam page uses. `docs/proof.mp4` shows four of them.
+20 recorded clips from held-out signers, each run frame by frame through the same Recognizer the webcam page uses. `docs/proof.mp4` shows four of them.
 
-- correct: 2, wrong committed: 0, wrong marked guess: 3, silent: 5
+- correct: 8, wrong committed: 2, wrong marked guess: 5, silent: 5
 
 | signed | what appeared | verdict | first output |
 | --- | --- | --- | --- |
 | before | (nothing) | silent |  |
-| brother | (nothing) | silent |  |
+| call | (maybe: who) | wrong-guess | 2.11 s (guess) |
+| cold | Cold | correct | 0.67 s (commit) |
 | day | (maybe: day) | correct | 1.35 s (guess) |
+| deaf | (maybe: deaf) | correct | 0.96 s (guess) |
+| dog | (nothing) | silent |  |
 | fine | (nothing) | silent |  |
-| now | (maybe: now) | correct | 0.83 s (guess) |
-| want | (nothing) | silent |  |
-| why | (maybe: know) | wrong-guess | 0.83 s (guess) |
-| woman | (maybe: fine) | wrong-guess | 0.83 s (guess) |
-| work | (maybe: computer) | wrong-guess | 0.83 s (guess) |
-| year | (nothing) | silent |  |
+| finish | (maybe: computer) | wrong-guess | 1.33 s (guess) |
+| girl | (maybe: girl) | correct | 0.96 s (guess) |
+| help | (maybe: help) | correct | 1.09 s (guess) |
+| hot | (nothing) | silent |  |
+| know | Know | correct | 1.19 s (commit) |
+| like | (maybe: happy) | wrong-guess | 0.83 s (guess) |
+| man | Father | wrong-committed | 1.47 s (commit) |
+| now | (maybe: now) | correct | 0.97 s (guess) |
+| play | Cold | wrong-committed | 0.67 s (commit) |
+| school | (maybe: help) | wrong-guess | 1.0 s (guess) |
+| sick | (nothing) | silent |  |
+| time | (maybe: time) | correct | 2.6 s (guess) |
+| yes | (maybe: girl) | wrong-guess | 1.7 s (guess) |
 
 ## Latency, measured on real video
 
