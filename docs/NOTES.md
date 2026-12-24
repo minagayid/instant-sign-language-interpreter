@@ -167,3 +167,21 @@ Proof on 20 held-out clips, same clips both ways: 48-sign model 8 correct, 2
 wrong committed, 5 marked guesses, 5 silent; 60-sign model 8 correct, 1 wrong
 committed, 6 guesses, 5 silent. The two are the same model in practice, which is
 the point - the extra signs bought nothing a reader can see.
+
+## The page that quoted a previous model
+
+The README said "55% top-1, 78% top-3" while `docs/RESULTS.md`, generated from
+`docs/asl_words_metrics.json`, said 55% and 81%. Neither number was invented: 78%
+was the top-3 of the checkpoint two commits back, and the README line survived
+the swap because nothing compared the two documents. The results page is
+regenerated from the measurement file by `scripts/make_results.py`, so it moved
+with the model; the README is written by hand, so it did not.
+
+The fix is not just the number. `tests/test_contracts.py` now parses the README's
+headline figures, the end-to-end coverage and commit accuracy, the
+out-of-vocabulary rate, and the list of signs that score zero, and compares each
+one against the JSON that measured it. Reverting the top-3 to 78% makes the test
+fail against the measured 81%, which is the only proof that a test about numbers
+is worth having. The same file checks the server's response shape, the commit
+threshold at its boundary, and that the Arabic model refuses an empty frame
+instead of inventing a letter.

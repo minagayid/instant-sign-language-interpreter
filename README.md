@@ -10,9 +10,12 @@ Two recognisers ship in this repository:
 | ASL | isolated signs, one at a time | 48 words |
 | Arabic sign language | fingerspelling, one letter at a time | 32 letters |
 
-**Read the numbers before the demo.** On signers the model never saw:
+**Read the numbers before the demo.** Every figure below belongs to the
+checkpoint in `models/asl_words.pt` - 48 signs, three seeds averaged, commit
+threshold 0.75 - and to `docs/asl_words_metrics.json` and `docs/live_eval.json`,
+which are what the tests check the page against. On signers the model never saw:
 
-- ASL words: 55% top-1, 78% top-3 over 48 signs, measured on 4 held-out signers.
+- ASL words: 55% top-1, 81% top-3 over 48 signs, measured on 4 held-out signers.
 - End to end (what a reader actually gets): something appears on screen for 81%
   of signs. A sixth of those are committed words, 92% of which are right; the
   rest are shown as "(maybe: ...)", most of them wrong. Overall 47% of signs
@@ -184,10 +187,10 @@ measurement that could not have improved for the same reason.
 
 ## Known limits
 
-- 28 signs and 32 letters is a small vocabulary; ASL has thousands of signs.
-- Signer-disjoint accuracy is 48% top-1; two signs (`bad`, `man`) score 0%.
-  Half the signs produce no output at all, because the decoder would rather stay
-  quiet than guess.
+- 48 signs and 32 letters is a small vocabulary; ASL has thousands of signs.
+- Signer-disjoint accuracy is 55% top-1; four signs (`brother`, `wait`, `what`,
+  `woman`) score 0%. A fifth of held-out signs produce no output at all, because
+  the decoder would rather stay quiet than guess.
 - Signs that look alike at the hand level (`what`, `before`, `why`) are confused.
 - One signer, front-facing, hands visible, decent light. Two people signing at
   once will not work.

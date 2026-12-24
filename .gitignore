@@ -9,4 +9,3 @@ artifacts/
 .DS_Store
 
 *.egg-info/
-models/mp/
