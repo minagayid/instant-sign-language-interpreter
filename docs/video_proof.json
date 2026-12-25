@@ -319,7 +319,7 @@
     },
     {
      "t": 1.48,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: day)"
     },
     {
@@ -697,12 +697,12 @@
     },
     {
      "t": 1.67,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: computer)"
     },
     {
      "t": 1.84,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: computer)"
     },
     {
@@ -778,22 +778,22 @@
     },
     {
      "t": 1.48,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: girl)"
     },
     {
      "t": 1.65,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: girl)"
     },
     {
      "t": 1.81,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: girl)"
     },
     {
      "t": 1.98,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: girl)"
     },
     {
@@ -973,7 +973,7 @@
    "frames": 79,
    "duration_s": 2.6,
    "first_output": {
-    "at_s": 1.19,
+    "at_s": 1.25,
     "word": "know",
     "tier": "commit"
    },
@@ -1160,7 +1160,7 @@
    "frames": 97,
    "duration_s": 3.24,
    "first_output": {
-    "at_s": 1.47,
+    "at_s": 1.53,
     "word": "father",
     "tier": "commit"
    },
@@ -1215,8 +1215,8 @@
     },
     {
      "t": 1.5,
-     "status": "listening",
-     "text": "Father"
+     "status": "uncertain",
+     "text": ""
     },
     {
      "t": 1.67,
@@ -1397,17 +1397,17 @@
     },
     {
      "t": 2.0,
-     "status": "listening",
+     "status": "uncertain",
      "text": "Cold"
     },
     {
      "t": 2.17,
-     "status": "listening",
+     "status": "uncertain",
      "text": "Cold"
     },
     {
      "t": 2.34,
-     "status": "listening",
+     "status": "uncertain",
      "text": "Cold"
     },
     {
@@ -1677,7 +1677,7 @@
     },
     {
      "t": 3.0,
-     "status": "listening",
+     "status": "committed",
      "text": "(maybe: time)"
     },
     {
@@ -1687,12 +1687,12 @@
     },
     {
      "t": 3.34,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: time)"
     },
     {
      "t": 3.5,
-     "status": "listening",
+     "status": "uncertain",
      "text": "(maybe: time)"
     },
     {

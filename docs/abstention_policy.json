@@ -1,0 +1,64 @@
+{
+ "note": "commit-threshold policies measured on the 154 held-out clips of the 48 shipped signs and 168 unknown clips; 'answered' = stated as a plain word, not shown as '(maybe: ...)'; every row uses the same checkpoint, the same clips and the same partial-window rule (partial bar = commit bar)",
+ "table": [
+  {
+   "policy": "global 0.75",
+   "answered_rate": 0.26,
+   "right_when_answered": 0.9,
+   "anything_shown": 0.805,
+   "correct_overall": 0.474,
+   "oov_wrong_commit": 0.101,
+   "median_delay_s": 0.0,
+   "p95_delay_s": 0.23,
+   "vocab_clips": 154,
+   "oov_clips": 168
+  },
+  {
+   "policy": "global 0.85",
+   "answered_rate": 0.162,
+   "right_when_answered": 0.92,
+   "anything_shown": 0.805,
+   "correct_overall": 0.474,
+   "oov_wrong_commit": 0.036,
+   "median_delay_s": 0.0,
+   "p95_delay_s": 0.16,
+   "vocab_clips": 154,
+   "oov_clips": 168
+  },
+  {
+   "policy": "global 0.90",
+   "answered_rate": 0.097,
+   "right_when_answered": 0.933,
+   "anything_shown": 0.805,
+   "correct_overall": 0.474,
+   "oov_wrong_commit": 0.006,
+   "median_delay_s": 0.0,
+   "p95_delay_s": 0.5,
+   "vocab_clips": 154,
+   "oov_clips": 168
+  },
+  {
+   "policy": "per-class p90 (cross-fitted)",
+   "answered_rate": 0.045,
+   "right_when_answered": 0.714,
+   "anything_shown": 0.805,
+   "correct_overall": 0.474,
+   "oov_wrong_commit": 0.006,
+   "median_delay_s": 0.0,
+   "p95_delay_s": 0.43,
+   "vocab_clips": 154,
+   "oov_clips": 168
+  }
+ ],
+ "per_class_fit": {
+  "method": "cross-fitted: two models, each trained with different signers held out, thresholds read on those signers",
+  "precision_target": 0.9,
+  "signs_never_committing": 42,
+  "signs_kept": 6,
+  "outcome": "answered 4.5% of clips, 71% of those right - worse than one global 0.90 on both counts",
+  "why": "with 7-15 clips per sign, most signs cannot reach 90% precision on unseen signers at any threshold, so a per-sign policy either silences them or commits anyway; a single bar keeps the model's own confidence as the only thing deciding what is stated",
+  "file": "docs/class_thresholds.json"
+ },
+ "chosen": "global 0.90",
+ "chosen_reason": "a stated wrong word is the failure that makes the captioner untrustworthy. 0.90 states 9.7% of held-out signs and is right 93% of the time, and cuts false statements on unknown signs from 10.1% (0.75) to 0.6%. The cost is answer rate: 26% -> 9.7% stated, while the share of signs that show anything at all stays 80.5% because the rest appear as marked guesses"
+}

@@ -41,15 +41,29 @@ def main() -> int:
     ap.add_argument("--features", required=True)
     ap.add_argument("--ckpt", default="models/asl_words.pt")
     ap.add_argument("--out", default="docs/live_eval.json")
+    ap.add_argument("--threshold", type=float, default=None,
+                    help="override the commit threshold for every class (policy comparison)")
     args = ap.parse_args()
 
     rec = Recognizer.from_checkpoint("asl", ROOT / args.ckpt)
+    if args.threshold is not None:
+        # Comparing policies: one global number, no per-class overrides.
+        rec.decoder.cfg.threshold = args.threshold
+        rec.decoder.cfg.partial_threshold = args.threshold
+        rec.decoder.thresholds = {}
     index = json.load(open(os.path.join(args.features, "index.json")))
     held = set(json.loads(open(ROOT / "docs/asl_words_metrics.json").read())["held_out_signers"])
 
+    known = set(rec.classes)
     rows = []
+    skipped_unknown = 0
     for vid, meta in index.items():
         if meta.get("signer") not in held:
+            continue
+        # A clip of a sign this checkpoint does not know is not a miss; it is a
+        # different question. The feature directory outlives individual checkpoints.
+        if meta["kind"] == "vocab" and meta["gloss"] not in known:
+            skipped_unknown += 1
             continue
         path = os.path.join(args.features, f"{vid}.npy")
         if not os.path.exists(path):
@@ -101,6 +115,7 @@ def main() -> int:
         per_gloss={g: dict(correct=v[0], n=v[1]) for g, v in sorted(per_gloss.items())},
         clips=rows,
     )
+    summary["skipped_unknown_signs"] = skipped_unknown
     print(json.dumps({k: v for k, v in summary.items() if k not in ("clips", "per_gloss")}, indent=1))
     json.dump(summary, open(ROOT / args.out, "w"), indent=1)
     return 0

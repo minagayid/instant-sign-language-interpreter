@@ -35,13 +35,11 @@ baby boy brother buy car coffee day father finish girl happy home know more
 please sad sick think time wait
 """.split()
 
-# Second widening, December 2026: everyday verbs and nouns that the corpus
-# carries with enough signers to train on (10-13 clips, 6-10 signers each).
-VOCAB_ADDED_2 = """
-bed call change cry dog give later laugh leave like many play
-""".split()
-
-VOCAB = VOCAB_BASE + VOCAB_ADDED + VOCAB_ADDED_2
+# A third block (bed, call, change, cry, dog, give, later, laugh, leave, like,
+# many, play) was added in December 2026 and taken back out the same day: per
+# window they looked learnable, but through the decoder they were never spoken
+# on held-out clips. docs/vocab_60_experiment.json has the numbers.
+VOCAB = VOCAB_BASE + VOCAB_ADDED
 
 # Out-of-vocabulary clips: one clip per gloss, from as many different glosses as
 # possible, so the `other` class is not dominated by a handful of signs.

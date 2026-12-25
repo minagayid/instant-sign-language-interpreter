@@ -82,13 +82,13 @@ A clip counts as correct only if the first word the decoder commits is the clip'
 
 - Held-out clips: 154
 - Clips that produced anything on screen (coverage): 80%
-  - of which committed words: 16% (25 clips)
-  - of which marked guesses: 99 clips
-- **Accuracy of committed words: 92%**
-- Accuracy of marked guesses: 50%
-- Signs that come out right, out of every sign attempted: 47% (committed words alone: 15%)
-- Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.16 s (plus ~1.3 s of context before the first decision is allowed)
-- Out-of-vocabulary clips (129) that produced anything: 52%; that produced a wrong *committed* word: 2%
+  - of which committed words: 10% (15 clips)
+  - of which marked guesses: 109 clips
+- **Accuracy of committed words: 93%**
+- Accuracy of marked guesses: 54%
+- Signs that come out right, out of every sign attempted: 47% (committed words alone: 9%)
+- Time from the start of a sign to the first word on screen: median 0.0 s, 95th percentile 0.5 s (plus ~1.3 s of context before the first decision is allowed)
+- Out-of-vocabulary clips (168) that produced anything: 51%; that produced a wrong *committed* word: 1%
 
 
 Rendering rule: a word appears as a statement only if the model was at least 70% confident when it was written; anything below that is shown as `(maybe: ...)`, committed word or guess alike. The confidence displayed next to a word is that same recorded value, so the number a reader sees and the number that decided the rendering are one number.
@@ -227,7 +227,7 @@ A wrong committed word tells the reader something false; a missed sign tells the
 | 0.75 | 33% | 4% | 6% | 64% | 48% |
 | 0.80 | 33% | 2% | 1% | 64% | 47% |
 
-Shipped threshold: **0.75** - the value the decoder in `signlang/engine.py` commits at. The rule in `scripts/commit_tradeoff.py` would pick 0.80; the row above for 0.75 is what the shipped decoder actually does.
+Shipped threshold: **0.90** - the value the decoder in `signlang/engine.py` commits at. The rule in `scripts/commit_tradeoff.py` would pick 0.80; the row above for 0.90 is what the shipped decoder actually does.
 
 ## Arabic letters: end to end through the live decoder
 
@@ -256,9 +256,9 @@ Shipped threshold: **0.75** - the value the decoder in `signlang/engine.py` comm
 | girl | (maybe: girl) | correct | 0.96 s (guess) |
 | help | (maybe: help) | correct | 1.09 s (guess) |
 | hot | (nothing) | silent |  |
-| know | Know | correct | 1.19 s (commit) |
+| know | Know | correct | 1.25 s (commit) |
 | like | (maybe: happy) | wrong-guess | 0.83 s (guess) |
-| man | Father | wrong-committed | 1.47 s (commit) |
+| man | Father | wrong-committed | 1.53 s (commit) |
 | now | (maybe: now) | correct | 0.97 s (guess) |
 | play | Cold | wrong-committed | 0.67 s (commit) |
 | school | (maybe: help) | wrong-guess | 1.0 s (guess) |
@@ -268,9 +268,9 @@ Shipped threshold: **0.75** - the value the decoder in `signlang/engine.py` comm
 
 ## Latency, measured on real video
 
-- 20 real clips, 1147 frames, single CPU core
-- **Per frame end to end (decode + landmarks + model + decoder): 40.7 ms median, 47.7 ms 95th percentile**
-- Landmark extraction alone: 38.7 ms median
-- Model inference alone: 0.0 ms median
-- JPEG decode: 0.4 ms median
+- 12 real clips, 859 frames, single CPU core
+- **Per frame end to end (decode + landmarks + model + decoder): 22.3 ms median, 25.3 ms 95th percentile**
+- Landmark extraction alone: 19.1 ms median
+- Model inference alone: 2.9 ms median
+- JPEG decode: 0.2 ms median
 

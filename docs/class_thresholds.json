@@ -1,0 +1,751 @@
+{
+ "method": "cross-fitted on signers no calibration model saw; strictest fold per class",
+ "precision_target": 0.9,
+ "min_windows": 3,
+ "grid": [
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "global_threshold": 0.75,
+ "folds": [
+  {
+   "checkpoint": "/tmp/ck_foldA.pt",
+   "signers": [
+    10,
+    52,
+    118
+   ],
+   "windows": 432,
+   "thresholds": {
+    "baby": 1.01,
+    "bad": 1.01,
+    "before": 0.75,
+    "boy": 0.75,
+    "brother": 1.01,
+    "buy": 0.75,
+    "candy": 1.01,
+    "car": 1.01,
+    "coffee": 0.75,
+    "cold": 0.85,
+    "computer": 1.01,
+    "day": 1.01,
+    "deaf": 0.35,
+    "drink": 1.01,
+    "family": 1.01,
+    "father": 1.01,
+    "fine": 0.75,
+    "finish": 0.75,
+    "girl": 1.01,
+    "go": 0.3,
+    "good": 1.01,
+    "happy": 1.01,
+    "help": 1.01,
+    "home": 1.01,
+    "hot": 1.01,
+    "know": 1.01,
+    "man": 0.75,
+    "more": 0.75,
+    "mother": 1.01,
+    "no": 1.01,
+    "now": 1.01,
+    "please": 1.01,
+    "sad": 1.01,
+    "school": 1.01,
+    "sick": 0.75,
+    "think": 0.75,
+    "time": 1.01,
+    "wait": 1.01,
+    "walk": 1.01,
+    "want": 1.01,
+    "water": 0.3,
+    "what": 1.01,
+    "who": 1.01,
+    "why": 0.75,
+    "woman": 1.01,
+    "work": 1.01,
+    "year": 0.75,
+    "yes": 1.01
+   },
+   "per_class": {
+    "baby": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "bad": {
+     "windows": 19,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "before": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "boy": {
+     "windows": 1,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "brother": {
+     "windows": 9,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "buy": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "candy": {
+     "windows": 15,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "car": {
+     "windows": 10,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "coffee": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "cold": {
+     "windows": 14,
+     "threshold": 0.85,
+     "precision": 0.917,
+     "coverage": 0.714,
+     "kept": 10
+    },
+    "computer": {
+     "windows": 14,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "day": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "deaf": {
+     "windows": 11,
+     "threshold": 0.35,
+     "precision": 0.917,
+     "coverage": 0.909,
+     "kept": 10
+    },
+    "drink": {
+     "windows": 19,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "family": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "father": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "fine": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "finish": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "girl": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "go": {
+     "windows": 8,
+     "threshold": 0.3,
+     "precision": 0.9,
+     "coverage": 1.0,
+     "kept": 8
+    },
+    "good": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "happy": {
+     "windows": 18,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "help": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "home": {
+     "windows": 7,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "hot": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "know": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "man": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "more": {
+     "windows": 1,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "mother": {
+     "windows": 15,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "no": {
+     "windows": 30,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "now": {
+     "windows": 10,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "please": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "sad": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "school": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "sick": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "think": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "time": {
+     "windows": 11,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "wait": {
+     "windows": 4,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "walk": {
+     "windows": 7,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "want": {
+     "windows": 6,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "water": {
+     "windows": 11,
+     "threshold": 0.3,
+     "precision": 0.917,
+     "coverage": 0.909,
+     "kept": 10
+    },
+    "what": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "who": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "why": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "woman": {
+     "windows": 8,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "work": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "year": {
+     "windows": 1,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "yes": {
+     "windows": 6,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    }
+   }
+  },
+  {
+   "checkpoint": "/tmp/ck_foldB.pt",
+   "signers": [
+    4,
+    21,
+    41
+   ],
+   "windows": 408,
+   "thresholds": {
+    "baby": 0.3,
+    "bad": 1.01,
+    "before": 1.01,
+    "boy": 1.01,
+    "brother": 0.75,
+    "buy": 1.01,
+    "candy": 1.01,
+    "car": 0.75,
+    "coffee": 0.75,
+    "cold": 1.01,
+    "computer": 0.3,
+    "day": 0.75,
+    "deaf": 0.3,
+    "drink": 1.01,
+    "family": 0.3,
+    "father": 1.01,
+    "fine": 1.01,
+    "finish": 0.75,
+    "girl": 0.75,
+    "go": 1.01,
+    "good": 0.3,
+    "happy": 1.01,
+    "help": 1.01,
+    "home": 1.01,
+    "hot": 1.01,
+    "know": 1.01,
+    "man": 1.01,
+    "more": 1.01,
+    "mother": 0.75,
+    "no": 1.01,
+    "now": 0.75,
+    "please": 0.75,
+    "sad": 0.75,
+    "school": 1.01,
+    "sick": 0.75,
+    "think": 0.75,
+    "time": 0.75,
+    "wait": 0.75,
+    "walk": 0.75,
+    "want": 0.3,
+    "water": 0.75,
+    "what": 1.01,
+    "who": 1.01,
+    "why": 1.01,
+    "woman": 1.01,
+    "work": 1.01,
+    "year": 1.01,
+    "yes": 1.01
+   },
+   "per_class": {
+    "baby": {
+     "windows": 10,
+     "threshold": 0.3,
+     "precision": 0.909,
+     "coverage": 0.9,
+     "kept": 9
+    },
+    "bad": {
+     "windows": 4,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "before": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "boy": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "brother": {
+     "windows": 2,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "buy": {
+     "windows": 9,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "candy": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "car": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "coffee": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "cold": {
+     "windows": 9,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "computer": {
+     "windows": 9,
+     "threshold": 0.3,
+     "precision": 0.909,
+     "coverage": 1.0,
+     "kept": 9
+    },
+    "day": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "deaf": {
+     "windows": 10,
+     "threshold": 0.3,
+     "precision": 0.917,
+     "coverage": 1.0,
+     "kept": 10
+    },
+    "drink": {
+     "windows": 10,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "family": {
+     "windows": 10,
+     "threshold": 0.3,
+     "precision": 0.917,
+     "coverage": 1.0,
+     "kept": 10
+    },
+    "father": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "fine": {
+     "windows": 10,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "finish": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "girl": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "go": {
+     "windows": 7,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "good": {
+     "windows": 22,
+     "threshold": 0.3,
+     "precision": 0.941,
+     "coverage": 0.682,
+     "kept": 15
+    },
+    "happy": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "help": {
+     "windows": 8,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "home": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "hot": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "know": {
+     "windows": 10,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "man": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "more": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "mother": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "no": {
+     "windows": 3,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "now": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "please": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "sad": {
+     "windows": 1,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "school": {
+     "windows": 4,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "sick": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "think": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "time": {
+     "windows": 2,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "wait": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "walk": {
+     "windows": 2,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "want": {
+     "windows": 10,
+     "threshold": 0.3,
+     "precision": 0.917,
+     "coverage": 1.0,
+     "kept": 10
+    },
+    "water": {
+     "windows": 0,
+     "threshold": 0.75,
+     "note": "too few held-out windows; global threshold kept"
+    },
+    "what": {
+     "windows": 9,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "who": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "why": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "woman": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "work": {
+     "windows": 19,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "year": {
+     "windows": 5,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    },
+    "yes": {
+     "windows": 6,
+     "threshold": 1.01,
+     "note": "precision target unreachable; never commit"
+    }
+   }
+  }
+ ],
+ "thresholds": {
+  "baby": 1.01,
+  "bad": 1.01,
+  "before": 1.01,
+  "boy": 1.01,
+  "brother": 1.01,
+  "buy": 1.01,
+  "candy": 1.01,
+  "car": 1.01,
+  "coffee": 0.75,
+  "cold": 1.01,
+  "computer": 1.01,
+  "day": 1.01,
+  "deaf": 0.35,
+  "drink": 1.01,
+  "family": 1.01,
+  "father": 1.01,
+  "fine": 1.01,
+  "finish": 0.75,
+  "girl": 1.01,
+  "go": 1.01,
+  "good": 1.01,
+  "happy": 1.01,
+  "help": 1.01,
+  "home": 1.01,
+  "hot": 1.01,
+  "know": 1.01,
+  "man": 1.01,
+  "more": 1.01,
+  "mother": 1.01,
+  "no": 1.01,
+  "now": 1.01,
+  "please": 1.01,
+  "sad": 1.01,
+  "school": 1.01,
+  "sick": 0.75,
+  "think": 0.75,
+  "time": 1.01,
+  "wait": 1.01,
+  "walk": 1.01,
+  "want": 1.01,
+  "water": 0.75,
+  "what": 1.01,
+  "who": 1.01,
+  "why": 1.01,
+  "woman": 1.01,
+  "work": 1.01,
+  "year": 1.01,
+  "yes": 1.01
+ },
+ "never_commit": [
+  "baby",
+  "bad",
+  "before",
+  "boy",
+  "brother",
+  "buy",
+  "candy",
+  "car",
+  "cold",
+  "computer",
+  "day",
+  "drink",
+  "family",
+  "father",
+  "fine",
+  "girl",
+  "go",
+  "good",
+  "happy",
+  "help",
+  "home",
+  "hot",
+  "know",
+  "man",
+  "more",
+  "mother",
+  "no",
+  "now",
+  "please",
+  "sad",
+  "school",
+  "time",
+  "wait",
+  "walk",
+  "want",
+  "what",
+  "who",
+  "why",
+  "woman",
+  "work",
+  "year",
+  "yes"
+ ],
+ "below_global": [
+  "deaf"
+ ],
+ "at_global": [
+  "coffee",
+  "finish",
+  "sick",
+  "think",
+  "water"
+ ],
+ "above_global": []
+}

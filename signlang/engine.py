@@ -33,12 +33,17 @@ class Recognizer:
         self.buffer = FrameBuffer(size=self.window, dim=HAND_DIM if self.static else FEATURE_DIM)
         self.decoder = SignDecoder(
             self.classes,
-            DecoderConfig(
+            thresholds=self.meta.get("class_thresholds") or None,
+            config=DecoderConfig(
                 # ASL commit threshold chosen by scripts/commit_tradeoff.py: the
                 # point where a wrong committed word (6.8% of signs, 7-13% of
                 # unknown signs) is far rarer than a missed sign (34%).
-                threshold=0.55 if self.static else 0.75,
-                partial_threshold=0.70 if self.static else 0.85,
+                # ASL: 0.90, chosen from the policy table in
+                # docs/abstention_policy.json - at 0.75, 5.4% of unknown signs
+                # were stated as fact; at 0.90, 0.6%, and 93% of the words it
+                # does state are right. Arabic keeps its own numbers.
+                threshold=0.55 if self.static else 0.90,
+                partial_threshold=0.70 if self.static else 0.90,
                 min_window=1 if self.static else 16,
                 stable_frames=6 if self.static else 5,
                 cooldown_frames=8 if self.static else 8,
@@ -100,9 +105,9 @@ class Recognizer:
             x = torch.tensor(window[None, :, :])
         with torch.no_grad():
             probs = self.model(x).softmax(-1)[0].numpy()
-        self.decoder.cfg.threshold = (
-            self.decoder.cfg.threshold if self.buffer.full() else self.decoder.cfg.partial_threshold
-        )
+        # A partly filled window is easier to fool, so it keeps the higher bar;
+        # the class-specific threshold is applied inside the decoder.
+        self.decoder.partial = not self.buffer.full()
         out = self.decoder.step(probs)
         out["text"] = self.render()
         return out

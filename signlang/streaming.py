@@ -69,9 +69,17 @@ class DecoderConfig:
 class SignDecoder:
     """Stability-gated decoder with committed words, marked guesses and abstention."""
 
-    def __init__(self, classes: list[str], config: DecoderConfig | None = None):
+    def __init__(self, classes: list[str], config: DecoderConfig | None = None,
+                 thresholds: dict[str, float] | None = None):
         self.classes = list(classes)
         self.cfg = config or DecoderConfig()
+        # Per-class commit thresholds. A single number cannot be right for a
+        # vocabulary where one sign is easy and another is one of five similar
+        # hand shapes: the easy sign is committed too late, the hard one too
+        # early. Classes missing from this map fall back to cfg.threshold.
+        self.thresholds = dict(thresholds or {})
+        # True while the window is still filling; the partial (higher) bar applies.
+        self.partial = False
         self.reset()
 
     def reset(self) -> None:
@@ -97,6 +105,13 @@ class SignDecoder:
         self.confidences.append(float(confidence))
         self.last_emitted = label
         self._segment_has_word = True
+
+    def threshold_for(self, label: str) -> float:
+        """Commit bar for one class, with the partial-window floor on top."""
+        thr = float(self.thresholds.get(label, self.cfg.threshold))
+        if self.partial:
+            thr = max(thr, float(self.cfg.partial_threshold))
+        return thr
 
     def _vocab_mean(self):
         """Mean smoothed probability over the current segment, with its argmax."""
@@ -146,12 +161,13 @@ class SignDecoder:
         else:
             self._last, self._streak = label, 1
 
+        threshold = self.threshold_for(label)
         status = "listening"
         if label in self.cfg.other_labels:
             status = "out_of_vocabulary"
         elif label in self.cfg.idle_labels:
             status = "idle"
-        elif conf < self.cfg.threshold:
+        elif conf < threshold:
             status = "uncertain"
 
         # Two different ideas of "rest":

@@ -185,3 +185,45 @@ fail against the measured 81%, which is the only proof that a test about numbers
 is worth having. The same file checks the server's response shape, the commit
 threshold at its boundary, and that the Arabic model refuses an empty frame
 instead of inventing a letter.
+
+## Abstention: what it costs to stop stating wrong words
+
+The commit threshold is the whole difference between a captioner that is useful
+and one that cannot be trusted, so it was measured as a policy, not tuned to make
+a number look better. Same checkpoint, same 154 held-out clips, same 168 unknown
+clips, only the bar moves:
+
+| commit bar | signs stated as fact | of those, right | false statements on unknown signs |
+| --- | --- | --- | --- |
+| 0.75 | 26% | 90% | 10.1% |
+| 0.85 | 16% | 92% | 3.6% |
+| 0.90 | 10% | 93% | 0.6% |
+
+Shipped: **0.90**. The share of held-out signs that produce *something* stays at
+80.5% across all three rows, because a sign that fails the commit bar is still
+shown as `(maybe: ...)` - the bar moves words between "stated" and "guessed", not
+between "shown" and "silent". So the cost of abstention is not silence, it is
+humility: one word in ten is stated plainly instead of one in four.
+
+## Per-class thresholds, which lost to a single number
+
+Per-sign thresholds are the obvious way to get both coverage and precision: an
+easy sign commits early, a hard one late. Two fits were tried.
+
+Fitting on validation clips of *seen* signers is the cheap version, and it is
+wrong: those clips are much easier than the ones that matter, so the fitted
+thresholds were too permissive. Through the decoder they committed a wrong word
+on 8.9% of unknown clips against 2.3% for the global bar they replaced.
+
+The honest version is cross-fitting - hold out different signers, train a model
+that has never seen them, read the threshold at which *that* model is right about
+*those* signers - and it says something worse about the corpus. With 7-15 clips
+per sign, 42 of the 48 signs cannot reach 90% precision at any threshold on
+unseen signers, so the policy silences almost everything: it answered 4.5% of
+held-out clips and was right 71% of the time, against 10% answered and 93% right
+for one global 0.90.
+
+So the per-class machinery is in `scripts/calibrate_thresholds.py` and the fit is
+in `docs/class_thresholds.json`, but the shipped decoder uses one number. A
+per-sign promise needs more clips per sign than this corpus has, which is the
+same wall the vocabulary widening hit.

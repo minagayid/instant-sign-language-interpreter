@@ -68,7 +68,7 @@ def test_readme_end_to_end_numbers_match_the_live_evaluation():
     assert abs(int(m.group(1)) - _pct(live["accuracy_when_committed"])) <= 1, (
         m.group(1), _pct(live["accuracy_when_committed"]))
 
-    m = re.search(r"([\d.]+)% still produce a wrong \*committed\* word", readme)
+    m = re.search(r"([\d.]+)% produce a wrong \*committed\* word", readme)
     assert m, "README no longer states the out-of-vocabulary wrong-commit rate"
     claimed = float(m.group(1))
     measured = 100 * live["oov_false_commit_only_rate"]
@@ -122,7 +122,7 @@ def test_shipped_commit_threshold_is_the_documented_one():
     from signlang.engine import Recognizer
 
     rec = Recognizer("asl", None, ["a"])
-    assert rec.decoder.cfg.threshold == 0.75
+    assert rec.decoder.cfg.threshold == 0.90
     assert rec.decoder.cfg.guess_threshold == pytest.approx(0.30)
 
 
@@ -130,7 +130,7 @@ def test_threshold_boundary_commits_above_and_only_guesses_below():
     from signlang.streaming import DecoderConfig, SignDecoder
 
     classes = ["yes", "no", "idle", "other"]
-    cfg = DecoderConfig(threshold=0.75, partial_threshold=0.75, guess_threshold=0.30,
+    cfg = DecoderConfig(threshold=0.90, partial_threshold=0.90, guess_threshold=0.30,
                         stable_frames=3, cooldown_frames=2, ema=0.0, weak_frames=3,
                         min_window=1)
 
@@ -143,9 +143,9 @@ def test_threshold_boundary_commits_above_and_only_guesses_below():
         dec.flush()
         return (dec.tiers[0] if dec.tiers else None), dec.words
 
-    tier, words = run(0.80)
+    tier, words = run(0.93)
     assert (tier, words) == ("commit", ["yes"]), (tier, words)
-    tier, words = run(0.70)
+    tier, words = run(0.85)
     assert (tier, words) == ("guess", ["yes"]), (tier, words)
 
 

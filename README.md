@@ -17,16 +17,15 @@ which are what the tests check the page against. On signers the model never saw:
 
 - ASL words: 55% top-1, 81% top-3 over 48 signs, measured on 4 held-out signers.
 - End to end (what a reader actually gets): something appears on screen for 81%
-  of signs. A sixth of those are committed words, 92% of which are right; the
-  rest are shown as "(maybe: ...)", most of them wrong. Overall 47% of signs
-  come out correct.
-- Out-of-vocabulary signs: 2.3% still produce a wrong *committed* word (3 of
-  129 unknown clips), and 54% produce a marked guess. The commit threshold was
-  chosen to make a false claim rarer than a missed sign - both rates are in
-  docs/RESULTS.md rather than one accuracy number. Widening the vocabulary from
-  28 to 48 signs pushed this the wrong way at first (15% of unknown signs with a
-  single model), which is why three seeds are averaged at the same 0.75
-  threshold.
+  of signs. A tenth of those are stated as plain words, 93% of which are right;
+  the rest are shown as "(maybe: ...)", most of them wrong. Overall 47% of signs
+  come out correct. The model would rather say "maybe" than commit.
+- Out-of-vocabulary signs: 0.6% produce a wrong *committed* word (1 of 168
+  unknown clips), and 55% produce a marked guess. The commit threshold was
+  chosen to make a false claim rare rather than to maximise the number of words:
+  at 0.75, 10% of unknown signs were stated as fact, at 0.90 it is 0.6%, and the
+  price is that the share of signs stated plainly drops from 26% to 10%. Both
+  sides of that trade are in `docs/abstention_policy.json` and docs/RESULTS.md.
 - Arabic letters: 63-88% over 32 letters across leave-one-corpus-out folds (four
   recording setups, each taking a turn as the unseen test set), and 68% when
   trained on two corpora and tested on the other two. Same-corpus accuracy is
@@ -34,8 +33,11 @@ which are what the tests check the page against. On signers the model never saw:
 - Arabic can now say "not a letter": two abstain classes were added, trained on
   ASL hand shapes and empty frames. 97% of held-out non-letters are rejected,
   and 98% of clips that are not letters produce no output at all.
-- Delay from the start of a sign to a word on screen: ~1.3 s of context plus
-  ~40 ms per frame of processing on one CPU core.
+- Speed: 22 ms per frame end to end on one CPU core (45 frames a second, of
+  which 19 ms is landmark extraction and 3 ms is the three-model ensemble), so a
+  webcam stream is never the bottleneck. Delay from the start of a sign to a word
+  on screen: ~1.3 s of context plus the commit delay, median 0 s and 95th
+  percentile 0.5 s after the sign settles.
 
 Full per-sign tables, confusions and latency: [`docs/RESULTS.md`](docs/RESULTS.md).
 
