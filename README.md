@@ -189,16 +189,28 @@ measurement that could not have improved for the same reason.
 
 ## Known limits
 
-- 48 signs and 32 letters is a small vocabulary; ASL has thousands of signs.
-- Signer-disjoint accuracy is 55% top-1; four signs (`brother`, `wait`, `what`,
-  `woman`) score 0%. A fifth of held-out signs produce no output at all, because
-  the decoder would rather stay quiet than guess.
-- Signs that look alike at the hand level (`what`, `before`, `why`) are confused.
-- One signer, front-facing, hands visible, decent light. Two people signing at
-  once will not work.
-- Arabic support is fingerspelling only. No Arabic word-level or continuous
-  corpus was usable without a signed request, so no such claim is made here.
-- Trained on dictionary-style clips: single sign, short, centred. A real
+Read this before you try it.
+
+- **48 ASL signs and 32 Arabic letters.** ASL has thousands of signs. Anything
+  outside those two lists is not understood.
+- **One signer, one sign at a time.** Front-facing, hands visible, decent light,
+  one person signing. It does not follow continuous signing, has no grammar, and
+  has no idea what a sentence is.
+- **About a second and a third from sign to screen**, plus up to half a second
+  for the word to settle. It is a captioning aid for a patient conversation, not
+  a simultaneous interpreter.
+- **One word in ten is stated plainly.** On signers it never saw, a tenth of
+  signs come out as a plain word and 93% of those are right; the rest appear as
+  "(maybe: ...)", and a fifth produce nothing at all. Per-window accuracy is 55%
+  top-1.
+- **It still states a wrong word sometimes.** One in 168 unknown signs, and two
+  of the twenty clips in `docs/video_proof.json`.
+- **Signs that look alike at the hand level** (`what`, `before`, `why`) are
+  confused, and `brother`, `wait`, `what`, `woman` scored zero on held-out
+  signers.
+- **Arabic is fingerspelling only** - one letter at a time. No Arabic word-level
+  or continuous corpus was usable, so no such claim is made here.
+- **Trained on dictionary-style clips**: single sign, short, centred. A real
   conversation drifts away from that quickly.
 
 Code is MIT licensed. Dataset terms remain those of their upstream sources.

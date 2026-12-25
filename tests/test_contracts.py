@@ -95,12 +95,14 @@ def test_readme_known_limits_match_the_per_sign_table():
     """The limits section names signs that score zero; that list has to be true."""
     words = _json("asl_words_metrics.json")
     readme = (ROOT / "README.md").read_text()
-    m = re.search(r"Signer-disjoint accuracy is (\d+)% top-1; (?:\w+) signs \(([^)]*)\) score 0%",
-                  readme)
-    assert m, "README no longer states the zero-scoring signs in the form this test reads"
-    claimed_top1 = int(m.group(1))
-    claimed_zero = {g.strip().strip("`") for g in m.group(2).split(",")}
-    assert abs(claimed_top1 - _pct(words["top1"])) <= 1
+
+    m = re.search(r"Per-window accuracy is (\d+)%\s+top-1", readme)
+    assert m, "README no longer states per-window accuracy in the form this test reads"
+    assert abs(int(m.group(1)) - _pct(words["top1"])) <= 1
+
+    m = re.search(r"((?:`[a-z]+`(?:, | and )?)+) scored zero on held-out\s+signers", readme)
+    assert m, "README no longer names the signs that score zero"
+    claimed_zero = set(re.findall(r"`([a-z]+)`", m.group(1)))
     measured_zero = {g for g, v in words["per_class"].items() if v["top1"] == 0.0}
     assert claimed_zero == measured_zero, (sorted(claimed_zero), sorted(measured_zero))
 
