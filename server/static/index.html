@@ -44,6 +44,10 @@
   .guess { color:var(--warn); font-style:italic; }
   .foot { color:var(--dim); font-size:12px; padding:0 20px 28px; max-width:1280px; line-height:1.6; }
   .warn { color:var(--warn); }
+#empty {position:absolute;top:0;left:0;bottom:0;right:0;display:grid;align-content:center;justify-items:center;background:radial-gradient(ellipse at center,#163035,#0c131a);color:#a4e3cf;pointer-events:none}
+#empty strong{font-size:18px;margin:10px auto 6px;color:#f4faf9}
+#empty span{color:#b0c6cf;font-size:13px;text-align:center}
+#empty[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -52,7 +56,7 @@
   <span class="pill" id="modelInfo">loading…</span>
   <span class="spacer"></span>
   <select id="lang" aria-label="Language">
-    <option value="asl">ASL words (28 signs)</option>
+    <option value="asl">ASL words (48 signs)</option>
     <option value="arsl">Arabic fingerspelling (32 letters)</option>
   </select>
 </header>
@@ -61,9 +65,10 @@
   <section class="panel">
     <h2>Signer</h2>
     <div class="stage">
+      <div id="empty" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="13" width="29" height="22" rx="6"/><path d="M32 21L44 14V34L32 27Z"/></svg><strong>Camera off</strong><span>Choose a language, then start the camera.</span></div>
       <video id="cam" autoplay playsinline muted></video>
       <div class="overlay">
-        <span class="badge" id="status">starting</span>
+        <span class="badge" id="status">idle</span>
         <span class="badge" id="live">—</span>
       </div>
     </div>
@@ -99,6 +104,9 @@
 
 <script>
 const cam = document.getElementById('cam');
+const empty = document.getElementById('empty');
+cam.addEventListener('playing', () => { empty.hidden = true; });
+cam.addEventListener('emptied', () => { empty.hidden = false; });
 const canvas = document.createElement('canvas');
 const ctx = canvas.getContext('2d', { willReadFrequently: true });
 const els = {
@@ -178,6 +186,7 @@ document.getElementById('start').onclick = async () => {
 document.getElementById('stop').onclick = () => {
   clearInterval(timer); timer = null;
   if (stream) stream.getTracks().forEach(t => t.stop());
+  empty.hidden = false;
   els.live.textContent = 'stopped';
   document.getElementById('start').disabled = false;
   document.getElementById('stop').disabled = true;
@@ -191,10 +200,19 @@ document.getElementById('lang').onchange = (e) => {
   if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'set_language', lang }));
   els.text.textContent = ''; els.words.innerHTML = '';
 };
-fetch('/health').then(r => r.json()).then(h => {
+fetch('/health').then(r => {
+  if (!r.ok) throw new Error('Service unavailable');
+  return r.json();
+}).then(h => {
   const parts = Object.entries(h.models || {}).map(([k, v]) => `${k}:${v.classes}`);
+  for (const option of document.getElementById('lang').options) {
+    const count = h.models && h.models[option.value] && h.models[option.value].classes;
+    if (Number.isInteger(count) && count > 0) {
+      option.textContent = option.textContent.replace(/[(][0-9]+ /, '(' + count + ' ');
+    }
+  }
   els.modelInfo.textContent = parts.length ? parts.join(' · ') : 'no models';
-});
+}).catch(() => { els.modelInfo.textContent = 'Local service unavailable'; });
 connect();
 </script>
 </body>

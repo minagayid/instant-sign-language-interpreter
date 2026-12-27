@@ -1,5 +1,9 @@
 # Instant Sign Language Interpreter
 
+![Camera-off state with language selection and the caption reader](docs/previews/overview.jpg)
+
+*Interface preview with the camera off and no inference server connected. The vocabulary counts update from the local models when available.*
+
 ## Try one sign at a time
 
 ```mermaid
