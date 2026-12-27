@@ -1,7 +1,18 @@
 # Instant Sign Language Interpreter
 
-Reads sign language from a webcam and puts text on screen for the other person
-on the call. Runs entirely on your own machine, with free and open components.
+## Try one sign at a time
+
+```mermaid
+flowchart LR
+    A["Local camera"] --> B["Choose vocabulary"] --> C["48 ASL words"]
+    B --> D["32 Arabic letters"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Launch the server below and select a vocabulary before starting the camera. Try one supported word or letter and compare the caption with the intended input. A blank or incorrect caption is possible. The demo does not translate continuous conversation.
+
+Recognizes isolated signs or letters from a webcam and displays local captions. Runs entirely on your own machine, with free and open components.
 
 Two recognisers ship in this repository:
 
