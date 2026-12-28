@@ -25,18 +25,22 @@ Two recognisers ship in this repository:
 | ASL | isolated signs, one at a time | 48 words |
 | Arabic sign language | fingerspelling, one letter at a time | 32 letters |
 
-**Read the numbers before the demo.** Every figure below belongs to the
-checkpoint in `models/asl_words.pt` - 48 signs, three seeds averaged, commit
-threshold 0.75 - and to `docs/asl_words_metrics.json` and `docs/live_eval.json`,
-which are what the tests check the page against. On signers the model never saw:
+**Read the numbers before the demo.** The ASL classification figures describe the
+48-sign checkpoint in `models/asl_words.pt`, with three seeds averaged in
+`docs/asl_words_metrics.json`. The separate end-to-end archived evaluation in
+`docs/live_eval.json` uses the selected global ASL commit threshold of 0.90
+(see `docs/abstention_policy.json`), matching the engine's default. On signers
+the model never saw:
 
 - ASL words: 55% top-1, 81% top-3 over 48 signs, measured on 4 held-out signers.
-- End to end (what a reader actually gets): something appears on screen for 81%
-  of signs. A tenth of those are stated as plain words, 93% of which are right;
-  the rest are shown as "(maybe: ...)", most of them wrong. Overall 47% of signs
-  come out correct. The model would rather say "maybe" than commit.
+- End to end (what a reader actually gets): 124 of 154 held-out vocabulary clips
+  showed a word or guess (80.5%). Fifteen of 154 showed a plain committed word
+  (9.7%); 14 of those 15 were right (93.3%). Of 109 marked guesses, 59 were right.
+  Across all 154 clips, 73 were correct (47.4%), including marked guesses; the
+  other 30 clips showed nothing. The model would rather say "maybe" than commit.
 - Out-of-vocabulary signs: 0.6% produce a wrong *committed* word (1 of 168
-  unknown clips), and 55% produce a marked guess. The commit threshold was
+  unknown clips), and 84 of 168 (50.0%) produce a marked guess, with 83 of 168
+  showing nothing. The commit threshold was
   chosen to make a false claim rare rather than to maximise the number of words:
   at 0.75, 10% of unknown signs were stated as fact, at 0.90 it is 0.6%, and the
   price is that the share of signs stated plainly drops from 26% to 10%. Both
@@ -78,9 +82,10 @@ through a stability decoder, and print the words it is confident about.
 
 It does not: translate ASL grammar into English, handle two-handed continuous
 signing, keep up with a fluent signer, or recognise anything outside its
-vocabulary. Out-of-vocabulary signs come back as silence, as a marked guess, or
-(about one time in eight) as a wrong committed word. Arabic letters have their
-own "not a letter" class, so an unknown hand shape stays silent.
+vocabulary. Out-of-vocabulary signs can produce silence, a marked guess, or a
+wrong committed word. In the archived ASL evaluation at the selected threshold,
+1 of 168 unknown clips produced a wrong committed word. Arabic letters have
+their own "not a letter" class, but erroneous outputs remain possible.
 
 ## Run it
 
@@ -214,10 +219,10 @@ Read this before you try it.
 - **About a second and a third from sign to screen**, plus up to half a second
   for the word to settle. It is a captioning aid for a patient conversation, not
   a simultaneous interpreter.
-- **One word in ten is stated plainly.** On signers it never saw, a tenth of
-  signs come out as a plain word and 93% of those are right; the rest appear as
-  "(maybe: ...)", and a fifth produce nothing at all. Per-window accuracy is 55%
-  top-1.
+- **One word in ten is stated plainly.** In the archived 154-clip ASL vocabulary
+  evaluation, 15 clips yielded a committed word (14 correct), 109 yielded a
+  marked guess (59 correct), and 30 yielded no output. Per-window accuracy is 55%
+  top-1; this is separate from end-to-end accuracy.
 - **It still states a wrong word sometimes.** One in 168 unknown signs, and two
   of the twenty clips in `docs/video_proof.json`.
 - **Signs that look alike at the hand level** (`what`, `before`, `why`) are
