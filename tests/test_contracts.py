@@ -56,19 +56,40 @@ def test_readme_word_numbers_match_the_metrics_file():
 
 
 def test_readme_end_to_end_numbers_match_the_live_evaluation():
+    """Every end-to-end number on the page, read from the file that measured it.
+
+    This used to match the prose word for word ("something appears on screen for
+    N%"), so rewriting the paragraph for accuracy on 28 Dec left the guard failing
+    against a page whose numbers were right. The numbers are what has to match, not
+    the sentence that carries them.
+    """
     live = _json("live_eval.json")
     readme = (ROOT / "README.md").read_text()
 
-    m = re.search(r"something appears on screen for (\d+)%", readme)
-    assert m, "README no longer states coverage"
-    assert abs(int(m.group(1)) - _pct(live["coverage"])) <= 1, (m.group(1), _pct(live["coverage"]))
+    m = re.search(r"(\d+) of (\d+) held-out vocabulary clips\s+showed a word or guess\s+\(([\d.]+)%\)", readme)
+    assert m, "README no longer states end-to-end coverage"
+    shown, clips, pct = int(m.group(1)), int(m.group(2)), float(m.group(3))
+    assert clips == live["vocab_clips"], (clips, live["vocab_clips"])
+    assert shown == round(live["coverage"] * clips), (shown, live["coverage"] * clips)
+    assert abs(pct - _pct(live["coverage"])) <= 0.5, (pct, _pct(live["coverage"]))
 
-    m = re.search(r"(\d+)% of which are right", readme)
+    m = re.search(r"showed a plain committed word\s+\(([\d.]+)%\)", readme)
+    assert m, "README no longer states the share stated plainly"
+    assert abs(float(m.group(1)) - _pct(live["coverage_committed"])) <= 0.5, (
+        m.group(1), _pct(live["coverage_committed"]))
+
+    m = re.search(r"were right\s+\(([\d.]+)%\)", readme)
     assert m, "README no longer states how often a committed word is right"
-    assert abs(int(m.group(1)) - _pct(live["accuracy_when_committed"])) <= 1, (
+    assert abs(float(m.group(1)) - _pct(live["accuracy_when_committed"])) <= 0.5, (
         m.group(1), _pct(live["accuracy_when_committed"]))
 
-    m = re.search(r"([\d.]+)% produce a wrong \*committed\* word", readme)
+    m = re.search(r"Across all \d+ clips,\s+(\d+) were correct\s+\(([\d.]+)%\)", readme)
+    assert m, "README no longer states overall accuracy"
+    correct, pct = int(m.group(1)), float(m.group(2))
+    assert correct == round(live["accuracy_overall"] * live["vocab_clips"]), (correct, live["accuracy_overall"])
+    assert abs(pct - _pct(live["accuracy_overall"])) <= 0.5, (pct, _pct(live["accuracy_overall"]))
+
+    m = re.search(r"([\d.]+)% produce a wrong\s+\*committed\* word", readme)
     assert m, "README no longer states the out-of-vocabulary wrong-commit rate"
     claimed = float(m.group(1))
     measured = 100 * live["oov_false_commit_only_rate"]
@@ -105,6 +126,39 @@ def test_readme_known_limits_match_the_per_sign_table():
     claimed_zero = set(re.findall(r"`([a-z]+)`", m.group(1)))
     measured_zero = {g for g, v in words["per_class"].items() if v["top1"] == 0.0}
     assert claimed_zero == measured_zero, (sorted(claimed_zero), sorted(measured_zero))
+
+
+def test_readme_arabic_numbers_match_the_letter_metrics():
+    """The Arabic paragraph had no guard at all: five numbers, checked here.
+
+    The words path had one and the letters path did not, so a change to the letters
+    metrics could have left the page claiming accuracy nobody measured.
+    """
+    data = _json("arsl_letters_metrics.json")
+    results = data["results"]
+    readme = (ROOT / "README.md").read_text()
+
+    folds = [v["acc"] for name, v in results["leave_one_corpus_out"].items() if not name.startswith("neg_")]
+    m = re.search(r"Arabic letters: (\d+)-(\d+)% over (\d+) letters", readme)
+    assert m, "README no longer states the leave-one-corpus-out range"
+    low, high, letters = (int(g) for g in m.groups())
+    assert abs(low - round(100 * min(folds))) <= 1, (low, min(folds))
+    assert abs(high - round(100 * max(folds))) <= 1, (high, max(folds))
+    # The two abstain classes ship in the model's output layer and are not letters.
+    letter_classes = [c for c in data["classes"] if c not in ("other", "idle")]
+    assert letters == len(letter_classes), (letters, len(letter_classes))
+
+    m = re.search(r"and (\d+)% when\s+trained on two corpora", readme)
+    assert m, "README no longer states the cross-corpus accuracy"
+    assert abs(int(m.group(1)) - _pct(results["cross_corpus"]["acc"])) <= 1, (m.group(1), results["cross_corpus"]["acc"])
+
+    m = re.search(r"Same-corpus accuracy is\s+(\d+)%", readme)
+    assert m, "README no longer states same-corpus accuracy"
+    assert abs(int(m.group(1)) - _pct(results["in_corpus"]["acc"])) <= 1
+
+    m = re.search(r"(\d+)% of held-out non-letters are rejected", readme)
+    assert m, "README no longer states the non-letter rejection rate"
+    assert abs(int(m.group(1)) - _pct(results["abstention"]["rejected"])) <= 1
 
 
 def test_the_checkpoint_knows_the_vocabulary_the_metrics_claim():
